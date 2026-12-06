@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:68d3414e1acc4c863898d0bedac2955ee573e12d4170dd903154d45663dbf287",
+  "claims": [
+    {
+      "id": "claim_67692b3556ee453c9b92d84f636bce73",
+      "statement": "deploy.sh requires MYFEEDER_PG_PASSWORD and MYFEEDER_ANTHROPIC_API_KEY (the script runs under set -euo pipefail and references them without a default), while MYFEEDER_RAINDROP_API_TOKEN and MYFEEDER_TYPESAFE_API_KEY are optional and default to empty with a printed warning; every key/token is passed through helm --set and must not contain ',' or '\\\\'.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh",
+          "version": "repo-file-v1:sha256:9bbe60767396efc241f35198f9d57261d2bb5e0ec513ea8f8aa13e3f21bc148e"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d17e3075181444fbbf78b5f51ab7820",
+      "statement": "A deploy with MYFEEDER_TYPESAFE_API_KEY unset still starts the app cleanly: deploy.sh forwards an empty secrets.typesafeApiKey, and TypeSafeConfig's app-owned TypeSafeClient bean (not the starter's) makes a blank key only disable interest scoring instead of crashing the pod.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh#L18-L22",
+          "version": "repo-lines-v1:sha256:7d2e1ad8a3817b40faef89001addce3e1944f8532ac5bfae538d2e9b01283114:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdlN2Y1OTkzMWVjYWM1NDY2NTM4YzE0ODIxODc0MmI2ZWQzMzE3Njc0YmY5OWQ0ZWUxNzZlZTVkNzRiMWE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVjMjVlYzRjYmUyZjgyZDE0YTdkNDA4NGJhZGYzYTM5OTM0MzJmYTI4YTI0YjAyZDg4MzgxMWNhNDVkMjE0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNmMGY2NTUwOTkyNmZlY2M4ZDYyZjFmNDQxMDI3YTBlYzhmMzBkYzE4ZjhiOTQ1NTBiZmZjZWIzMjcwYmM1OCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L20-L30",
+          "version": "repo-lines-v1:sha256:95f1e9a85c2d145e524913efba478772eabac78faa24e42aab81e915d83882cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTE0YTc0MTk0YmYyMDFhNjQ2NGViYTMxZWYyM2QzNTdmNWNkZjJiZGVlNWFlN2NjYTJjMDQ4N2M1NGE4OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZTYyNjNiZDY2NmM4MDQzMjAxMjMxMDQ5Y2UwYWQzOTIxOWE0MzJmYmI1ODU5NjkyYjU1MWQ0NmQyNDI5MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMWM2YzcwNzUyODQyNWQ3NzFhMzA1NWY4YjFhZjQ3NWNlMmQ2NmIwMjUwMGZjNDQ3MTYxZmYyNTFjYTlhNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMGE2YTkxYjc5YjdlY2UwOGE0YmFlZGViNzJhMDVhMmZmMmYzODNlYWVmYzc1NjQ4NGJmMmRkMDgxNDU5NjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a52c9d184580479b8e9b703be91888a1",
+      "statement": "InterestScoringSweep throttling and emergency-stop levers: lowering myfeeder.interest.sweep-batch-size and/or lengthening sweep-delay in application.yaml is the durable fix for 429s/breaker trips; 'kubectl -n myfeeder set env deploy/myfeeder MYFEEDER_INTEREST_SWEEPBATCHSIZE=20' is the emergency lever (restarts the pod, relaxed Spring Boot env binding maps the property name); the override must be explicitly removed with 'kubectl set env deploy/myfeeder MYFEEDER_INTEREST_SWEEPBATCHSIZE-' once the value is checked into yaml, because a Helm upgrade's three-way merge can otherwise retain the stale out-of-band env var; an emergency full stop unsets MYFEEDER_TYPESAFE_API_KEY and redeploys; concurrency must stay 1 and the SDK retry layer (spring.ai.typesafe.retry.max-retries) must never be re-enabled since the Resilience4j jev retry is the only sanctioned retry layer.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L153-L156",
+          "version": "repo-lines-v1:sha256:b607c5a8fdb0364d1e13e384e4ec2c947fcc0adb63d00f36ccca308eb893520a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE3MzkxODNkN2JiMjQwOWU1ZDBmYmQzMTc5M2E2NTAzNzczOWZkNzA3YmZmYmNlNDI5NmJjN2Y2Y2Q1MWFjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTViNTkyNTE0OTMyNWFjZmRhMmEzMDNlOWVkZjJkNWNjZjk3Y2M4NTgxYmFkMjIwNmVjMzAxOTVmOWUzZmUxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIyNjE1M2YxNWQ0YzQyOTA3YzA0YWMxMWY2MmRlNjA4ZTIzZGI3NWVkYWJlMmRmNDM5MzUyMzBhM2YzMGI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDM5M2MwNjUxMmI5MjMwMGM3MGQzYmNhOWFlODhiMDIxNTg3OWQzNGU5ZmI1Yzk4ZDU3NTVlNjg4ZWM5MjI3ZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L20-L30",
+          "version": "repo-lines-v1:sha256:413f7e11e7d95f57bb84cc247d2d6c5783948334260a9d8b5a8ea82aa8d8f13d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTRjNzRjNmNlMjE0YjM5ZjgzZDEwMGY1YjVhZmQ3YmYxZmRhY2Y0MzM0MGIyYzBhODRmODgwOGMwNDBkNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyMDgwMWQxYTA0ZDI0ZDk2ZGQ3NDk3YTZkOGY4NmViZWVmNTY1OGFiZDhlMjQ2YzIyZWE4OTMxOWE0MDliZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNWVlNDQ4ZDQzNWVjYzdlNDEyODBlNDE2YzI0YWViM2E5MDAzZDEwZGI1ODJmZDRmYmUyNmU0NmJjZDU1MTQifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L10-L39",
+          "version": "repo-lines-v1:sha256:a4317ed0291e28d4fc634edc520057b62f58070f36b3a59d5eaccfceed62bebc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZjk2M2FhMjUxMDU1Nzc3NTIxYjY3Mjg1ZjMwZjIwMWQwODc3YjA1YzM1NzI3YjY3ZDkyZWUxYjY0NmRmMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZWJhNDJjMmMyZjVjNWIzYjAxZTFiODI3M2MzNjQyMzZkY2YyY2YwY2M5NWZlOThhMjcyNjUwODU4OWFkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwYjQ1NzcwMTJiMTNkZGU5ZTQ2N2VjYzUyNzM5OGNiMWU0ODI0YTUzNWZiZWVhMGEzYzNlODE0YzQ5ODI4NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZjZjNTYwNzNhM2Y3NDZmODY0ZDhiYjI2MTEzZWZjMzllNTY1Mzg3OTAxNDE1MjNmY2Q5ZjVmNDM1ZGM2ODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4539c06e48ec4732928c68ce0ec8426e",
+      "statement": "Calibrated interest-ranking constants (blend profile-points/learn-rate/learned-cap, engagement open-weight/save-weight/cap, and blend.tiers.high/neutral) are tuned via the interest-calibration skill's read-only psql replay and committed to src/main/resources/application.yaml, with src/test/resources/application-dev.yaml only updated when a value differs from the test yaml's defaults; these constants must never be set via Helm --set or env overrides (D-14).",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/interest-calibration/SKILL.md",
+          "version": "repo-file-v1:sha256:495983d76b055693ecc2cf358aaab739c92e21985cef7ef68158231a5a276e5b"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L155-L155",
+          "version": "repo-lines-v1:sha256:2792cc3857e708588bbbe94a695c3f120984037c59b9c4b418be1c7966aa998a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA1MDkwYWI3N2UzMTM3YTgxY2ZkYWEyMTIyZDkxYjk1MGNiMjY5OGM2ZTBmNjYxN2ZmNjlmNGQ4ZGIxM2M4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bf41f03f3284362989fd97adf444ad2",
+      "statement": "The openwiki-update.yml GitHub Actions workflow regenerates openwiki/ docs on a weekly schedule (cron '0 8 * * 0', i.e. Sundays at 08:00 UTC), not daily, by running 'openwiki code --update --print' and opening a PR on branch openwiki/update that can also modify AGENTS.md and CLAUDE.md.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L50",
+          "version": "repo-lines-v1:sha256:7ca7f3972d9bfd826d4cff17edcd073b756427a3daebaafbd85de752f7087ae2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0Nzc5NmQzMTczMmZiY2U4OTk4YTJmN2U3YjFiYjk3NTVjMjNlNTg1MDMyMGI5MDkzN2Q4MmMzZmQwZTYyYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_644f6d1f1c7041909ded7ce473ba0db5",
+      "statement": "This project tracks all work with the bd (beads) issue tracker (bd ready/show/update --claim/close, bd prime for full workflow context, bd remember for persistent notes) instead of markdown TODOs, and follows a conservative default git policy of not committing or pushing (including Dolt remote sync) without explicit authority, reporting changed files and suggested next commands at handoff instead.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L33-L81",
+          "version": "repo-lines-v1:sha256:f29040ec650c0928dc04ff0758c97f0f77f4934cf5d242d1d1d64211d9343b16:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NDgzOGZhMjMwNmFiY2Q4YWZlODVhN2ZjMzkwOTdlNWMxMzU2MjIxNjMwZmMwZjZjNmM1MDBiNmVhZDJiNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzY2NmY5MzIyZjQ1MWE1MDQ5OTE0ZjFiOTI5MzIyNmVlZmFjZGRlNjdjYTQwYzRhYTBiYTljZGZiN2VlMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZGY1MDY3NmUwYjE0OGMxMTdhY2RmZDZlYjg1ZGU0NWNhNzc5MmI4YjBjYjg5YWIyODAyODA5ZWQ5Y2QyNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0f828e6a5744f2b97e04879bc4ee9a7",
+      "statement": "The myfeeder Helm chart's app-deployment.yaml gates readiness/liveness probes behind a startupProbe (periodSeconds/failureThreshold from values.yaml's app.probes.startup, default 5s x 60 = up to 5 minutes), sets imagePullPolicy from app.image.pullPolicy (Always in values.yaml), and sets JDK_JAVA_OPTIONS to '-XX:MaxDirectMemorySize=64M' as a fixed env var on the app container.",
+      "evidence": [
+        {
+          "resource": "repo://helm/myfeeder/templates/app-deployment.yaml#L29-L58",
+          "version": "repo-lines-v1:sha256:299473afa9c9c5b99f82d3b696b476eda7d5748225afd1a67f28167c431ffabd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YWNhMmUwZTdiYTgwMmU1ZTI0ZDc3ZmRjNWI5ZGUxMjhmMmFhMmZlOWQyOTBmNTliMTZkMThmYWU0NzhjNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDk4YmZhMjMzYzJjMzI4N2U3MGQwYTIzMjM2M2Q1Y2EzMTU0NTdmNTNkOGVjZTgzZDdkYzQ5ZTFjZDE1NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMDg3ZDJmOTIxNmYyMzNjZTk2ZDc2NGVhY2ZmMzkxNzEyOGNhZDIzN2EwM2I1OThkM2E3MDczZGI3NTkzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzN2FhYzRkNDhiYzkwNjNjOGM3NjhiNGMwMGNlN2Q3ZTljZWE5MDU5MDAxYWUwMzU2Mjk5NjUwNjJjZDczNmQifQ"
+        },
+        {
+          "resource": "repo://helm/myfeeder/values.yaml#L1-L30",
+          "version": "repo-lines-v1:sha256:745ed97e0abe89adb7ba2cc53fc472911e3a7ccf93824c6281f9d71948636fe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYzVlMzk5Y2I4OTZiYTY0ZTQ5NmU3MTdiYWIwNGFiNGU5MjczZTlhNzZjZjgxZTE0YzIyN2M5NzRiZTA5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmYxNWNmYjZmZTA5ZmVkMjk3OThlYzAzMDM4YTlkOTc3NzdlZDM4MjE5YmM3MzhiMzhhNWY0Mzk4ZTcxZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMmJiNmZlNzgwNDc2ZmYxZDMyZDcyYmQ1OTQ4ZGE1YjYxMzgzNWVmNDhiOGYxZWYxYTRmMzk5MzFkYmNiNTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

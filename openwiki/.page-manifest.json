@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:485199bca3c34fe705585ed9df567a6419c50bda3452c25e3654c4e65c281806",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/domain/concepts.md": {
+      "pageVersion": "sha256:f5a926a83530051225e05be6b3035d0377563329d263321bdbd57de9e8271793",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/domain/interest-ranking.md": {
+      "pageVersion": "sha256:3915d74df9a8351e2dceb21570f2755fe3e5ada7126e2e006d3562ee6f23b591",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/integrations/jev-typesafe.md": {
+      "pageVersion": "sha256:9440bc2dde5a4ebfd5b492be3a295d2f64b9b03e3d5494e3e8df4a4e25cd17bf",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/integrations/raindrop.md": {
+      "pageVersion": "sha256:e051052cc0966cdb8a0ad865d8bb96fb0d5ba404ab047048cab819548a09885c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/operations/runbook.md": {
+      "pageVersion": "sha256:68d3414e1acc4c863898d0bedac2955ee573e12d4170dd903154d45663dbf287",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:6447bc76881ac1924361548d3d5f59cf5637ca85761669f389a71a1f23d13ba7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/testing/guide.md": {
+      "pageVersion": "sha256:b8f97cc84535ce767ea8bdd75d7b016b0a929b4354406be608266de6377fe926",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/workflows/engagement-and-suggestions.md": {
+      "pageVersion": "sha256:2527475dba537121c86b238aaf7dc3fbc821ab320e8627b3301fbc0735cfb154",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/workflows/feed-lifecycle.md": {
+      "pageVersion": "sha256:d388037e5a45f030daa24f1440835f078ceb84a1ce759ce6c1c52ff6d5554e9a",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    },
+    "/openwiki/workflows/interest-scoring-pipeline.md": {
+      "pageVersion": "sha256:ddd38228eeeff24ebbe0c1c323c9008678361d53e9f2264a689d6d1fb02e236b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "3d9aa9dd-5190-438c-8836-8f9b23565441",
+      "gitHead": "7aea50f9028780392f2698b43993959852cb3ac2",
+      "sourceFingerprint": "sha256:e26aa83213693802489901486f03ab14eb9356cd3814c2e74218f2198fd0abc2"
+    }
+  }
+}

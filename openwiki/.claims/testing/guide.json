@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b8f97cc84535ce767ea8bdd75d7b016b0a929b4354406be608266de6377fe926",
+  "claims": [
+    {
+      "id": "claim_a3d51ba98eb3499e991abde3df186408",
+      "statement": "Spring Boot's ConfigData pipeline loads only the first classpath:/application.yaml it finds; on the test classpath src/test/resources/application.yaml shadows src/main/resources/application.yaml, so every @SpringBootTest/@DataJdbcTest context and ./gradlew bootTestRun load the test yaml instead of main's.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L27-L33",
+          "version": "repo-lines-v1:sha256:b7de72242d23ddd46c42d8563c1a79568376f53c61b9e7765b842e46bf2b753d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JmYWQyMTA5NDEzYjkwNWFiNTY2ZDAzOTNhMDA3MDRhNzMyMjlhYjJiZWYxMWZkYzE3NDlkNzE3ZTQyMDUzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2MwMjAwNjQxNjlkYmIwNWFmMjRjMzRkOGFkY2Q5MTcyMjdlMDYyMDdhOTcyMWI5ODQzMGFmNjcwNjM1MDk4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY2ODUwNDI2ZGRmYTgwMTJmMzkxOTdiMmUzYzBmNzQ0MWY5ZDBmZmIwN2VlNDFjYzNhODY3NzZiMTgyM2RlMiJ9"
+        },
+        {
+          "resource": "repo://src/test/resources/application.yaml#L1-L20",
+          "version": "repo-lines-v1:sha256:cdcad5b3accd52fdd603738c4131df2cb3607b74bb761184610a33a27136e8f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiM2NkZjRmZDRiNmMxZWNlYWYzNDMxNWRkYjkyZDcxMTFiNTBhNTBjYjc3MTRmYjNiNGQ2NjQxNjBiMjBjNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZTFiZmMwMzJhNTFiNWFhNDlkNDQ4YmY5Y2UzYjg0NGE0YzNkMDFjMTY2ZjNhYjhjNTk0ZTM5ZTZkNDVkYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_198f49831f624cbe8e3b58aa923fab04",
+      "statement": "src/test/resources/application.yaml is offline-by-design: it has no spring.ai.typesafe.api-key placeholder, points spring.ai.typesafe.base-url at the loopback-refusing http://127.0.0.1:9, and sets myfeeder.interest.sweep-initial-delay to PT1H so no @SpringBootTest context sweeps during the suite.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/resources/application.yaml#L1-L45",
+          "version": "repo-lines-v1:sha256:97510dd1bd87c6ee5d81b3e48d3aa62b3447055b12928e0a6a5f3efc79a57298:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiM2NkZjRmZDRiNmMxZWNlYWYzNDMxNWRkYjkyZDcxMTFiNTBhNTBjYjc3MTRmYjNiNGQ2NjQxNjBiMjBjNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOGYwNWEzZDk3MjM1MjkzNTg1YTQ3YWVkYzQzNTFhMmE4NmVmMGNiZTg2YjEwZjMyMjkxZmM4MTUwNzllODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZTkwMmJlZGU5MGRlMTRhZDNhZGZmN2IyMjYyMjk1NzA4ZTU1ZTA3NDllM2NhYmIwOWI0ZmFhMGE5NzdmMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2721386f72c746a2a4fea7ad6e054cbb",
+      "statement": "TestMyfeederApplication is the ./gradlew bootTestRun entry point and activates the 'dev' Spring profile, which loads src/test/resources/application-dev.yaml as an overlay restoring main's live Jev base-url, an api-key sourced from MYFEEDER_TYPESAFE_API_KEY, a PT1M sweep-initial-delay, and main's calibrated tier value, for developer-run convenience; no automated test activates this profile.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/TestMyfeederApplication.java",
+          "version": "repo-file-v1:sha256:5f0ed687fa896476ebb7a00d3c515d8e89ef9624e1dcbd5d3960c45a49fa1f1f"
+        },
+        {
+          "resource": "repo://src/test/resources/application-dev.yaml",
+          "version": "repo-file-v1:sha256:086922e8426cf24f874bcb05a3ad14a8792942a849075ac69c95c76cc3adc28f"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d59dc18232b424ca22c1e696287bf34",
+      "statement": "DevProfileConfigTest enforces the offline-by-design split: it proves the dev profile restores live settings, proves the suite stays offline without it, proves the test yaml plus the dev overlay resolve every key in main's application.yaml to main's value (with spring.ai.typesafe.base-url as the one overlay-only key), and scans every test source file to assert none activates the 'dev' profile or sets spring.profiles.* in either test yaml.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L48-L149",
+          "version": "repo-lines-v1:sha256:524caf7b159c79f9264431f4d4d63053ff2b7e66d5a5503366d95479fbb1a334:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzN2IwODlhNjhjMGMwMWYxMWNlMjU4NDI5YzNhOGZlMGE2ZjFjZGQ5MjRkY2NkMjk5YjU0ZWYwNzUwMTEyZTg3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_72e1529ff8c04be5a4bee94bfa0d90a5",
+      "statement": "JevLiveSmokeTest is the one intentionally live exception to the offline-by-design suite: it is gated on the JEV_LIVE_SMOKE environment variable (not on the presence of an API key alone) and, when enabled, makes one real, billed call to Jev through the production wiring.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/integration/JevLiveSmokeTest.java#L1-L40",
+          "version": "repo-lines-v1:sha256:f29fbf8213cfad6479ec47b7f6ba001b9f1b639e2aa603639ac62a9b5edd7fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMWQ4NWQyMTc4ZWE3NmVlYjc2OWZlMzdjNTIyMzBkZTRlMDRhYTUxYmEyN2Y5YzNkYjE3NjE0OTdhMGQxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2Y2JjOGIyZjQ5YjMwYzMyOWFjOWQ2YTdmYTk1YTlkYTlmM2Q5M2FlMWUyYmNhYzJmNDdhYzEzODMwOGU1NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84ced26b123944858c8b51d9e4a5488f",
+      "statement": "The test yaml's blend constants (profile-points 100, learn-rate 2, learned-cap 20, tiers high 70/neutral 40, engagement open-weight 0.25/save-weight 0.5/cap 8) are frozen D-01 pre-calibration defaults that several repository and API integration tests bind as fixtures/oracles, distinct from main's calibrated values; any change to these constants (in the test yaml or in main's calibrated value) should go through the interest-calibration skill/replay process rather than a hand edit, to avoid breaking the fixtures or DevProfileConfigTest's key-resolution invariant.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/interest-calibration/SKILL.md",
+          "version": "repo-file-v1:sha256:495983d76b055693ecc2cf358aaab739c92e21985cef7ef68158231a5a276e5b"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesEngagementTest.java#L24-L30",
+          "version": "repo-lines-v1:sha256:760a8371d1d73f36434d19dee18326853bc8f3bbb7dd56f6aac76738b196c2db:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1OTA2NzI5NTllYjA1YjJjY2ZiZjZiOTdjZjQwMzVhNWJjZTE3MGY0MmI3MmQyYzk4ZTkwNjlmNjk5OWI1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFjOTYyMjJjMDAyNTUyNTZlMTMzNzU2NzU5MmFiM2I5YTlmMTJlMmM1ZDQ0NTM1MTZiZjI3MjMwOWU3NWY4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgwOWNkYWY2NDI1YjA3Y2Q4OWNjYThmZmUyNGIyMWFmZTkyN2NmNjRhMzY0ZTNhMGMwYjFlZWU0N2ZjYjg0NSJ9"
+        },
+        {
+          "resource": "repo://src/test/resources/application.yaml#L36-L46",
+          "version": "repo-lines-v1:sha256:ab177c68b6f9c34b25218416ecd586d1a6a5a0f623a7065aa567b872f9af6080:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZDJiMGNmYjhiN2IzY2Q5YjBiM2IyNmU0ZjJhNDYzOWU3YTJhMmMwOGZmYjg5NTA4ZDlhYzgxODg1MjJiOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZTkwNjUyNjRmMmNjOWM4YWE3Mjk5NDEwM2U0NzhlYTQ1YTNiYjgwZTdiZTc3YTZmYWYxYWJjZWMzMmJiODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MWY0MWVjM2FiNTBjZmZlNjdiNGJmZTc2MWQwZWM3YTM3MDEzOGZjMmZiZTMwZGE1NjllY2E3MDY1NjgwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ODFkNDU3MGZiZjcwZTgyYzZjZDJlZjhhNjMyYzJlZDQ1ZDE0M2I0OTk5NGZhMDQ4MjVmMjU0ZGVhZGQ1YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_318e01013cfd4158b253858d1f7b044b",
+      "statement": "InterestLearnedGridTest proves the thumbs/engagement split of the learned scoring model exactly across a grid of 14 bases x 13 thumbs values x 8 engagement values, using its own bound constants chosen so every clamp boundary is reachable without floating-point rounding noise, compared against a BigDecimal oracle.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestLearnedGridTest.java#L25-L49",
+          "version": "repo-lines-v1:sha256:b7dbabaef4f948f499f9055ff6b8d47aea1b41531f225860a1e68340be2dbb64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0OGIwMTkzNDBmNzAwOGE2MDk4Yzk5OTBmMmQyNjExYjAwMDNmNzkzOWE5MGYxNjBlNmI1OGUxM2Q2NTExNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMTcwYTNlOTNkYmZkNzU3M2U4N2UzMDZiMDM0OTk2ZjAzNGI3NzljNGUxY2JmZGNhOGFhYjBhYjhiNDk0YmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d0cb60d14514084a3d98a89228c4950",
+      "statement": "InterestScoreQueriesZeroEngagementTest proves D-05/LRN-05 cap-0 equivalence: with engagement at zero or absent, every raw score, badge, effective weight and Priority order produced by the current SQL must match the frozen pre-engagement v0.2.1 unread-blend SQL fixture exactly, independent of the current code's own text.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesZeroEngagementTest.java#L26-L35",
+          "version": "repo-lines-v1:sha256:76bb25a79450a5451f45a3c805dac2334ea2da791a916b184432d20d2603bdda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MjVmZWJlYzRiYjg5NzA1NzQzZmJkZjg2NDJmMWJkMDBjODI4ZjBhMDVkZmE0ODlmMmEzMTM3NDQyNjY4NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZmY4MGQ1ZTFkMzk1MTlhNGM4MGVmZjc1MmMyODBmNDZhODgyZjY1OGI3ODgzNTY2ZjkyZDIwNzY1NWI0OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjNjYzMDY3ZTQ4ODBkNDc2NWViMTEyNTM1MjBlN2ExNDIwYzE5ZjJmNzI4ZTJmZTlhZWMxMWE0NWRhNzg2ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41e01184beca4c0d9209de436b403b93",
+      "statement": "InterestScoreQueriesLatencyTest seeds roughly 30,000 articles and 20,000 article_engagement rows and asserts each of priorityFirstPage/breakdownInputs/allTopicWeights stays within 10x its own no-engagement baseline plus 250ms when engagement rows are present, as a catastrophic-query-plan guard rather than a precise performance target.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesLatencyTest.java#L18-L29",
+          "version": "repo-lines-v1:sha256:9035f14c97b98a40735174907f691987555d4bc37205b98d03dd533023633161:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNWZjYmE1MzQ0NTNiYTM0YTY1MjdkZWY0ZjM5MjE0YjQzNWVmMmIwYjgwODJhN2QyNTQ1ZmY5MjYwZjJlZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmZTY1NmMxNTFjMWFlZmM3MWI1ZWFkM2VkNmU4NjgxZWM0MTMwNTRjOGFkMzJmOWQ4NWRmMzczODM4ZmJhOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bed85c57d7942f39541e1f7cb38ba20",
+      "statement": "V7EngagementMigrationTest includes a static guard proving the ranking SQL reads article_engagement but never references topic_suggestion_dismissal, since the dismissal table is read only by the gap-discovery suggestion query and must stay out of the Priority/score blend.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/V7EngagementMigrationTest.java#L23-L36",
+          "version": "repo-lines-v1:sha256:4556ebb7c41abcc740e767ff5db37ccdafc2f66c6f08ef523fb5c66374eae771:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YjI3NzUwZWYzYTc2Y2YzZjQwMzA4ZTJiMTU4ODc0MTEyNDFmZjUzNDE0NjRmODM3NjUwMTlmYWJlNTEyZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMDEwZjBiODYyNTlhZGYwYjMwODM1NmFjYzk3M2FjYjAyNDQ1MGRmMDUyZTg3MzAzNzQwOGVjOWE1ODBlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YmRhMDZlNmQ5ODEyMjRjZGExNTQ5YmMxODIyZDI4OTdjZjE5YjdiNWE2ZGQ2ODM3NGNkYWQ4ZWM0ZTYwZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38e07c233b73480c99b5f0b6643df789",
+      "statement": "TopicSuggestionApiIntegrationTest is a full @SpringBootTest MockMvc-through-Postgres integration test that asserts topic suggestions are still served when Jev is unconfigured, asserts jevApiClient.judge is never called, and proves the dismiss write and the topic-create-from-suggestion write are permanent, idempotent, and (for topic-create) atomic with the topic insert.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L288-L295",
+          "version": "repo-lines-v1:sha256:c02c608d09e54511bd3fa60eb61c551696706c896d0cdfed22937e998298a179:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWViY2VhNjYyYjlhZTE1MjE1ODk4MGI3ZTIxZDM3ZTkyOWIzYTk5MWMxMzRiYjc4MTJkYjRiYzdiMDY4ZmYzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRmOTIwMGQ5YzAzMzNjNWFjODk0ZTkxODU2NGQ5OGYxMjBhOTRiZGIxODBjZGEwNGVmN2I0OGY5NDMwYzYwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThlYWYzZTFkYjI4NGY2YTZmZDRlMDY2YWUyZmI2NTRhZTY4ZmRmY2YzZTdlNGRjYTRjMmRkMjE0YTQ5YjlkMCJ9"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L41-L51",
+          "version": "repo-lines-v1:sha256:92deb1d0c1a63af3d30f4d4af894188308f3d8cd97d3d975e695203ca1022ffa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZGU2YWNkYjk0MWI3YzQ3MjY3YzI2MTkxNDE4OGI4ODBjMmFhM2NiNTQyNjAzMzA2MzVkNzQ5NWU5ZDg3YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMWIzMGFkMzUwMGEzZDJiMjk2ZDhjMmFkMzAyYmYzYTI1ZGIxMDkwMTVkZTI4M2UyZGU1Yzk3YzkxODM5YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYjYwY2JlYTE5MzZiMTVmNGI5ZjJlM2JjOWYyN2U4MTUxZTJmOGQ0Mjg4MmE2NDkxN2E4Y2ZjZGRmOGMxMWYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L78-L78",
+          "version": "repo-lines-v1:sha256:ea6adb61dea9877f4e8dbf838b625c22e503b29e97182243efc61815772a5421:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWRiNjFkZWE5ODc3ZjRlOGRiZjgzOGI2MjVjMjJlNTAzYjI5ZTk3MTgyMjQzZWZjNjE4MTU3NzJhNTQyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWRiNjFkZWE5ODc3ZjRlOGRiZjgzOGI2MjVjMjJlNTAzYjI5ZTk3MTgyMjQzZWZjNjE4MTU3NzJhNTQyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE0ZmQ3Y2RmMDI4MjgxYTQzY2U0M2JhYTc4M2FkYjk0YmFlZjY1MGU0MTc1MTRlM2UzMDFlNDQxODlmYWQ2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThlYWYzZTFkYjI4NGY2YTZmZDRlMDY2YWUyZmI2NTRhZTY4ZmRmY2YzZTdlNGRjYTRjMmRkMjE0YTQ5YjlkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_80bd20744e384054aedea5de27153ccb",
+      "statement": "PriorityApiIntegrationTest's engagedArticleAgreesEverywhereAfterRefresh test (Phase 10 SC-3/LRN-06) proves that after an engagement, and again after a Forget, one article's score agrees across the Priority walk, GET by id, its breakdown, and the feed list, and that its Priority ranking position follows the score change.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/PriorityApiIntegrationTest.java#L238-L256",
+          "version": "repo-lines-v1:sha256:bf6e2796ce5c731d68be2d5045d2ce4842e199268d41fa22f5f87301fd9fa612:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MjI3OGU2MzM3NDlhYzlmNWFjMjEyYWQ4MjExYmQxZjA3MzExMGRmZmEzZWE5MDkyNDEwM2VkMzQ1ZDIxNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZmZiM2M1ZWI2ZTJmMGRlMDU4YjcxZDNiOGNlNGZmY2Q2NTQ4ZWM2OTg2YmMyZmM3OWM2ZDRhYWNhM2Q3OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2Y2Y1MjQ5YzVhZjIzMWQ5OTEwN2M4ZWVkMWEwNzBjNWNlM2Q3ODFhOTZmOGQzZGY4N2ZjYzczY2U3NTcwMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5369cbfd5698476b90fbd7d8b747a69d",
+      "statement": "FeedbackApiIntegrationTest is an end-to-end MockMvc-through-Postgres test of the thumbs-feedback API path with JevApiClient mocked via @MockitoBean, and it asserts jevApiClient.judge is never called after feedback-path requests, since submitting thumbs feedback must not itself trigger a Jev call.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/FeedbackApiIntegrationTest.java#L31-L45",
+          "version": "repo-lines-v1:sha256:9337c2450b88721858b65b93cfa82a3d761604af1634cb46e61c46d4d69f8499:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNDFmNDBkYzcwMjE4ZWNhY2UyMWYxNWM4ODhhYzMzMGJlYzFlMjA3ZmU2YTRkZTIxYmQ4MDRmZTMxOTcyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MGJlMTBiYjAyNTM1MmZjZGVjMTBlODAwMDliZDY1M2MyNDJiYTU0MDFlZWIwOTIxZDFkYzI5MjgyMGJiMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZGQxNzA3ZTNlNDU4NWU4N2RiNjdmOTJhNTNmMjVjZjgzMDllYWEyNTE5YmI4NjUyY2QyYWQ5MDc2MTYzMzgifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/FeedbackApiIntegrationTest.java#L87-L87",
+          "version": "repo-lines-v1:sha256:ea6adb61dea9877f4e8dbf838b625c22e503b29e97182243efc61815772a5421:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWRiNjFkZWE5ODc3ZjRlOGRiZjgzOGI2MjVjMjJlNTAzYjI5ZTk3MTgyMjQzZWZjNjE4MTU3NzJhNTQyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWRiNjFkZWE5ODc3ZjRlOGRiZjgzOGI2MjVjMjJlNTAzYjI5ZTk3MTgyMjQzZWZjNjE4MTU3NzJhNTQyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYwMzA1MzA2YWQ3NTkzN2I2NGYyOWJlMGM0MGIxZDk5ZTNhY2NhZTU3ZGE4ZjRlODJmNWVmZmE3MzUwZjVhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThlYWYzZTFkYjI4NGY2YTZmZDRlMDY2YWUyZmI2NTRhZTY4ZmRmY2YzZTdlNGRjYTRjMmRkMjE0YTQ5YjlkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_356d4a976b514f74ab0fd9b927567492",
+      "statement": "@WebMvcTest slices omit Spring Boot's BuildPropertiesAutoConfiguration, so VersionControllerTest supplies its own @TestConfiguration constructing a BuildProperties bean from a Properties literal to make the bean available to VersionController in the slice context.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/VersionControllerTest.java#L1-L35",
+          "version": "repo-lines-v1:sha256:99a292ff878796d30c5f4f5cb08ac82bb3da126293f20b0c063a796f09e8d90b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmQ3ZDQ3MjMwY2Q4Mzg0OGM2ODkxZWVlZDQ5N2JhNTRmMjJiZDAyZjNkMjBjYTEzMWE3NjY1OTMxNWZjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNDgxMDkwNzQ3YWFlMjFiYmE0NGVmNjk1NGYzOGM4ODQ3YjE5N2VjMGY0NmM3ODZlYjY1MjNiMThiYjBjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjMjcyNzNmYTI3OTY4OGNkN2Q3ZTVjYTFkOWNmNzc5MGUzNTY4ODJhOGM5YjZhODg4NmYxZWI1YTIwNWY4ZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8c13c788a8d4458a9733ac1b32061fc",
+      "statement": "Resilience4j-annotated methods are AOP-proxy based, so testing their circuit-breaker/retry behavior requires exercising the resolved Spring proxy bean rather than calling the target method directly; JevResilienceTest demonstrates this by building a real ApplicationContextRunner with CircuitBreakerAutoConfiguration/RetryAutoConfiguration and using AopUtils to confirm the bean is a proxy before testing breaker/retry transitions against an embedded HttpServer.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/integration/JevResilienceTest.java#L1-L50",
+          "version": "repo-lines-v1:sha256:d26c91ba39e19a4823fe8cc917c245be94c4fc67d441b4a7876d72c2ef1a71a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMWQ4NWQyMTc4ZWE3NmVlYjc2OWZlMzdjNTIyMzBkZTRlMDRhYTUxYmEyN2Y5YzNkYjE3NjE0OTdhMGQxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YjZlZDBhNTRkYmQwYThkMDRhMDU1ZmFiZjkzMTg1N2ExZmFhODBkMWNlYjVmYmVjNjgyNjk0YTlhODU5M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZmI1ZWUxY2NlNzgyOGYxYzM0ZDE4NWQ4YzJiNDQ4ZjIzYTA4NjUzNDM5YWVjYjg1YTQ2ZGNmYTg4Y2ZhNjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

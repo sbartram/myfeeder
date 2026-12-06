@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e051052cc0966cdb8a0ad865d8bb96fb0d5ba404ab047048cab819548a09885c",
+  "claims": [
+    {
+      "id": "claim_10cff560b6ef4b83ab2b4111ce33b80b",
+      "statement": "RaindropService performs business validation (configured/enabled/collection-selected checks) before calling RaindropApiClient, while @CircuitBreaker/@Retry annotations live only on RaindropApiClientImpl, a separate Spring bean, to avoid Resilience4j's self-invocation AOP-proxy bypass.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L13-L45",
+          "version": "repo-lines-v1:sha256:30e6241e68f3c7afbcf908f8dff1901dd60930a93b0ab6e84a85d7b981d76da0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmZTA5ZDNkMmMyZDAxYjkzMTRmNDhhMzgyOWVjMTUyMjRhNjgyMmNkNTJhMThjN2JjYjFiN2MyNTM5NDA5OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMGM4MjQ0NGQyYTIyZmJhZGI1YzA1MDFlZTA0OWM4ODk2YWJmYTc2MDM4YzI1NGEyNjg3M2Y1YjM5YmY5ZGYifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L18-L52",
+          "version": "repo-lines-v1:sha256:7efe1683706930a37e847950312b27d17aab8b75f8f0a6ed3645ff39908f048c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzM2YzQyYjJmNTIwN2I3NzVlNTBhOGRhY2UyZDZkMTViMjZmNjFlOGNkYTJjYTRkNDNmY2U0YWU0ODQ0ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3Y2I2MTZlNzYxOGZmYTQ4YzMwMzlhNTEwNDZlODk2MDY0MzM3NzYzMzcxMjNhNzI4YzVlNWNkZjcyMTBhMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYTYxOGM3NGU1MzhmZmI3Njg3ZDI0OGQwNjdiN2ZmM2E5NTM2MGQzN2Q3ZTk2ZjIxYTE5ZWM2NmRkNjljYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1dd097977c343edb011b9ab4ab196d5",
+      "statement": "The Jev/TypeSafe integration follows the same convention as Raindrop: @CircuitBreaker/@Retry annotations sit on JevApiClientImpl.judge, not on any calling service bean.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L30-L32",
+          "version": "repo-lines-v1:sha256:3fd4932f4e30ced7416e4554e0322a4f70cbde9564880dcead1bea8f484086aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMwMzRjZTNlN2MwYTk1MTFhOWQ5MGU4N2FiZmQxMGY4YmFkNThmNzU1NWQ0MDRkYjcyMjNhYzNjODRjNmNjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY5MWFkNTdiMzM5Y2I0Mjc0ZTA5MjkyZWI1YzJmZGNlYzMwYTU0ODY0NjU4MWU0YzMyNWY4ODcxZWNlNTBmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViMmE5MWJlZDkyZmFmYmI1OGEzOTViZGJlNzcyNGQ3YTFkZTcwMDBlMThjNGU3MTQzNGM3ZjhhY2I5NWZmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b41c3de8a8ee45fba7044fb1c8fe9d67",
+      "statement": "RaindropApiClientImpl's circuit breaker fallback methods rethrow RaindropNotConfiguredException as-is and wrap every other throwable as IllegalStateException('Raindrop.io is currently unavailable', throwable); RaindropNotConfiguredException is listed under ignore-exceptions for both the raindrop circuit breaker and retry instances in application.yaml so an unconfigured token never opens the breaker or consumes retry attempts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L66-L80",
+          "version": "repo-lines-v1:sha256:5db5518b33513fa230c24c37618f6dc84496febac4f72731bf0f4f1a9164ad1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNDE1YzE1MjllOGQ3NDY2YmE1NDFjN2QyZDZjMGU3MDc3YTgwMmVjYmM0M2I3NjIyNDhjOTE5ZTVhNjQ1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjODY3ZGM1NGUwODE4ZjgzYWYwZTdlZjEyOWE3NWUzMGM2YTA2OWNlNWQ5MDAxYmU2OGU2ZDc1NWNlNDFjYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNjUwNjkzOTE0MWVkZjBmZjI3OWE5YTE1ZjRhMzJjMTNiMTc1YmY4YWI2OTZiNThmZWFlOWZjMDA1OTdjMTgifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L60-L70",
+          "version": "repo-lines-v1:sha256:6ebeeb42ea9d0ca4bcf81c0ba98251b2ab825b7dce40a77de48197541ee4871a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDI4YTFjZWI5OWIzYWVhMTMzYmRiMzYwZTNiNWNiZjU3ODZmYThkM2E4YjEwZDVlM2RjMDk3YTA0NGJiZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjUxZTI0NDhmNGFlYWU1NTIyNmFkNDJkZTM0NDBiMDhjNGU5MjRiZGNmZGM0Zjg0ZjEwNmFjNjRlYWIwZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYzQ1MTlkZmYzODVkNzk5ZWVmODBmZGZiOTg2YzFmMTE5ZGUyYjNhYjJkNDBmMzczYWFmZjE4NmJlOGY5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMmM1NmU4M2QzMjFhMWM3MzIxMjk3OGYwYzBlMGEzMzZmNjBkZDVjZjY4NzZkODFlZmMyOWRkN2Y2ZDJhMDkifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L94-L101",
+          "version": "repo-lines-v1:sha256:c52e67c7566a4ec0f642712a721d246e80b32abdf65579fcb626c8075197c8cb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgwNDk2MDVkMDQ5ZTYyYTdlZDE5YmIwMGQ5ZmQzYTA3N2Q2OWQzZmJkODM5OTUzZjM3YmRiYTE5YWU5M2M2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUwM2UwN2IzOTY0NjM3NzdlMzA3NTdlYTMwMDQwNjI3MGQ1MTAwY2NhNjUwM2NkZGUxM2I0MjU0NmQzNjJhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg1YTc4MTg3YzhjM2RiODVkNTc1NzViZTdhZjc0MDZjMDZjNDQwYWU2ZTc2NzQ3ZjQwMWJkNzk0YWRlNjAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NjFkNzFlNTg1NTc4ZGI3ZjVhMjdlZTYyNzY5ZWJkZTI0NWQ2ZTUzN2ExNDZmNTcyYjM1YWZmMGMxYjY5OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e937eaf8402421c93d001a08a3f6736",
+      "statement": "resilience4j.circuitbreaker.circuit-breaker-aspect-order=1 and resilience4j.retry.retry-aspect-order=2 apply globally, making the circuit breaker the outer aspect around the retry for the raindrop instance (as well as jev), so one logical call records one breaker outcome regardless of retry attempts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L59-L61",
+          "version": "repo-lines-v1:sha256:8406a2b02b04fff51159faeb89e405a0f88a6a4343bd66bd77aca75ec8b64504:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5MTIxYzNiN2Y1MjFjZmJlZTdhNjY3ZDAxZDRiNDllMTFmOWE3ZDM3YWViMWIxNGY1YjAwZmEwN2Y4YzA4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMwN2M1Mzc3ZWI1ZGI2NzQ4YTgxMWU1MDcxN2UyYTIyMTkxZDZkZmY2NjgxMmUxMDNiNWY4ODhiYzQzNTAwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdiMTJhYmVkNDc1MGI5NThkM2FhYTlhZDc4ODc1NjQwMWYxN2MyZDdkN2IzY2Y1MGM5MDQxZmE5OWQxYzcyMSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L94-L101",
+          "version": "repo-lines-v1:sha256:c52e67c7566a4ec0f642712a721d246e80b32abdf65579fcb626c8075197c8cb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgwNDk2MDVkMDQ5ZTYyYTdlZDE5YmIwMGQ5ZmQzYTA3N2Q2OWQzZmJkODM5OTUzZjM3YmRiYTE5YWU5M2M2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUwM2UwN2IzOTY0NjM3NzdlMzA3NTdlYTMwMDQwNjI3MGQ1MTAwY2NhNjUwM2NkZGUxM2I0MjU0NmQzNjJhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg1YTc4MTg3YzhjM2RiODVkNTc1NzViZTdhZjc0MDZjMDZjNDQwYWU2ZTc2NzQ3ZjQwMWJkNzk0YWRlNjAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NjFkNzFlNTg1NTc4ZGI3ZjVhMjdlZTYyNzY5ZWJkZTI0NWQ2ZTUzN2ExNDZmNTcyYjM1YWZmMGMxYjY5OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_517be44ea886406d8a89b7f3fef617be",
+      "statement": "The raindrop circuit breaker instance configures only failure-rate-threshold (no slow-call-duration-threshold/slow-call-rate-threshold), unlike the jev instance which also trips on slow calls.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L62-L70",
+          "version": "repo-lines-v1:sha256:cf03619cd1f45e474677cd8b51880f7fa472003f2c1cb3973b62a1fc0a477a3b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhMGQ5OWU1MTMxMjY0MjljMjVmZGU5OGNhNjUyZjNhYWViYzg3MzJjM2Y2ZGIwOGZlZGQ2MDUwODQ0NTNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYyNTFlMjQ0OGY0YWVhZTU1MjI2YWQ0MmRlMzQ0MGIwOGM0ZTkyNGJkY2ZkYzRmODRmMTA2YWM2NGVhYjBlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQwNmEyYjAyYjA0ZmZmNTExNTlmYWViODllNDA1YTBmODhhNmE0MzQzYmQ2NmJkNzdhY2E3NWVjOGI2NDUwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWEyYzU2ZTgzZDMyMWExYzczMjEyOTc4ZjBjMGUwYTMzNmY2MGRkNWNmNjg3NmQ4MWVmYzI5ZGQ3ZjZkMmEwOSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L71-L88",
+          "version": "repo-lines-v1:sha256:24f1148aab2fab17f5d58ada0ed22e931beed6e17996adc0c1d156f7e7aa14b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYmNkYTY2MTRkNTEwMTJkZTZlMjgyYjU1NGNkNjc4YTIyNWQzZmZmYTU4OTYzNjNlNTQxNDk2YWJmYTVlZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNjE5Y2Y0ZmI4NmY4YWNlNjE4MGM4OTI1ZTRjZjVjMWVjZjMwNmYxMzQ0ODM5N2U5YWNlMWFhOTUyOGFmNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZDY5ZWVjYmMxOTE2MjdjOGRkMmI0ZTE4YThlZWQxYmEwYzQxZDRmMjYyNDVjODM2Zjk1MGFkZGUyZDU1OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMjQ1MjI3NTc0ZTExNjU2OTI5N2I2MjVkYTM1NGQ4NTU4ZTc1ODFiYzI2NDkzNWIwOTIwM2FkMGY1ODUwY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a6fc64815dc48f085bed0a718395861",
+      "statement": "RaindropApiClientImpl.requireConfigured() throws RaindropNotConfiguredException before any HTTP call when the bound api-token is null or blank, avoiding any HTTP round-trip for an unconfigured integration.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L26-L28",
+          "version": "repo-lines-v1:sha256:5edc6ac7eed061097436e4174831a6a7bf0abbfa4929bfbd68570548afebed22:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyM2JjMTllYWMxYzhmMDgwNjAzNmNhODhlNjgwNGNjNDQxMGNiYzk3YjljNmQ2MjRkOWEwMDFjMmI1ZWRjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZjNWFlMDk1YmU5MDZmMzUyNzA1MzdlMDIwYmNiNTg0MzY3NGFlOTI1ODg1NjY3M2ViMDNmZDQxZDQ0ZTgwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFmMGM2MTEyZDQ3YzUyMTEzMTZhNzg5MDE4MmQ5OTU4NzVjNmZmZDdjZGMxYzM2ZTAwOTZkODA0YmE0OGNmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f91e6489adc34427af40bd4da238cbcd",
+      "statement": "RaindropApiClientImpl maps Raindrop's own JSON field names (_id, $id) to the app's RaindropCollection record and a private CreateRaindropRequest/CollectionRef shape, keeping Raindrop's wire format confined to the client and never exposed to RaindropService or the API layer.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L30-L48",
+          "version": "repo-lines-v1:sha256:6a7cb1a294e74a99d0e1dfed33bbb2caac26fe48f3d9d6254732faaac145c2d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjY1YTNkMWJjOThlNWE0YjA1YWU3OTgzMjRjMzQ5YzI1ZWQ3YjljMTE3NTEwNmQwMmQzMzM0Y2QyMDE2MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2OTFhZDU3YjMzOWNiNDI3NGUwOTI5MmViNWMyZmRjZWMzMGE1NDg2NDY1ODFlNGMzMjVmODg3MWVjZTUwZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZWUzYjViMjQ2MWZmYjBkYzRmNzZkYjAxYWM4OTg3NjdlZGRlMjZhOGYwZWI1MGY5ODY0N2RiZWEzYWQyODQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L85-L94",
+          "version": "repo-lines-v1:sha256:1cfccb28bb262e875d764c4a81f598b66948642ff83720a9780694dbd378cee6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODNiN2U5ODMwNThmMDJkMzlhNWZmMWI3NTA4ZWNkZjA5ODJhMThhMzZhNjFjYTg4N2IxNDE3ZTA4NjIzMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0Mzg3ZjNiYjk3NzMyNTNhNjU4Yzk3NWU0MDY5NzlhMDdlNjJhY2U5OTBiZjBlNTY0YmQxYjM4YjRjNGY4YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5d0e08e187f4af6a0ab9ddec507d728",
+      "statement": "RaindropService.saveToRaindrop records a RAINDROP engagement signal via ArticleEngagementStore.recordQuietly immediately after raindropApiClient.createBookmark returns successfully, outside the circuit-breaker bean; validation failures and failed/blocked createBookmark calls (including the fallback-rethrown RaindropNotConfiguredException) both propagate before recordQuietly is reached, so only a genuinely successful save records the signal.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L26-L52",
+          "version": "repo-lines-v1:sha256:1431fc7aeedd9de678181cc528e316bc79a6d82e7d7bd73ea5381ff570f29732:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3Y2I2MTZlNzYxOGZmYTQ4YzMwMzlhNTEwNDZlODk2MDY0MzM3NzYzMzcxMjNhNzI4YzVlNWNkZjcyMTBhMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiZDk3ZTljNDdiNjViMDFiNmIyMzI3OGFlMjM2ZjY4YjE5MWQyZDgyODg1ODQ3ZGRmZjY4MjhhNmI5NzRkZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYTYxOGM3NGU1MzhmZmI3Njg3ZDI0OGQwNjdiN2ZmM2E5NTM2MGQzN2Q3ZTk2ZjIxYTE5ZWM2NmRkNjljYTMifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/integration/RaindropServiceTest.java#L82-L121",
+          "version": "repo-lines-v1:sha256:12c0895d276ed2b1cf398cae49beefef0adb2b3def137de5944c619855e3480d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZTkyYTAwNzZkNWY0MjY4MjE4YjRiZDBmNWJhNzNhMTg4MzBlMGVlYjdiNWY4Nzk2NzQxNWJhOTQ0MGVjMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhOTFhYmM0N2M3MmM4YzJmZDdkYmQ3N2ZmZDI0YjRlNTRkMDM2ZDI2NTU0MzlhMjA4ZTczNTJkY2QyYzE3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4651ee843a647cd871f2916bf7fd24e",
+      "statement": "ArticleEngagementStore.recordQuietly never throws (it catches DataAccessException internally and logs at WARN), so a transient engagement-write failure after a successful Raindrop bookmark creation cannot turn the save response into an error.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleEngagementStore.java#L36-L44",
+          "version": "repo-lines-v1:sha256:1cb3c233cf804642a5abfc1e476fc2710a601b7f4f00d40533532bc15c21fdad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ1NDBiNDkxZGZiY2RiNGY2OWRhNTBiZWY1MjQ1OTNiZDZiYzVjZjViNGFmZjQyMDRlZDk0OTljM2FjZWUwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUyYjllMjFmZGM4NmZjMmMyZWU0NDcyMTg1ZDY3NjQ2N2JkZDFjYmYyZTI0YjRkYzY0NGFiMWFiYjMzMjU0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY3ZTNkY2RmMTE1ZWI5NTkzYjk4YmUwYjhjNmNlNWE5ZWRmNjA1YTVhNjJhM2NmNGJhM2Y2NzdiMWQ5NzhlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5979e3a666d43f1913dc45e8169d33e",
+      "statement": "The Raindrop API client reuses the globally auto-configured RestClient.Builder (adding only baseUrl), inheriting the shared spring.http.clients 5s connect-timeout/30s read-timeout rather than defining a dedicated transport, unlike the Jev integration's own Reactor Netty request factory with dedicated timeouts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L19-L23",
+          "version": "repo-lines-v1:sha256:512de03a21cc9e96c7fef03c9814d74ec5728731dce14191be5d5d9b2e2fdf21:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE1NzFlYTQ0Y2E5MWFkMjBmZThlMjRhZDhkYmE5MjA2ODExZTAyMGRhMTc4MDFmODVkOGQ2ZDE2ZmVhNjVkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM5MGFkNzdlNzMyNzlhZWFlYjFjNDhmOWE0ZDAxNGM1ODUxYTY1YzViZGRiMWNlYTE1MWJjNjZmMjJhNDY2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU1NTRjYTE2M2I4YWYzMzY2ZmQ0NmJkOTYzOTMwY2E4ZGU5N2E1ZmEwYTNiY2ZlNzM1MWE4YzU0NDcxZGU3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIxNmNiNGUyMjdhYmM0Njc0Y2EyOGY5M2Q2N2JhN2Q2ZGIzN2ViZjZjNjY1ZmRlYjIzMGJkOTgxOWIxMDM5YyJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L4-L9",
+          "version": "repo-lines-v1:sha256:ab0b91149cf76ba1212bec31672e7a69a2b4a909887ee3e774f79f35bc62f596:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiZmM5ZmNkOGQxYTRiOTU2MTI1ZGQ3NjIxYjczYzRlMzU0OWJmNTdlYzk1MTQzOWVkNTg4ZWI5MDc1NDEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJlMmY5YTQxNDQ0Y2ViMzBmZDY4MzU3MDQ3MmEwN2U2ZWZlNjZlMjBjZDU0ZjYzZmZlMzI5ZjAzYjc4NTE0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI0MzRmMWVmZGUwOGU3MjI1NzMzMTkzZWNkOGMwMWY1OWYyNjNlODJmY2FjMWExYTU5ZTFlNjViZjRlNmQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzEyYzdmYmIzNDliNWM4NWVmZmIxZWUxNzIxMzI4YjM2YzRlYzU5NDI0MDcyZWIzODgxZjQ3NmQzYjk2MTA5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62467c1ddc3f44fa8c6cb50b3e4ee239",
+      "statement": "myfeeder.raindrop.api-token binds to env var MYFEEDER_RAINDROP_API_TOKEN defaulting to empty, and myfeeder.raindrop.api-base-url is pinned to https://api.raindrop.io/rest/v1, both read by RaindropApiClientImpl's constructor from MyfeederProperties.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L19-L23",
+          "version": "repo-lines-v1:sha256:512de03a21cc9e96c7fef03c9814d74ec5728731dce14191be5d5d9b2e2fdf21:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE1NzFlYTQ0Y2E5MWFkMjBmZThlMjRhZDhkYmE5MjA2ODExZTAyMGRhMTc4MDFmODVkOGQ2ZDE2ZmVhNjVkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM5MGFkNzdlNzMyNzlhZWFlYjFjNDhmOWE0ZDAxNGM1ODUxYTY1YzViZGRiMWNlYTE1MWJjNjZmMjJhNDY2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU1NTRjYTE2M2I4YWYzMzY2ZmQ0NmJkOTYzOTMwY2E4ZGU5N2E1ZmEwYTNiY2ZlNzM1MWE4YzU0NDcxZGU3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIxNmNiNGUyMjdhYmM0Njc0Y2EyOGY5M2Q2N2JhN2Q2ZGIzN2ViZjZjNjY1ZmRlYjIzMGJkOTgxOWIxMDM5YyJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L29-L31",
+          "version": "repo-lines-v1:sha256:3eb372d89568686307979f448683d9c449746f22f59a759ae2fc48154fddc9d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM5MGI5ZTg2NzkzZjM1NjRhMjRhYTM3NTMzYzlkMWFhYWY2MjY5NDMwMzIxOTYwNjJmY2M3ZTQ0YTI2MjUwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM3MTIxY2JmOWQ1OTUzYzU4NjM0NmRhODJmMmEwZDM4ZTAwMjQxMTllNDgwNWExOTliNjE0MDk1MTg4ZmI5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc5MTUyMjdhMGU1YTI3ODMxMTNlMWRlZmU1ZWUwMzdlOGM1OTRjYzZiNmVlNTU3MTU4ZWFlMjI4MjZhY2YxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVlZjE5N2U3NTUxNjJjMGE0MDRiNzkxNzU2Yjc4NGJkZWMwMzEwOTdlYzIwZDAwNjM0ZDQ1NjUwMGM1NzBmOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

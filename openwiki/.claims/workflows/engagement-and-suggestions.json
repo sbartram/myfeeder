@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2527475dba537121c86b238aaf7dc3fbc821ab320e8627b3301fbc0735cfb154",
+  "claims": [
+    {
+      "id": "claim_d30758a3203847579b7bd68bbfe70dbb",
+      "statement": "Every engagement capture write goes through ArticleEngagementStore, whose methods never open a transaction: each INSERT or DELETE autocommits independently, so a failed engagement write can never abort the user save that triggered it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleEngagementStore.java#L1-L45",
+          "version": "repo-lines-v1:sha256:7215f18ff71ee51e124bdc37eb2243e2f959e4cb45bdec019fc769a560a1470c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMGMwYjgxNTU0YWZiNjAxZDU5NDI1MDY3MWRjMGFmNDhjOThmNjZiMzBjNWJlZmNlYzliYmM4Mzk3N2MyNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f15586667cb4cad86d5398bcbf5513f",
+      "statement": "ArticleEngagementStore.record performs 'INSERT INTO article_engagement (article_id, kind) VALUES (...) ON CONFLICT (article_id, kind) DO NOTHING', giving one sticky row per (article, kind) pair; recordQuietly wraps it in a try/catch that logs a WARN with only the kind, article id and exception class name on failure, never the message or cause.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleEngagementStore.java#L27-L44",
+          "version": "repo-lines-v1:sha256:82055ba68bf4df27506c55c8659917a42e74b2a34b59bf0dfbb091acb1b17db9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1M2Q3YTYyZjM4MzUwNTBhMDZhNWQ2N2Q2ZTVlZDlkOGE5MTAzMWQ4ZjQ2YzYwMWMwYTI3YmNkMTQ2NjQwMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZGFhMzFlOTU5ZWJhOWViN2IxOTg1NDFjZjdhZWVkNTQ4ODhiMWU5MmViYjc1MGU2NTgyOTljODUwMDE1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmN2UzZGNkZjExNWViOTU5M2I5OGJlMGI4YzZjZTVhOWVkZjYwNWE1YTYyYTNjZjRiYTNmNjc3YjFkOTc4ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33c80eef93e5435ca3755eadd751cd21",
+      "statement": "There are exactly four engagement triggers, each recorded at one specific call site: OPEN_ORIGINAL via useOpenOriginal's fire-and-forget PUT /api/articles/{id}/engagement/open after window.open; STAR in ArticleService.updateState only on an unstarred-to-starred transition; BOARD in BoardService.addArticle after the save-or-already-present branch (crediting re-adds); RAINDROP in RaindropService.saveToRaindrop immediately after createBookmark returns, outside the Resilience4j breaker bean.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useEngagement.ts#L9-L33",
+          "version": "repo-lines-v1:sha256:c14505c2c43e2d748a96dc1e30215db4585c60c2c98279efcf247a1fb88a81b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YzM3YzE1ZDIyMTdiM2IzNzNiN2M0MDBlZTA4NGFkMTRhNWE0NjgzMWE5Nzc1YWI0ZTQ1NjUwZDY4MmMxMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YjIwY2U5MmRkMTdkNTcwZDBiMjljZWMxNjllZDdkNDg4ZDYzMjJiZTRiOTE5NWU0YWIyNGE4OTNhYjgzOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMzU2OWZiY2E3ZmQxODllNTAzYjhlYThkOGYyZjJlYzAzNWFlMjFlYzFkZDMyN2I0NzA5NjQyZjRjZTg1NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YjI1ZmU5MjNlZjlhNzhjYTFjOWMzNDk2OWQ5ZTRlNzBjYmI3Njg1MzU2ZmQ1NDUzYTljNDllZTM4ZDE2NzEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L27-L53",
+          "version": "repo-lines-v1:sha256:ec13b68686dbbc1c6d16c629df8aa8a01265e51ed3d2a3135d3ee94796551a2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MzlmM2VlMDc1NTc3MDRkZGU4YWNlYjY3MWJjOGZjNmE2ZTkzNjg4YjBmMzI1MzI2MTQ1ODM4MGVlYmMxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleService.java#L78-L94",
+          "version": "repo-lines-v1:sha256:b4ab4d6eebf70729de0eb447915e092ce57115dbdb6a82190097c9856c11ded8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmODBlMjY4YjM5MzY0M2M4ZWZmOGU0ZjdkZWE0ZjYyMmE3ZDlkYTdlY2RlM2E3ODlkYmRlZmEwZjlkMWU0MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYTVjYzVlZTU3ZTk4YWIwZjFkNzAxYmNkNDk4YTM1YmEwNDllOGIwM2U4ZmUzNWJkNjY3MmIzYzJlNDNmNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZGU3Mjc2MDZlNjNkNjFiYWY2ZGIzZjBiYjkxNmQxOGQ2MTUzMmQ5ZDk4ZmRlMzM1NzJlZTJhZjY1NjgzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNzcyYzAxYmVhM2IxMWU3YWExOTM2MDVkOWNlY2I3ZDBiOWE5Y2IyNzkyNDg0MTE5ZGI0ZTMxYmIxYmYyMzcifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/BoardService.java#L63-L78",
+          "version": "repo-lines-v1:sha256:a4e36c0b23a61421697ae844e0bf3a618e7dc903c16b090c3a2a5c77b65092b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmOTAwYmM0NmMwMTE1ZTFhYjZiZWZiN2UwNTE4NzU3YzdhNDQxOGFjNzQ0NmJmYzA4Mzc4ZTRkZDM4MGY1NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZTk3YzM4OGNjMzE5ZGZiODU4ZWYyZTNiNThkODQzZGYzY2Q5NGNlNzJhYzNiMzBjZTBhMTVmYTRjNTU4YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NzcyNjdjNWY2ZjUyYmU4ZWY0NjgwNjcwMDQxMDRiNDkzZmZmM2M0ZDY0NzRjYzdkYTM0ZWYxYmEyZmE2ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a5f005297ef4c038c3e86c3ff70b85c",
+      "statement": "Engagement is sticky: unstarring, removing an article from a board, and deleting a board all keep existing article_engagement rows, while deleting the article or its feed cascades the deletion of its engagement rows via the ON DELETE CASCADE foreign key in V7__engagement.sql.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleService.java#L85-L94",
+          "version": "repo-lines-v1:sha256:90c697eb50ed17ffab6af93b7665b3c2af26bfafb9af426222a1a28795f8fdb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNWI0YmQxMTllNDYzZDFmNzYyMWZjYThhOGY5NDExOWM5OGQyMGVmMTY4ZjVkZWM1YjhjZjAyNDBmMmU1ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYTVjYzVlZTU3ZTk4YWIwZjFkNzAxYmNkNDk4YTM1YmEwNDllOGIwM2U4ZmUzNWJkNjY3MmIzYzJlNDNmNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZmYyMGNkZmVkZDMwZTA0NjBjMjdlNDViNzZiM2E3NmU5OGEzOTBlNTQzZjQxOTc2NzA5Mjc4NWI5YzcwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNzcyYzAxYmVhM2IxMWU3YWExOTM2MDVkOWNlY2I3ZDBiOWE5Y2IyNzkyNDg0MTE5ZGI0ZTMxYmIxYmYyMzcifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/BoardService.java#L63-L83",
+          "version": "repo-lines-v1:sha256:712cf25edef271128d4a171260a71a64a6fd11b4fb72b12535def46bf2eaa1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZTk3YzM4OGNjMzE5ZGZiODU4ZWYyZTNiNThkODQzZGYzY2Q5NGNlNzJhYzNiMzBjZTBhMTVmYTRjNTU4YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql#L1-L9",
+          "version": "repo-lines-v1:sha256:d22810a3cfdde2c943c32d913ab93e6ae2cd27f2fe6d53f6810941e5030f2ade:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAwZjE3MjliZWNjMWExZjM4ODRkMTA4OTJkNWRlNTA1NTRkY2NmOTZiOTcxNjY5YzJmZjhlODEyMTc1ZTVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWMxNzQ0MGI5NDg4MGU0N2Y1MDU4ZjU5MzQyMTQzYjRhNmI0NGE0YTdlOThiNGViODNkNTcxNWNhZmM2N2Y4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d93d37fc02f439e8c2cc0c95a28034e",
+      "statement": "Forget is DELETE /api/articles/{id}/engagement (ArticleService.forgetEngagement calling ArticleEngagementStore.deleteAll), returning 204 with no tombstone; it is reached from the reading pane's ScoreRow 'Engaged: <kinds> · Forget' line, shown whenever an article is scored or has any recorded engagement, with no confirm dialog, undo, or success toast.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/ScoreRow.tsx#L1-L84",
+          "version": "repo-lines-v1:sha256:6ae5092e436d3a8aa85fb3f352d76dcbd1fd321acb99c7b13dcbb8d6ae63476c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMzM4OTNlNjdmM2I5NjcyODJhNjEwNmI5ZmJjY2I3OWM4ZWI0MDczYmI4ZGNiYmU2MGYwYTJiNmRlZTMyOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleService.java#L71-L76",
+          "version": "repo-lines-v1:sha256:e27c1abd4e945339270a3504d6225e36dc94fdfdbc918c1285e114d3d44453ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRhZjg1NmNhYTA2MGYxODBlMWE5MjRlYWUxMjVkZmQwY2Y1NjhlMjViNTBmNzA5MmYyMjE5N2ZiZGVjZTdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM4NzEyNGM3YWViN2Q3NmIzZjcxNmE2YTljM2M0Zjg4YTY5ZTkzYzk3NWJhMmIxZGE0YTUxMTJkNzNiZTZmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc1Zjc4NGMyODEzYWI4MTZmMjZiODNjN2M4YzVlNTFjMmNiOWM1Nzc1YjY3N2JmNGIyYjVmZGQ3M2U0NGFkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee8741e08dc04001899c58d18d38d440",
+      "statement": "afterEngagement (hooks/engagementReaction.ts) is the single post-engagement reaction run after open, star, board add, Raindrop save, and Forget succeed: it invalidates ['interest','learned'], ['interest','suggestions'], ['articles'] and, off Priority, every other open by-id ['article', n] query, but never invalidates the extracted-content query ['article', n, 'extracted'].",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/hooks/engagementReaction.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:d90d01a9f0a8b8427accd35408db3c67fdb738ff56d447a3b38dcce00a7fe83c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjNkOWU1NzU2NjEyNDVjYjUzYjk1ZWJkMjNmYzBiMTFmZmFlYTMxNjgxNmYwY2Y2NjUyMDhiNTBhNWI4NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b70f310294a46fcac634da5f68bedde",
+      "statement": "afterEngagement refetches ['article', id] directly with staleTime 0 and retry false so the reading pane shows the post-engagement badge immediately; on the Priority route only, it compares the refetched interestScore to the loaded row's score and, if different, patches that one row via patchPriorityArticle and sets rankingChanged, while never invalidating, resetting, or refetching ['priority'] itself so the triaged list never re-sorts; the compare is skipped while a vote on the same article is pending; the function never rejects, so a failed refetch is silent.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/hooks/engagementReaction.ts#L28-L86",
+          "version": "repo-lines-v1:sha256:fb87baebeef98da5ea2cfe114fbee183bb091a4968f0f86454c2b94da284d4f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiOTRlYjFlZjhiZGNiZWRlYjM1OWRkNDg3ZjBlNWFlMmRlY2VlYWEyOTc5YzQxYzM2ODEwN2U5NmJmMzZkZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07949709d2da48978d1f0216d9a77152",
+      "statement": "Unstarring an article, removing it from a board, and toggling read/unread status do not call the post-engagement reaction, so they do not refresh learned weights, the article cache, or Priority.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L59-L68",
+          "version": "repo-lines-v1:sha256:17fe912b0bdb93e626de9f2ae06cf2d810e837a0a3707dcee87a4fc17699521c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxOGZkOWNkNTViODAyNjZmOGE1OGQyOWE2NDNiYTY4NTMwNWEzYzVkNmFjOTAzZDE1OWRjNWY4NGQxNWU5ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYmIzYzYzNjkxZjlkM2ViZDBlNzZiMWM1NDdhMTA2NDU4ZTk4ODUxOWQyYzVkMzM1ODcyM2U4ODkyOGIzOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxZmY1OWVhNTk2Y2NmZWZkN2YyNDQyODIxZGJiZTEwODI1Mjg3NGZiYTY0YjhjYmUyMTcyMzA5NDA5ZmRkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNzQyMzFkMjA5MGE3Yzk2ZGU4Y2I2ZGNkZWU4ODU5ZDQyMjQ3MTAyZGRkNDQwYWY0OTM3MmRlZmI4ZWUxY2UifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useEngagement.ts#L1-L58",
+          "version": "repo-lines-v1:sha256:992a2be6ead0d01ecb53fd35af59acbbd4895fe188549ac2de50fee332a4f05d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYmUzMzQ1ODFhNDk4OTdmNTY4MGJkMTMyZWQ5NWMyOGUwOTY3YWE3NGZmNTdhYmI5NDgxOTE3ZjdmZGVlNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5964d8a25334e3d89c93635b8877f9d",
+      "statement": "TopicSuggestionStore.CANDIDATES selects an article as a gap-discovery candidate only when it has an article_engagement row whose latest (per-kind-first) created_at is after the 30-day cutoff, has a SCORED article_score row, has no article_feedback row, has no topic_suggestion_dismissal row, and its best noul across all article_topic_score rows (0 if none) is below the configured near-miss threshold; article_engagement keeps only the first created_at per (article, kind) via ON CONFLICT DO NOTHING, so re-opening an old article does not refresh the window but a new engagement kind does.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/TopicSuggestionStore.java#L1-L45",
+          "version": "repo-lines-v1:sha256:e33b22c0efcc20f3dfd0b89d2ef2b18a3932514ed868d13cdd348a755f8e1c31:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NzAzODVjZTU1MjYyYTI1ZDdjNDQ3YWFmYzI0ZTE2MTkzY2VkOTNkZjRjMWVmMGIyOGE2MzI3Y2Q3N2Y2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_260e674563ec4dcaa5d35015dfcc5f29",
+      "statement": "TopicSuggestionService.list() orders candidates by badge ascending, then latest engagement newest first, then article id descending, returning at most MAX_SUGGESTIONS (10) items plus the total count of all qualifying candidates; a candidate whose SCORED row (and badge) disappeared between the candidate query and the badge lookup is silently dropped and excluded from both items and total.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/TopicSuggestionService.java#L1-L69",
+          "version": "repo-lines-v1:sha256:f59acfeebaab1723278e0b57d5b4f0e7a31335af8099ec8f10830be8ec1f386f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26505397a0c447e3b32f1836d7be4928",
+      "statement": "TopicSuggestionStore is the only class that reads topic_suggestion_dismissal; the ranking SQL in InterestScoreQueries never reads it, a fact guarded by V7EngagementMigrationTest.rankingSqlReadsEngagementButNotDismissals.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/TopicSuggestionStore.java#L13-L23",
+          "version": "repo-lines-v1:sha256:44999b66295f7973e93bc06193c0c65f0ef41f5457822661c2d1bc2790f34b3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NTZkN2NkMjY0ODc4ZTE4MmNiMTIwZjNlYjYwOWZhZDM2YjE4Yjk5ZWJjODhhYjIxMDQyNGFhMTBhYTI0NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMTU0ZjU1ZWM4YzllZGIzZDE3NGRhY2ZjNjRkNzEyMTA1OWU0YWZiZDQ0ZGY4NWI3NDI0YzNkOGM4NDVhNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMzZmMGU1MTVlOGY1OGQ0MmI0MzIyOTg2N2U2YTQ2NzJjMThlNzBmMTY3OTczNTMwZjJhYzllOTAxNmYxN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5d203f63bea4232ad88365a2ee89177",
+      "statement": "TopicSuggestionStore.handle writes topic_suggestion_dismissal via a single 'INSERT ... SELECT ... FROM article ... ON CONFLICT (article_id) DO NOTHING' statement that keeps the first-ever reason on a repeat, inserts nothing for a stale/missing article id without throwing, and opens no transaction of its own so it joins whatever transaction its caller is in; Dismiss writes reason DISMISSED and a topic created with a sourceArticleId writes reason TOPIC_CREATED.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/TopicSuggestionStore.java#L59-L72",
+          "version": "repo-lines-v1:sha256:ec13ea819677c5193cff008146c6e33cb4f175d8ace2a39d0c25ab8351efa954:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYzJhYjVhMzAxNDkxODY3MGQ0MjdmNjkxY2VjNDNmZTVlM2U2ZDZmMGRkMWNmNzQwZTM1ZThlYjA3OGNiNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/TopicSuggestionService.java#L58-L68",
+          "version": "repo-lines-v1:sha256:e279eafd8c0aea6e5806274116f3e0ff6352aad5e618eaa28d109839a6a0c2c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2Y2ZjMTIwOWJjOTY4MWM2NjY0OWQzMTM4N2E2ODk2NTM4MjFmYmE3YmFlNGJlOTkxYjQxMWI1ZTk1MmRlMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_100d7cf290934717868bd4617c2d43a5",
+      "statement": "InterestService.createTopic is @Transactional: it enforces the 25-topic cap and validation before any write, saves the topic, and, only when sourceArticleId is non-null, calls suggestionStore.handle(sourceArticleId, TOPIC_CREATED) in that same transaction, so a failure in the dismissal insert rolls back the topic insert too; this atomicity is proven by TopicSuggestionApiIntegrationTest.aFailedDismissalInsertRollsBackTheTopic, which forces handle to throw and asserts both the topic count and the dismissal row stay empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L68-L94",
+          "version": "repo-lines-v1:sha256:c793737d051a95df5231a0e2969574990b92b3f03db63028ee307b4339507497:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGM1NDIwNzY5N2Y1YzkwZGQzYzNjYTBhMGQ2ODY1NmRkNDU4Zjc3ZTdlMTQ1OWYxMzA5NjI1MjMwMzBjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNzcyYzAxYmVhM2IxMWU3YWExOTM2MDVkOWNlY2I3ZDBiOWE5Y2IyNzkyNDg0MTE5ZGI0ZTMxYmIxYmYyMzcifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L278-L291",
+          "version": "repo-lines-v1:sha256:6fe25f1280595f81bf10271621fa577857033ccee008225882b39be103fb4b24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NWU3ZWRiMjllOWVkOWUyYmUxMzFjM2M0MWRhOTRlMmZhZWQ3N2JiMWFiZDAwYjhjZjYyNDMyODQ3OGJkYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNTY3MDg3ODc3NmU4ZjZlMzg3YjE2YjUxMjNlNmI4OTU5ZjBmYWYxZTIxMGRjZjFhMTBlNjIwMGIyOThhMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMGJiZmFlNjc5NzRkMjI3NjZmYzBlYjI4MmM2MzY1Mjg2MTFmNjYyMDdhZDcwNjZjNDAyZDBlMTJhYjBhNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a13b08aaa6f40b6af12d7a325000130",
+      "statement": "Deleting a topic that was created from a suggestion keeps its topic_suggestion_dismissal row because that table has no reference to interest_topic, and there is no un-dismiss endpoint for either DISMISSED or TOPIC_CREATED reasons, so a handled article never reappears in the suggestions list even after a later engagement.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/TopicSuggestionService.java#L58-L62",
+          "version": "repo-lines-v1:sha256:91930dbd88da13c2b356ee2c6471b3e099211219c837194ffbaabeb89066f01d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QxZTFlMjYwYmRhNzcyZmFhOTgxNTVkMzgwOGYwOTVjOGJkMmE3ZTlhNTM2Y2I3N2I5YTQ3YzcxNDQ2MTY3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjZmMxMjA5YmM5NjgxYzY2NjQ5ZDMxMzg3YTY4OTY1MzgyMWZiYTdiYWU0YmU5OTFiNDExYjVlOTUyZGUwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjcxM2ZhZjI1M2NhYWI4ZTI3NGUxZjNhN2FmYTRjNzE3NDgwNDA1OWE2ZDQ1NDQ2YzAyYjcxZjY3NDAyY2NlOSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql#L11-L17",
+          "version": "repo-lines-v1:sha256:c3a1ac23b0be05c5c4cb2ab099c2ec1ae8eb989acc6062755816b686fbbc29f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2MjM1ZGZlMmYxMTI5MWNjMmI1MDEyMWFmY2Y5YmRkYzg1MzM4YjQxMjg3YTdkYTE2ZWM2N2RjZjVjZDRiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIzMGY2ZDMyNGQxZDBhY2JhMjM1ODFlZmRmNjQyY2EwYWY1YTEzNDJiMTUwOGRkZTI0MjU3ZmY4YzA3ZmUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L267-L276",
+          "version": "repo-lines-v1:sha256:d0460e3290bee9c20725c1cf0fd71e51a7711b9aa003988834c66f8d3a77d512:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NGYyMDYyMWMwMjlhMDhmNzI3YTZjZTcxYmNkMzBhYWI2NGY3NmUyN2ExYzUwNjMzOWViNTYyOGEwZWU1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMjFjNjZmOWY2ODcwMjY5MTc2NTQyZmY1MGE2OTliNzc5YmI2YzMwNTEzNzg3NDY3MjI4MGFjNDEwNWJmNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0ea94a1958241dca919e05b5b70811e",
+      "statement": "Nothing in the suggestion lifecycle (listing, dismissing, or creating a topic from a suggestion) calls Jev; TopicSuggestionApiIntegrationTest asserts this with an @AfterEach neverCallsJev() that verifies JevApiClient.judge was never invoked across every test in the class, including the atomic-rollback test.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L75-L78",
+          "version": "repo-lines-v1:sha256:f98def0917adb89a9fbe3aadec8da18e2ab1a951014cddf87be706a7cda557ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWRiNjFkZWE5ODc3ZjRlOGRiZjgzOGI2MjVjMjJlNTAzYjI5ZTk3MTgyMjQzZWZjNjE4MTU3NzJhNTQyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI5M2M3N2Q1ZDk2ODk5MjFhOWRhYTA1YjgyN2E1MTY4MmVmOTA3Y2FhOGFmOWI5OTQyNTdhNWViYTY5YzI3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThlYWYzZTFkYjI4NGY2YTZmZDRlMDY2YWUyZmI2NTRhZTY4ZmRmY2YzZTdlNGRjYTRjMmRkMjE0YTQ5YjlkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6486dd2534df42f4b5506bc1ec5b6a0e",
+      "statement": "The Interests dialog's SuggestedTopics section is hidden entirely (including its heading) when the suggestion list is empty, loading, or failed; a row created via Create topic shows 'Draft added' with no actions while unsaved (preventing double-drafting), and the same sourceArticleId draft-creation path is shared with the reading pane's 'Create topic from article' action, with TopicRow sending sourceArticleId only on create, never on an update PUT.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/InterestsDialog.tsx#L602-L693",
+          "version": "repo-lines-v1:sha256:f24000bf50a0ae767f999abb70f88cd27f8d65f1f9d689055409bdfda11fcf14:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZDI0Yjc0YWNmYjBkNzAxNjc0NTU5NTIzMzVkMDY0ZTQ1MjM5MjI5ZTY5NGE5YmUwZDg3YTk4MTk0YWYyNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca9a46373f1144d99b5b6cda9bad58a9",
+      "statement": "useTopicSuggestions uses staleTime 0 so the suggestions list refetches on every Interests dialog open, and is also invalidated by invalidateAfterLearnedChange (every vote and every engagement reaction), by topic create/delete, and by Re-score and Dismiss.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/hooks/engagementReaction.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:d90d01a9f0a8b8427accd35408db3c67fdb738ff56d447a3b38dcce00a7fe83c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjNkOWU1NzU2NjEyNDVjYjUzYjk1ZWJkMjNmYzBiMTFmZmFlYTMxNjgxNmYwY2Y2NjUyMDhiNTBhNWI4NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useInterest.ts#L186-L218",
+          "version": "repo-lines-v1:sha256:0afc3af052e8e6af4f9f3196bff5707c68dcecdf9655383dbb699456d55e7c42:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMzVmMjlkNWJkMGE4YWVkNDgwMDg0NzhkY2ZhODk1OTU4NDJhN2NiMTEwNzkxNjE0MzcwMTAzNDZhZDkwZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNmIzOGYwY2QyYjhiNTNlNDkxNDJlYzAzNjQ5NTkwOWRlMTY0YWZkYjU2MDkwMDI2NjY0Mzg5NTQ0ZDE1MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

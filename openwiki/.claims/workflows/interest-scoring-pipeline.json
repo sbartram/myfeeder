@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ddd38228eeeff24ebbe0c1c323c9008678361d53e9f2264a689d6d1fb02e236b",
+  "claims": [
+    {
+      "id": "claim_507e7081c6eb4681bbe2f55c4e9b92a2",
+      "statement": "FeedPollingService publishes ArticlesIngestedEvent after inserting new articles; InterestScoringListener, a @TransactionalEventListener(AFTER_COMMIT, fallbackExecution=true), runs inline on the polling thread, checks jevApiClient.isConfigured(), and calls ScoringQueue.submitIngested(ids), catching any RuntimeException so it never reaches the poll's own error handling.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/event/ArticlesIngestedEvent.java",
+          "version": "repo-file-v1:sha256:b33e2fcc6e69113d5a0244d99093c0f4888f2385b8f246cf85e38221cdfb823f"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedPollingService.java#L85-L85",
+          "version": "repo-lines-v1:sha256:92f09374cdd6a52a24f4ae20d82926a1ce4f8c86e3a2836db33f81f35619d6aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmMDkzNzRjZGQ2YTUyYTI0ZjRhZTIwZDgyOTI2YTFjZTRmOGM4NmUzYTI4MzZkYjMzZjgxZjM1NjE5ZDZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmMDkzNzRjZGQ2YTUyYTI0ZjRhZTIwZDgyOTI2YTFjZTRmOGM4NmUzYTI4MzZkYjMzZjgxZjM1NjE5ZDZhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VjMjRmMDhjNzUzNTZmNDA1NjMzYTY5YWNlYjlhNDhhNzc1MjJmNmJjOGJmMzIyNDkxODA1NjE3MzBkZmExZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUzZGRkYTFiNGVmNGQ0NjM4Y2IwNWU1ODRlZDgwMmY2Y2RkOWY0NzA4YTliNjEwMTJiZjY0YWM1NDhmY2U3YiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestScoringListener.java",
+          "version": "repo-file-v1:sha256:629db8c5fc988892fff592a9d91f3419ccbd1582a39552b1ba0ddb4e0f1651b5"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf71fa30fda74cfd837c04656b828eb8",
+      "statement": "ScoringQueue.submitIngested re-filters freshly ingested ids through ArticleScoreStore.filterNeedingScoring (the same eligibility predicate used elsewhere) before submitting them newest first, preventing an old back-catalogue import from flooding the scoring queue.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L196-L209",
+          "version": "repo-lines-v1:sha256:96ad5fc939cf444d9cea28670742d75e00690b550dc694591afa02ab7d814480:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOWU4YzZiNzBhNDRkZmExN2NjN2RlNTMzODliM2VjZTg4NmNiNDRiMDNhZWJlNDBmODBmZjFmZDA2NTdmYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNDQxZmY5NmI3NTA1YjRjZDgxNWU3MDgxZDkzZWYzNTUzYjgxMmIxOThlNjkzM2QzMDM5ZGEyOTE1NGUwYzcifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ScoringQueue.java#L43-L48",
+          "version": "repo-lines-v1:sha256:0dcb7ddbfebc6fd9825687d020471bd696c64965f68697dd92de049e1dacc0a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdjYWRiYzAzZjBmMjhhNDY0MGUzNjQ2ZjVmNzFkNjhhMzc5MjczZmE4NjZmNTBjM2U3ZDBlYzViN2YwNGI1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YzYWJkOWM1NjY1MDdiNzA1MGU2MmM4NTE4OGFmNzFkODYxYTk5NGYzNTM5YTI1MDZlNmQ0ZTQ0MzdhZmE2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7088e9ef41b34450bcff58a043c96587",
+      "statement": "interestScoringExecutor (InterestScoringConfig.EXECUTOR, threads jev-score-) is registered with defaultCandidate=false so it does not satisfy @ConditionalOnMissingBean(Executor.class) and silently replace Boot's applicationTaskExecutor; its core and max pool size both equal myfeeder.interest.concurrency (default 1) with queue-capacity 1000, and no @Async is used anywhere.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/InterestScoringConfig.java",
+          "version": "repo-file-v1:sha256:b1f6d879b7f1819a44b5ba28707b7b06ebddba5d574118f8ee168a8f1ccd9e87"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ab1515277af426fa19e748086c89148",
+      "statement": "ScoringQueue tracks in-flight article ids in a ConcurrentHashMap-backed set to avoid double submission, releases an id in a finally block when scoring ends for any reason, and on the executor's default abort rejection policy (TaskRejectedException) releases the id and counts it as dropped rather than letting a discarding policy leave it permanently marked in-flight.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ScoringQueue.java",
+          "version": "repo-file-v1:sha256:4b9183c5c46b67f409ce2f7c1233d4b82ac25e8b0bcb777e3dac9e6c05a83393"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4fd7712859a4447b13394345f441525",
+      "statement": "InterestScoringSweep is the single periodic drain loop for interest scoring, covering launch backfill, outage recovery, a key configured later, first scoring after a profile/topic is saved, and the Re-score drain, because the needs-scoring state lives entirely in the database.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java",
+          "version": "repo-file-v1:sha256:edc658400f8bc72eb4b534f45adffe20b1441aefe8fa438dfab6ec25a3debe6f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6032876ec31448f8093d143a065ba32",
+      "statement": "InterestScoringSweep runs on the shared Spring scheduler thread via @Scheduled with fixedDelayString bound to myfeeder.interest.sweep-delay (default PT2M) and initialDelayString bound to myfeeder.interest.sweep-initial-delay (default PT1M), only selecting and enqueuing ids while the actual Jev call happens on the interestScoringExecutor.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L64-L71",
+          "version": "repo-lines-v1:sha256:efb1496cb014b549d21e589c8fc37944148e53b69e4b7140f5e121358351d3fd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmOTMwYjE0ZmYwYzJhMDQ2M2YyNTIyNGMyMDU2MWQxNjQyYjgzZGEyZTRhZTVmZWY1Zjg3N2Y3MmNjYjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA3ZmJiYWQzMzliZDQ4ZjY2MDBlYjJmYjE0NmYzYzM0YWI4ZWVkYjk3MGUwZDUyNjUxZWUwZGUxODZlMDRkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExZGExN2ViYzhlOGExYmZiMWQwZGVmNDk0MmYzMmY2ZWVhZTQxZGQyNTAwZGY0YWY4ZjY4MmQwN2IzYjQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMwNTQwZDg0NDc0OGQ2MWVlZjE5NDE4MWU4NTZhOTA4M2E0YWE4MWZjN2M5NTk4NTU0YzFiMGYxMzYzOGMxYyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L37-L65",
+          "version": "repo-lines-v1:sha256:4e04df591ea580118f9c36ec9a5c7175f635a86e734bf161c282fc7ee59c4c57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYWY4OWQ1OWRmZjI4OGY5Yzg4YjExYTYzMzI0OWQzOGNjNjk2YzgyYzQ0NjA3ZDBjM2FkYjNjZmY4Mzk4MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzOTJmYTAzMThkZmNiNGNiMjQ4MjU0M2E2Nzk0YWMzOWU2MTYwNzFlNjlkMDIwNTViZmUzZjY0M2NlMDIzOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjMGNlOTc4NGQwYmQ5MzcwOTFiOTE0MGQyZDI3NzU3YWQzZWJlYTM4NGM5MzdiMDRjOGY4NWZmZGFkNWRhNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fa8922086024888872831e792933169",
+      "statement": "Each sweep run skips entirely (no-op) when Jev is unconfigured, when the jev circuit breaker is OPEN or FORCED_OPEN, or when the app is in cold start; HALF_OPEN is allowed to run so the automatic OPEN-to-HALF_OPEN transition resumes scoring without operator action, and the run also skips when the scoring queue has no remaining capacity.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L39-L65",
+          "version": "repo-lines-v1:sha256:20f04802a2a1ab43601997f2e3a0ddf0b1ded34cd17c295f55b4e18e86a674cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNGQyMTRhMDgxNGQ1YTYwZGFlNTNhNmZkZTI4MjI0MzY1NWJkZDU0OTdhOGM3N2ExODNmYTZkYjE5NDFkOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNWIyYmRlZDFlNDdlNzRmMjA2NWZlNGU4ZTMzODdhMjQzZjQ1Njg1Y2VlODVkNWM1NTZlMmU5OGZiZTBkYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjMGNlOTc4NGQwYmQ5MzcwOTFiOTE0MGQyZDI3NzU3YWQzZWJlYTM4NGM5MzdiMDRjOGY4NWZmZGFkNWRhNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d530570d44a748148d6dc1472fa94900",
+      "statement": "Each sweep run enqueues at most min(ScoringQueue.remainingCapacity(), myfeeder.interest.sweep-batch-size) eligible articles, selected newest-first via ArticleScoreStore.findNeedingScoring, and any RuntimeException from the sweep body is caught and logged at WARN with only the exception's simple class name.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L42-L45",
+          "version": "repo-lines-v1:sha256:8406f5b574e401538627b7b1e3859cfb2130219e12782c9594d22297c400c959:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg0MjViNmZhMGE2NDJkZjI1YzI1Zjc1ZDIyMTFmYWJlYTQwMjIxZjE2OTM2YjBhNzU4N2Y3ZTUwNTA3Y2FmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiMTI5ODI2ZGM0NjY0MjYyYjdkZTI3OWVmZWNjMzgxMTgxMzVmYTc2OGViNjNkZTkxMTQ5MWRlNWFjMWY2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkOGI0N2NkYTVmYWU5Nzk3OThiYWE4MWY1NjljOTc3YTg1YTNjMWU3N2YxODQ5ODM3YTFjZmMwOGFiNDdiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUwOTYzZjkwNzhmMzI5NDc0MjA4Y2E1MjdiNDM4MTRkYTVjMjdkZTFmODE0NmJlMzZmYTNkZjIzMTU2YmU3OSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L52-L66",
+          "version": "repo-lines-v1:sha256:33d66dbfeba89534059454f9d28c617b53e979f19855d27c6aa5bcecc89abcc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNzdiMDJmYjYyYmFlZGJiNWZhMTM2ZjY4N2I1M2UwNmI1NGYwMDk2MDg2YTRlMDM4NTgzZTQzNzE1Mjc2OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMDBjODY1ZTQwOWVlZGU0MmU3ZDY0Yzc4Y2UyYzljNzU1ZTdhMjk1MTRiMGY4NjNhN2Q0MTAwYThiOTVmYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNjQ0NzQ0NWQzNDlkZGZjZjFmZTBkM2RkMGRlYzcyOWMyYTA5MzY3NDM3ZjAzNTllMzM0ZWQyYmE3MjEyMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOWJjZjlmOTZiYjExOTk1ODJhYTUyMjMzNDQ5ZmQwM2RjNzA4NmExZDYzMzk4YzVjYTBmMTJmYjdlNzQ4MWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3d53a9087d34a7a8e099a5effd9c046",
+      "statement": "ArticleScoringService.score() calls JevApiClient.judge() exactly once per article with no spanning database transaction (only ArticleScoreStore.writeScored is transactional), never retries on its own, and never checks the circuit breaker itself so a HALF_OPEN breaker's probe call goes through judge() normally.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L26-L34",
+          "version": "repo-lines-v1:sha256:d713cb4d0978358ef677039f278acc8d5f5fd22462477d84f6e29ef48e784a39:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFjNzJmOWJiZWEyMTg1M2FlMTU0Yjg2OTU3ZDI0YTE0NjkyMjYwYjNjMDVhMzA1ZjQwNzgzNGUzZjkxYTQ0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBmZmJiM2VhNjYwMmYwMzBhYzNmZTcwYjI3MWJmNTRlMzgzYmQxMTAzMDFhMGExYjZlNTUwZTRiNDAzY2U5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_68dc20ab5aae42be8c699a2083c8cb88",
+      "statement": "ArticleScoringService.score re-checks isConfigured/isColdStart, re-loads the candidate via ArticleScoreStore.loadCandidate to re-apply eligibility at dispatch time (silently skipping if read/aged-out/already-scored), writes SKIPPED for a missing GUID or no judgeable text, and returns with no write if the rubric-derived question map is empty due to a cold-start race.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L44-L74",
+          "version": "repo-lines-v1:sha256:d08b55a5e645a2d18cedb6e51b7906fff38a192b70a698694ca9868ed707d1da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NmNmZDA4MGU1ZDIwMzVjNmJiNTYyOTJmNjY4NmEyYTM2NjI0YmVhN2EzODA3MTE1M2Q0N2ZkMTM2YjQwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMTE4MTExNmY5ODA0MmQwNWFlNTkwNDdlMzdjNGZjYzMwZDlhYjU4OTM5NzY1MGNmOWU5N2EzNDFiNjQyMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkOWYxMjE1Njc5OGM2ZTQ2MDc2MTYwYTdiNzBjNjk0NzQ3NzE1ODUwMGEwYjhlYWJmYjNlNGM3NWRmMzc4OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32fb2adcfe344df792f40849a9a93edd",
+      "statement": "After a successful judge() call, ArticleScoringService.score discards the result entirely (no SCORED row written, no FAILED attempt recorded) if the profile version or any topic's version changed since the snapshot taken before the call, leaving the article for the sweep to retry; changing only a topic's name or weight does not bump that topic's version and so does not trigger a discard.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L87-L120",
+          "version": "repo-lines-v1:sha256:ffe7bac3fa3c627440248965530b32a32f9e17619865193974d296c3507fa68d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNzU3MDM1MmM1NDE2MDgzYjZlNTA3NjFkNDI0M2QwYzljYjU2MGEzZGM0N2Q3NDIwZTM2NDNjMjU5MzIzNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZDQ0YTZjZGI3ZjdjOGM1N2ZjNWYwOWE3MjA3ZGViZDNmMjJhM2U1Zjk1MDRiYjk5ZTU2NTgzOGUzMzJlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNmRjODBiNTZhN2UyN2JiZjgyOGRmMWE4OTA0ZWQzYzczMGFiYTQzZmNmOWU2MDNkMTdkZmRlNGYwZGRiNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f80bbe63a5fe442099c2ba7ffe54ba24",
+      "statement": "ArticleScoringService treats an out-of-range or malformed judgment answer as a failed attempt rather than silently dropping it, and if the final writeScored call itself throws, it still records a FAILED attempt because the Jev call was already billed.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L95-L108",
+          "version": "repo-lines-v1:sha256:7f3ca09e302669522d6a645056dc6847a554e9f7db4a8543bc8fd708b6520031:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmE5YWE5NTdhN2I1NTQ5ZjRhNzJkMmFkYzQyMGUwZGJiZWFkMzIwZGJkNmQzOGYwMDU5ZWFlYTBkNjFhMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3MTUyNGQ4OTcwZDY4MjkzMDUyNjhiNGIwZDQ1YWE3MWNmNzgxNmNiYWE0NGM2OTE3MGVjM2RlOWEzMDJmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YzA1ZGJjMmNkYjhmMjlhYjkzOGIyYTQzNTdhNjQwOTBmODM5YWJmOTc0M2U5YzJjODVmOTA5YjJhNzNjZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90f3c5ce883e4bf2b96ed4579cf8801c",
+      "statement": "InterestStatusService.status() assembles {configured, breakerState, coldStart, eligibleUnscored, failed, tiers} from live sources, with eligibleUnscored and failed both sourced from one ArticleScoreStore.counts query so they form a consistent snapshot; breakerState is read from CircuitBreakerRegistry without tripping or resetting the breaker, and coldStart/configured are delegated to the single shared predicates.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L218-L227",
+          "version": "repo-lines-v1:sha256:33700a9049cccdbb85603b13d60cd3b9981fb5dec5a0f08dd9b5671c4f736b98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZjQ3NzIyMDUyM2FjMWJmZTJlZjBhYjllOWI1MTg0MzM4OWY4MDBkYjRjNjU0NTg2M2NiNDk3NGMyNDg5ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YzU5OTcwMDU0MmRlZDUxZDU4NzA5MDZjYmU0OTg0OGIyOTYwYmMxYjNjNDIxNTM0Y2YxYWFkM2FjMjQzZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMGM4NTMwMWRkN2RlYzgwNzQwNDM0NGQzY2M3NGEzMDAxOTQ3OGJmZjM3ZWU1Y2UwYTA2NWU4MTc4MTA0MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NTY3YTIxMmYzMWRkNzllYjliOTVjODlkNTFjODgwODBmNjE4YWFmNjY4OTZjZGQ1OTg5NDczMTU1NmMwMjYifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L74-L80",
+          "version": "repo-lines-v1:sha256:8139094e41fb1c3d9f6af21f77dff70568b75438fe34f831fb01367a5097b169:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNkMTExNDQ4Y2VjOWVkMTY5MjYyMTVhNmQ3NmVjN2I3OTdjMGFlNTA3YmUyN2VhMjQxMjlkODNjMzk3ODUyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZlYjYxNTgxYmRmOWVhZWMwZTY1YzYxNDViNWQ2MTQwZGI2MzFkNzg1M2M2NmRhNDZiODgyMTA3NDlmYjY4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAyYjk4ZDdlMzA1ZDI4YjgyNmI1ODdiYWMzYzhiNDg1OWUyODQwNGExNmNjOTgyYWNiYjZjYjUwMjIyOTEwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY2NjkzZDQ1ZjI1MzM0YjRhYjJlMTg3MGRkOTQ1MzY0OGU3NmJjMDFjY2Y2MTlkMGIzN2IzNzkxMWIwNTY5OCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestStatusService.java",
+          "version": "repo-file-v1:sha256:68e5c32bdfe3200848221bf274692396017573fa7e7df13a5ade54b198113883"
+        }
+      ]
+    },
+    {
+      "id": "claim_651f13f1f4914d06b3aac32572e3bff1",
+      "statement": "The frontend's useInterestStatus hook polls /api/interest/status every 15 seconds only while configured && !coldStart && eligibleUnscored > 0 (the same condition driving the UI's 'N waiting' line), and continues polling through an OPEN breaker because breaker recovery to HALF_OPEN is automatic; useInterestTiers reads the same query key but never polls, falling back to default tier thresholds until the first response.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useInterest.ts#L14-L44",
+          "version": "repo-lines-v1:sha256:22f896f3be16d34170281efaee78f4607f451cf36255debba1dafb1e8fd57efe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNzFjZTZhNDg3MDA4Zjc3MTUxOGIyY2E2NzdhMjBjOWJjN2NjNDJjZjRmNmY1YWEzNDM1NzliYzZkYmFjZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MmM0ODFjMWQ3YTk5NjNmOGM5MzJmYWIyMzUyMjgwMDAwMGMzMjAzODg4Mjg1NzY0NzM1MWFhZTRlNDk0NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNWVjNjE5ZmJjZTdjYzBiMzMwZjQyODFkNzM4NzhhMDU4ODFmZjRhM2I5NmJjNjRhNGIwMmIyNDJiMWY2ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6398953084294dfda04038d12467141b",
+      "statement": "Every ArticleScoreStore query (sweep selection, dispatch recheck, status counts, Re-score scope) shares the ELIGIBLE predicate (unread and published/fetched within myfeeder.interest.window-days, default 14) and the NEEDS_SCORING predicate (no score row, or a FAILED row with attempts under MAX_ATTEMPTS=3), so all scoring-related views of eligibility agree by construction.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L35-L45",
+          "version": "repo-lines-v1:sha256:124b08169abd2c0f6d4e4cdca2401cda4742f97f9ff9eb3e8ee3d74075768c37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYjEyOTgyNmRjNDY2NDI2MmI3ZGUyNzllZmVjYzM4MTE4MTM1ZmE3NjhlYjYzZGU5MTE0OTFkZTVhYzFmNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNmFjMWQ2YWVkZTQ1M2Q1YjVkMDA1ZDg4NTU1NGEwM2ZhNjdkODUwNWI3MDVkZWM3Y2MzN2Q0MWY1OTRiZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MDk2M2Y5MDc4ZjMyOTQ3NDIwOGNhNTI3YjQzODE0ZGE1YzI3ZGUxZjgxNDZiZTM2ZmEzZGYyMzE1NmJlNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cf15822e4d04791a1e2790b42719c6a",
+      "statement": "ScoringFailure.isTransient classifies rate limits, server errors, connection/timeout failures, an already-open breaker, a missing API key, and 401/403 as transient failures that write no article_score row and burn no attempt (since an outage, rate limit, or bad key is not the article's fault and the breaker already pauses the sweep); every other failure, including unanticipated exception types, writes a FAILED row and increments the attempt count, bounding a persistently failing article at 3 billed attempts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ScoringFailure.java",
+          "version": "repo-file-v1:sha256:1624f9236aa77bd889ceaf3bec2fdd4ac1ccdb96fd31a68bcc2be1065863788a"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdbafb407908455cb84379cc809af74c",
+      "statement": "ScoringFailure.describe renders only fixed text for storage and logs (exception simple class name plus HTTP status and request id for API exceptions), never the exception message or response body, since either could echo request content.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ScoringFailure.java#L39-L47",
+          "version": "repo-lines-v1:sha256:d11931b66db0d92fd760cf113aa28ffdbfc3eab5370eba56b1353fb9914eba3f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEwYTk1ODUyYzI1NTI0MjMyMzQyYjU5ZjBlMGNjMjVjYWIxMzYyMmU3OGFjYTUwMGRhOTg5NTA0YTg0NmJhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNjNmZhMWExYjE0M2JjZWVmNGNlZWNiNTExN2ZjOWRlOGIxYWUyZTQ2YmFiZmM1ZjI3MGNlOTg1NWU4OTFmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRmMGI0MTQzOTcwNTk2OThlYmVlZTg3NzUxM2EzMjJkMWFlOTMyYzMwMTcwYmU2YWY4YzQ3MDdhYmU5MDZlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2c53b5fc1ab43ee9a4915c8db84005a",
+      "statement": "myfeeder.interest.sweep-batch-size (default 50) and myfeeder.interest.sweep-delay (default PT2M) are the two operational throttle levers for the sweep, while myfeeder.interest.concurrency (default 1) is an invariant that must not be raised as a throttling fix since it would increase, not decrease, the Jev request rate.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/InterestScoringConfig.java",
+          "version": "repo-file-v1:sha256:b1f6d879b7f1819a44b5ba28707b7b06ebddba5d574118f8ee168a8f1ccd9e87"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L64-L71",
+          "version": "repo-lines-v1:sha256:efb1496cb014b549d21e589c8fc37944148e53b69e4b7140f5e121358351d3fd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmOTMwYjE0ZmYwYzJhMDQ2M2YyNTIyNGMyMDU2MWQxNjQyYjgzZGEyZTRhZTVmZWY1Zjg3N2Y3MmNjYjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA3ZmJiYWQzMzliZDQ4ZjY2MDBlYjJmYjE0NmYzYzM0YWI4ZWVkYjk3MGUwZDUyNjUxZWUwZGUxODZlMDRkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExZGExN2ViYzhlOGExYmZiMWQwZGVmNDk0MmYzMmY2ZWVhZTQxZGQyNTAwZGY0YWY4ZjY4MmQwN2IzYjQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMwNTQwZDg0NDc0OGQ2MWVlZjE5NDE4MWU4NTZhOTA4M2E0YWE4MWZjN2M5NTk4NTU0YzFiMGYxMzYzOGMxYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

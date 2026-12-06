@@ -1,9 +1,3 @@
----
-type: Documentation Index
-title: "Architecture"
-description: "Files and subdirectories in Architecture."
----
-
 # Files
 
-- [myfeeder Architecture Overview](overview.md) - Explains the runtime architecture of myfeeder — Spring Boot 4 backend package layout, Spring Data JDBC persistence, React 19 SPA frontend build/embed process, and how backend and frontend fit together in one deployable jar.
+- [myfeeder Architecture Overview](overview.md) - Explains the runtime architecture of myfeeder — Spring Boot backend package layout (including the interest-scoring/Jev packages), Spring Data JDBC persistence, the outbound RestClient story, configuration surface, HTTP conventions, and the React SPA build/embed.

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:485199bca3c34fe705585ed9df567a6419c50bda3452c25e3654c4e65c281806",
+  "claims": [
+    {
+      "id": "claim_3890dc0f193c4661946bebe19b674b10",
+      "statement": "MyfeederProperties (prefix myfeeder) implements Spring's Validator interface, so Boot's property binder uses it as its own validator and enforces myfeeder.interest.blend.engagement and myfeeder.interest.suggestions.near-miss invariants at startup, failing with fixed, value-free error text (ENGAGEMENT_INVALID, SUGGESTIONS_INVALID) rather than echoing bound values.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L1-L43",
+          "version": "repo-lines-v1:sha256:cc7d7dd2ec6867d4693ddb3f48e4fb0c36a2057198b99f7d0456006259bf9d61:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NTAyMmM0MzMxZjQ0NzIzY2FmNWE0OWExMDQ2YjE3ZTdlZDAwZjJkMTFmN2U3Njc4OWI0YTgwMDQyOWY4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YjRlMTYwMGE4YTcwNWNhNWI2NTIzMmQyN2Y2NDllZjRlMDg0Y2M0MWNmNjcwN2ZiZWZhOTcxNjk0MDk4YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9dc6757260b04dceae2a4e69c03c5b78",
+      "statement": "myfeeder.interest.* configuration binds concurrency/queue-capacity (sizing the dedicated InterestScoringConfig executor and ScoringQueue), sweep-delay/sweep-initial-delay/sweep-batch-size (InterestScoringSweep's drain loop), window-days (eligibility cutoff), blend.* (profile-points, learn-rate, learned-cap, tiers.high/neutral badge thresholds), blend.engagement.* (open-weight, save-weight, cap, validated against learned-cap), and suggestions.near-miss (gap-discovery threshold, validated to (0, 0.5]).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L44-L139",
+          "version": "repo-lines-v1:sha256:bc1fe60cd37fc710bc792317aa77d039fda63322dfa7692004e9f85743c54e62:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMDVjZDk5MDE5NmVkZjY5Y2QxNTkzZDExMjcyZjc1ZDRlYWZjYzRkNTY4NTRjM2YwMzY4Y2RlOTRiZDU2NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d11d181fe489433080422f1a8eb1b0a4",
+      "statement": "InterestScoringConfig defines a non-default-candidate ThreadPoolTaskExecutor bean named interestScoringExecutor, sized by myfeeder.interest.concurrency (core=max pool size) and myfeeder.interest.queue-capacity, so it doesn't make Spring Boot's applicationTaskExecutor back off; consumers inject it by @Qualifier(InterestScoringConfig.EXECUTOR) and ScoringQueue relies on the default abort rejection policy to release an id for retry rather than silently discarding it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/InterestScoringConfig.java",
+          "version": "repo-file-v1:sha256:b1f6d879b7f1819a44b5ba28707b7b06ebddba5d574118f8ee168a8f1ccd9e87"
+        }
+      ]
+    },
+    {
+      "id": "claim_10112b9604594d41bdd9f79d2ef23b79",
+      "statement": "TypeSafeConfig defines the TypeSafeClient bean itself (instead of relying on the TypeSafe starter's auto-configuration) so a blank MYFEEDER_TYPESAFE_API_KEY only disables Jev calls instead of crashing the app at startup, and it builds the Jev HTTP transport by cloning the auto-configured RestClient.Builder and swapping in a Jev-only ReactorClientHttpRequestFactory with its own connect/read timeouts, keeping the User-Agent customizer and observations without affecting any other RestClient consumer's transport.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java",
+          "version": "repo-file-v1:sha256:c5320161214abde982cc75e36aafc93b9c2da7a721cf7f0633f1baf365300c84"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f308709b3e440d6b5e098a710daae30",
+      "statement": "TypeSafeConfig.jevRetryInterval customizes the jev Resilience4j retry's wait interval: a TypeSafeRateLimitException carrying a server Retry-After is honored (clamped to [0, 10000] ms), otherwise it falls back to exponential backoff from the configured resilience4j.retry.instances.jev.wait-duration base.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L62-L84",
+          "version": "repo-lines-v1:sha256:a02ebb2a52e1a40bbe89aa73c734046ee398dcbd005f3aa78f022d521ca85038:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiYWE2MDg1ZDk2ZDBhY2UzYzMxZTYyNmUxMGM2NjYxODM5ZjAwYThjNWQ5MDg2OTJlYjUxN2U5ZDFmMmYyMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c5561e62fca486fabae19275f2de569",
+      "statement": "The project pins io.projectreactor.netty:reactor-netty-http as an explicit Gradle dependency, and RestClientConfig registers a RestClientCustomizer that stamps a myfeeder/<version> User-Agent header on the auto-configured RestClient.Builder; both FeedFetcher and RaindropApiClientImpl inject and build() this same shared builder directly for their outbound HTTP calls.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L39-L39",
+          "version": "repo-lines-v1:sha256:67fe16ca5e75e76c49cf89b78a97b2439b126a4579aa6a8d2fdb4b1918c81bab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdmZTE2Y2E1ZTc1ZTc2YzQ5Y2Y4OWI3OGE5N2IyNDM5YjEyNmE0NTc5YWE2YThkMmZkYjRiMTkxOGM4MWJhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdmZTE2Y2E1ZTc1ZTc2YzQ5Y2Y4OWI3OGE5N2IyNDM5YjEyNmE0NTc5YWE2YThkMmZkYjRiMTkxOGM4MWJhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRkNTg4Y2VjOTQ0NThhMGMwZmQ4YTgyNmJlZWNhNTNmNDg3MjQyOTNmNGU4ZmQxNjhlYWRhMWJmMGQ1MDM4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg1YjA2MDMzYzIxMGJjOGNmNTM3ZjFlOTk1ZDkwYTYyYTk4YTMyODkxZTM0MzY3MGE4ZjIzZjRjMTk2ZmY5MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/RestClientConfig.java",
+          "version": "repo-file-v1:sha256:59e251d92d80154e8321de8893781b8485360b3008daaa1aa931a7fb1ede2cb3"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L1-L23",
+          "version": "repo-lines-v1:sha256:19a1cd3bcb7c8c55435f9018df01c8e4be51278712005406e45a17489cdaceef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMWQ4NWQyMTc4ZWE3NmVlYjc2OWZlMzdjNTIyMzBkZTRlMDRhYTUxYmEyN2Y5YzNkYjE3NjE0OTdhMGQxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzOTBhZDc3ZTczMjc5YWVhZWIxYzQ4ZjlhNGQwMTRjNTg1MWE2NWM1YmRkYjFjZWExNTFiYzY2ZjIyYTQ2NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMTZjYjRlMjI3YWJjNDY3NGNhMjhmOTNkNjdiYTdkNmRiMzdlYmY2YzY2NWZkZWIyMzBiZDk4MTliMTAzOWMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L1-L33",
+          "version": "repo-lines-v1:sha256:cf1ab412f1711f3315134b04c8c7d20490b501e10da8829c191708b6e06c68e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMDY3NjIyMzAzMzViYmQ1YmYyNzBmZTQ4NTE4MDAyYWRlOTEwZmEwZGZiYWRkMWQzOTczM2Y1NWFjZTM3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZGQxZjg0YjZmNDA5YzAyZjU1NmJiNjcwODYwMDM1MGU2Njg2MDI4ZGJkZmU1NDE4N2UxNThmYjY1ZDFlMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_701b2cd8c7db431f9b748f85aa077555",
+      "statement": "JevEventLogging subscribes to the jev-named Resilience4j CircuitBreaker and Retry registries' event publishers purely to log fixed-text (no exception message, response body, or API key) retry-attempt and circuit-breaker state-transition lines, and never reconfigures either component; these are the same jev-named instances used by the @CircuitBreaker/@Retry annotations on JevApiClientImpl.judge.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/JevEventLogging.java",
+          "version": "repo-file-v1:sha256:cf8c43a0fc96ca88024aabcc0a3adb09f51009c8f2247c844866786887118cf5"
+        }
+      ]
+    },
+    {
+      "id": "claim_8db5f62e9ce24784852be78f2b95dd5b",
+      "statement": "GlobalExceptionHandler maps NotFoundException to 404, IllegalArgumentException/OpmlParseException to 400, IllegalStateException to 409, FeedParseException/FeedFetchException to 422, RaindropNotConfiguredException/JevNotConfiguredException/CallNotPermittedException to 503, TypeSafeBadRequestException/TypeSafeUnprocessableEntityException to 422, and the catch-all TypeSafeException to 503 — with every Jev-related handler returning fixed text that never forwards the underlying TypeSafe exception's message or response body.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java",
+          "version": "repo-file-v1:sha256:7c32c42bd6cd11de7d12ca516a96f79bb0dd80fcbee5a18199fd09d608d91227"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3e25aa36708411eacbadbbf7e057427",
+      "statement": "InterestScoringSweep is the single scheduled drain loop (fixedDelay = myfeeder.interest.sweep-delay) that queries ArticleScoreStore.findNeedingScoring within the eligibility cutoff and enqueues up to min(ScoringQueue remaining capacity, sweep-batch-size) article ids newest-first into ScoringQueue; it skips entirely when Jev is unconfigured, during interest cold start, or while the jev circuit breaker is OPEN/FORCED_OPEN (HALF_OPEN still runs).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java",
+          "version": "repo-file-v1:sha256:edc658400f8bc72eb4b534f45adffe20b1441aefe8fa438dfab6ec25a3debe6f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6d07ee3bd274f2f9ebe6969d21c229f",
+      "statement": "The frontend's Priority view (/priority route, PriorityList plus PriorityBanner) is driven by the usePriorityArticles hook rather than the normal useArticles TanStack Query hook, presenting a ranked feed distinct from the other article-list routes; leaving /priority removes its query cache entry so re-entry re-fetches from page 1.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L1-L113",
+          "version": "repo-lines-v1:sha256:35d08d8f71c31f1a9c9185ef2b4c18fc00a6da89fd174c73bb4c6a7d20201565:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNzBlZmExZTdkNWRiOWI1MjI5YjY1ZGZmYzc3NmJjM2JkMGYwZjljNGI0OWExZmMwYTZjN2IwOGRmZDc3NDc5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMzY0YTkyZjdjZDIxYmQyYjNlNDI2NzIxNjk0MWVkYzczYjk4MTUxNGFmMzg2ZTczZjg4Yjk0NGZmYzQ4Y2Q0In0"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/usePriorityArticles.ts",
+          "version": "repo-file-v1:sha256:ef6966f1113ea0446600cf8e6e9fa77d28e0a8aa2592944291f7ca06b85b1429"
+        }
+      ]
+    },
+    {
+      "id": "claim_e02d3eb8b3b24137b92170fbd2b6d55b",
+      "statement": "The Interests dialog (InterestsDialog) composes TopicRow, ScoreRow, WhyBreakdown, InterestBadge, and FeedbackBar as its building blocks for editing the interest profile/topics and viewing/explaining per-article scores and feedback.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L17-L23",
+          "version": "repo-lines-v1:sha256:98b9407cfb130046f581f3a1839ea9396cf7a151b34a8935c3abfb9d0ef93953:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0ZmM3NzlhMjFhMjY4MmJmNzE1YzI0NDhlYmMyNGIxYmYxZTYzNGQzYzRhODRlYzU5M2MxYmMwNjg5ZjkyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2ZGY2NDgzMWNhZjcyNTUwMjdkMzBkMGJmOGRmZjBhODUwYTYxZDQ0Y2QwODc0OGMwM2E4M2FhMjQ1ZGY1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMyZmI2ZjI5NzMyMjRiNjNmMzYxMTE1OTE4YmQ0ODUzOTllZjg3YTFmZmFlMTkxMTQ4OGU5ZGY0N2Y1MGQ3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk0ZjI1OTU1NjNlNTViMDVmYmNmMGUxYzQ0NzYyNGY2Y2UzOTEyMTgyYjY5NTRlNTQ3YTYyMTc1ODQzNWM5YiJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/InterestsDialog.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:1f472e27879fa00fb9ec5c6448170f2fc396af50f127988293d141435105289d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YzA3MDRlZjFiZDljMjM3MmJmNDk2NDkzMzM1NWE3ZTMxNGRiZGQ4YTdkM2EzOWY2ZDFlNjRiMTE3OGI1MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzM2NkODI5MmEzNGM2MTQ2OTJiNDhhZDJhMTY3ZmEyZjI2NTdiOWJkN2FiMDI3NDg5NWVjZjc1NTVjMDJlMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZTEwYjU3NGM0MTQxZWY3OTdkMTg0MTBkMTZiNjc3MDQxNDljZWE4YmU3NzY4YmI3NmNmZGI2MmI0ZWI1ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39859501b3124126bbf48338292a763f",
+      "statement": "TierContext (src/utils/interest.ts) is a React context populated once via useInterestTiers (backed by GET /api/interest/status) and provided at the top of MainLayout in App.tsx, so InterestBadge and other score-aware components read tier boundaries from context instead of independently fetching status.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L14-L16",
+          "version": "repo-lines-v1:sha256:5c2fb6f2973224b63f361115918bd485399ef87a1ffae1911488e9df47f50d77:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAzZTU1OTZiNTZlYjhhZjYzMzdkODE2MGU5NGVkNDk1ODAwNmYzYzBhMzhhMTYwN2JkNTBmMThhMjdhNzM0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU3YjM3OGEzNDhlZGYzOWZkY2UwNGYzZjk1N2YzZGNhODc5NTUyNGUxNGM2ZjRkNjllYzM0YzE1NGVjZTBmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQ0YzA4Yjc0Zjk0OWMyZjQ2MDA0ZWU2YzRmZjlhMGZkMzI5MjJlOTdjMDM2YWYyODNiMTE0ZDQxNmY2OWUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE5ZmUxNTUzYTFmNDMzYWUwYjg4NzM0Yzg0NTQwNzI2OGNhYjkwMGE1MjQ4NzJiZDczZjNiZGIwMzY2MmRhMyJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L95-L117",
+          "version": "repo-lines-v1:sha256:21cd3a4532d90c8060e6845e4423a763b35fcb49515e71a86df19a73be05e6b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNjU2OGNiYjk4Y2ViZWM5NmY0Y2FhZmIxMzAxYTZkOWI3ZWExZjA0Y2I0ZjFjOTU5OTM3NDNjNWY5NGMyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZWJlZDk0ODdjMWU2NjcyZTY0NGQ2ZWNlNDYyN2FkZDBhMGYyM2IwMDgxMTE2NWI3ODdkYWRkNmM0NWUwNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMGI3Njk5OGY1OTZhY2NlZGJiZDAzOWI1NDQ5Zjg1NzMzOGQ1ZTk3ZGEzYjMwMzZhOTk1ODBjOTdmMjc0YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyODk1NzkzYjA1NWMwYmYzMGY2ZGJkZTZmZDFhYzgwYjY4ZWE2ZThiNWMzYjYxYTMzNzUwMDIxOTM1NDgwZTUifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/InterestBadge.tsx#L1-L12",
+          "version": "repo-lines-v1:sha256:69a151f411691e992f55d85c1c06b29758388e39343c7f28ea6121ac3ce9940c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkODY2MDU0NDhiMTVjNmQwZWRlNzZkZjcwYjJhNjM2ZjllODljN2VmYjk0ZTUyMTc5YTM0YmMxNGZhMTdlOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyNGRmMzc2NzA0NmVjODk4ZDY5YTk0MDRmODg4OGEwZmJkNGY3Y2FlYTRjZDAxNDkzMmJkMmViYmQwYTY3ZjEifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useInterest.ts#L39-L39",
+          "version": "repo-lines-v1:sha256:60d21ce90c4dd33923f0dfc86e32b54261442fc4761ab610659145e2822fbfc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBkMjFjZTkwYzRkZDMzOTIzZjBkZmM4NmUzMmI1NDI2MTQ0MmZjNDc2MWFiNjEwNjU5MTQ1ZTI4MjJmYmZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBkMjFjZTkwYzRkZDMzOTIzZjBkZmM4NmUzMmI1NDI2MTQ0MmZjNDc2MWFiNjEwNjU5MTQ1ZTI4MjJmYmZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzFhZTQ2OTliNmRhZTA1YTUzYWEwZjFkOWEyZjQ3YjZjY2ViYTMxMDRjZGNlZGY1ZjQ4ZDgyZjJjMWI0NWE2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzgzNTJiZWY5NmQyNTM3ZGQ1ODJlNGJkZDI2Yzc2NjIxYTZmNDUyMjY4N2NmMjdhOWMxNWY5MDhkNjIxYTI1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}

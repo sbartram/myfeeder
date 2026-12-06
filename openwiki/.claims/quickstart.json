@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6447bc76881ac1924361548d3d5f59cf5637ca85761669f389a71a1f23d13ba7",
+  "claims": [
+    {
+      "id": "claim_90365fed4fee4abca16e917660c76193",
+      "statement": "myfeeder is a single-user Spring Boot 4.0.8 / Java 25 feed reader that uses Spring Data JDBC (not JPA) with Flyway migrations, Redis caching, and Resilience4j, and embeds a React 19/TypeScript SPA built by Vite into the Spring Boot jar's static resources.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L1-L30",
+          "version": "repo-lines-v1:sha256:89d2ca3e84ceb9f63c96991c0e7965367d0372624179526783871057bb1ffc5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MTIyYmYyYmM2MmQ0OWZlYzRlYTBmMzU1YmIwMDBjYWJlZjJlMzk2ODc3OGI1MGMwNWVjMjNjOTc4YTY5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NjJjNGJmMTc1YmNiNzVkYzQwMzg0Y2UyYWM0ZDNlNGZiM2Y2ODFjNjFkODFkYzBhZmZjZWIzMjcwOGJlNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZTlhMTBiOGFhMWI1ODM0NGJiZDljN2Q5OTgwMjVmMDVlNzZmNGMzMjFjOTkyNjM2ZDNmNDYzMGVkNjg3NjkifQ"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L1-L55",
+          "version": "repo-lines-v1:sha256:37727087e95e0bfbee326bbcbfc237705ae283ef19b1b6e829922932caf619dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MDQwMTAzMTViZGJiMGZlYTBmZDZmZjAyMTRkOGJjOTIxY2UyODM2ZDFjYzZiY2I4ODQ5ZjM1NzZjZjVhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNTgyOTA3NWY1OTRjNzE1MTEyZGNkMzQwYTMwZDQ3MWM4YmE2NjQ3Y2E1N2Y4ZGRlOTFkMzg2ZjVhMzJiODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYWZlMjgzYzk5OTBjMDg0NDlmZTlhZDQ2YzE1YmIxYzBhZmUyMGU0MDZiZDZiYTU3YWZlMTQ4NjdiNGRiNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9dd5b68154ec4437ae5046b3b10317cb",
+      "statement": "Feed parsing uses ROME 2.1.0 plus the separate com.rometools:rome-modules:2.1.0 artifact (accessed via entry.getModule(...)) to support Media RSS, iTunes, and GeoRSS namespaces.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L18-L19",
+          "version": "repo-lines-v1:sha256:0e93da75d4d31c2d8cbf420f8460f28ae85d1bb803eb6364a2b44679edb8b163:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2OTMyOWI1YWQ4MDdjNzA5MzNiNTBmMjM0ODIxYWM4NDk4OTA1YmE4MDM5MGMwZDc3YjE1OGYzMTFkMjBkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzljZjhmNzljN2JiZjEyMjA3MjhlZDYzNjcwOGVkYjUzNzQ1NGIzYTRjZWE3NDBjMzc1OTNjZmUyYTkxNjk5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmI2M2QxNjM1M2E5OGNjZTNlOGFkMmY4MTRkYjJkODE1ZmI4MjcyM2NjYTE1NTgzNDViMGUzNmFhN2U3OTQ3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ3NjBjY2U4ZTRjNmE1Mjg5YWMwYWUxOWE0MGE1MDdkZmVjNjNlNTY5OTMzOWM3NzIxM2NiMGEyNDY1YmMxOSJ9"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L44-L50",
+          "version": "repo-lines-v1:sha256:32b6d986a4ba9d9c9eaaeba647a13f4d384fcc2c54efe3d98f9f68cc85c9e116:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNiZTQxMTUxOGIxMWQ1NDZhMmZhODZkZTkyNWFhYmQ2YjlhMWFlYzQyY2Q3OThlZDJlNTkzZDgwNjg2MTk1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkZDU3NjVhOTFmZmI4MmM1ZTUwZTcyNmZiN2E1OTYzYWJjYTRlOTRhNTBiMWU2N2ExN2FlY2RlMTdkNTMzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI5MmNmY2YzYTA0ZGQ5YWI4YzY1ODI5YTNiN2RmNmEwZmZhY2NlNmQ3ZmZkNWEzODE5YzllNmI3NDc5MzAwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE2MDhlYmIxMjZiMjJiMzlhZTIxZWY1NzkyZTZmZmIyOWIzNjdlNzc1MWY0ZDE2ZjBiNWQ3MTZiNGI3N2I2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb96c4ec2d97491dba6dfdb0562450ea",
+      "statement": "Since v0.2.x myfeeder includes a Jev interest-scoring subsystem (Flyway V6 schema, app-owned TypeSafeClient bean, background scoring queue/sweep, query-time blend driving a Priority view and tier badges), and since v0.3.x an engagement-learning subsystem (Flyway V7 schema: article_engagement and topic_suggestion_dismissal) that captures opens/stars/board-adds/Raindrop-saves as implicit, capped, thumbs-overridable up-votes and powers gap-discovery topic suggestions.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/MILESTONES.md#L1-L30",
+          "version": "repo-lines-v1:sha256:648f6358c4b2286e5d17221f560c0343dc326b422d60033c6a1a53e27f269de5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NTllYjVkYjE5NjNiMDZjNjczZDc3M2I1NjIxYmYwYmRhYjdjYjVmNTQ3Mzc2ZDFjZTAzMzVjYTAzNGE0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZjE5YWE3Njc4NDRlMjVhM2RmYWNlN2Q2Y2MxMzNiNzE5NjU1ZDhjMDVhZGM2ZTdjZjA2MDhhNzAyOTk3MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNzFiOGU1Y2JkNjRlMjRiYmQ3NzhhZTU0OGFjZTk0YWE3OTM2NDViOWM1YTYyNTQ5ODViOWY3YWQxMTBlMjAifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L30-L45",
+          "version": "repo-lines-v1:sha256:73c2b52cef5321bbeccee3104dd0305ea67144b9ae6f2ac991b70d039f4a67da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NjJjNGJmMTc1YmNiNzVkYzQwMzg0Y2UyYWM0ZDNlNGZiM2Y2ODFjNjFkODFkYzBhZmZjZWIzMjcwOGJlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1N2Y0ZDEzMzhhY2EzMWMyMmU1ODNjMjAxNzAxMDA4ZmI2NDhkMzlhYWFlMjNmNTU5ZTRjZTNmYmViM2FhYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOWE0YTEwYWUwMTNiYTliYzVkNjAwYmZiMmM3ZTYyNWEyMTlhMDc1MGEyZTM3MGY0MmI1NmU3OTYyYTA2YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1NzA1ODBiNjVjMzEyNmE3ZjBjNjIxZjhhYWE0MjgyMzUyMGFlM2NmZmE4NmE1ODAzMWZhZDA1ZDRjNGY4ZTYifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql",
+          "version": "repo-file-v1:sha256:d30123e21133a3c127d7e4c5b4222e85de21cea87090447fb0f2ceb0ac699adc"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql",
+          "version": "repo-file-v1:sha256:23c8aa1ef98430548e9ccc56722b6e4da2b4add3836a939f45d75c8fb452f2e7"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1924efe89d74f5082327b156119866a",
+      "statement": "The repository uses bd (beads) for issue tracking (local Dolt DB with .beads/issues.jsonl as a passive export) instead of markdown TODO lists, and ships a release skill (.claude/skills/release/SKILL.md) and an interest-calibration skill (.claude/skills/interest-calibration/SKILL.md) for cutting releases and tuning interest-ranking constants respectively.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/interest-calibration/SKILL.md#L1-L5",
+          "version": "repo-lines-v1:sha256:068e9b9e983b15332694b35d546acc055cc0e74a89ac89764e8a1527e349c149:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVkZjI0YTI2YTAwN2E3MTZkMTg0NWRhMjM1MmNhOWJlYmY2YWEzNmJkOGIxMzhkOTllZTQwZjVmZTI4YmFjNiJ9"
+        },
+        {
+          "resource": "repo://.claude/skills/release/SKILL.md#L1-L20",
+          "version": "repo-lines-v1:sha256:9648074aa5091e17fba73ae243f5143b0a0861b67484b94f653af88f795f71c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZWE2MWY2ZjAwZTA0MDI2ZDVjOWY2NmY2ZGM0YzhlYzYyZjI0MmNhZjQxOGFjZDk3Zjc2ZjcyOWViZjE3YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYWRkNWE2MjQyNWMwM2NjNmI2Zjk4NmQ1Njk5OGYwMjc3N2FlMDg1NDJiNTk4MDA4ZWMzNjVlOTk0NzJjNTQifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L25-L45",
+          "version": "repo-lines-v1:sha256:4404cc7b0b12268dbc5461720851493a22e3787b32a581da24e682360462431e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjM2FjMGY4ZWNkOGJhMDU0MGQxNDhhM2YyNmJlMzQ5NzdkMjI5MGZkODk1NDgxNzk0YmJmMmU2NTM2ODY3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhN2EyNGEzMWM4MTY2OTMyNjY2ZmUyMjI5Y2NiY2FkYTRmMjViMjM3NTg4YTMzN2RjYTA1N2NkY2U5MmFiMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyZDU2ZTdlZjEwM2MwMGYxOWRkOGM3NTA1ZmQxMmI5NzQ3ZTc2NTkzOWUwMzUzN2M1YmRiYzIwZWFkNTBjZTkifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L242-L256",
+          "version": "repo-lines-v1:sha256:fd1a2e02729599aeb6459c953556301f5006d3665cc665ec275334794f2a9976:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYzg2YmY2YjIzNDM1MTkzODYxN2U4MjgzOTcyNjRiNWVlMDU0ZTgwYjcwZGM2NGE2YjcyNzU0NDJjMjc2NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYjZkOGMwMTBhZmRjMjY2OGM0YTZkMDRhZGQzNTYyMjY3MTBhMDU3NWIxZDM1Y2YzNWQ3ZGQxNmVhZWJlMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA0MzBlMzEwM2I4NzRmZWFjZjMwZjFlN2MzNDIwNWExOGQwZmY4MmE4MTIwZjQ2OWJkMzA3NWZhNzI4MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3787f4be5cc54844a162b9233590d726",
+      "statement": "OpenWiki pages under openwiki/ are generated/regenerated from source rather than hand-edited; agents should use the repository's documented maintenance process to refresh them and prefer updating source/docs over editing a generated page directly.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L14",
+          "version": "repo-lines-v1:sha256:d1a2f6a9021ee64169b32adb8a6224cd9e01cfabc32278fa73fbba40e607c5af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MzkxMmNkM2MzM2VkZmQyM2QzNzY0ZTE3YWIyOTc0N2IzNzkzNzQyMzZjNjRhNzZiMGE1ZmZlNDhhZDM4MGUifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L227-L235",
+          "version": "repo-lines-v1:sha256:7c98742e628862f4e4dc1b3a73fd2e1aea7edfc49facabd3e1102d6962df62af:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmNWJkM2QzMmMyODYyZTJjZDUzYTM0OTgwZTkwNzdlODYyNTdlMTQ1OWNjYzAwNTZmZjNiYWIzMWRmNDgyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAwZGQ1MmQ0Nzg5YWQwNmY3NjFjYWQxMWRhMmQ5YjE2M2NmYjExMjljMTM3YzNlNDA1ZmI1NzNlYTYzNzFiNyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:56:56.723Z"
+  }
+}
