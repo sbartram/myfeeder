@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ca2e0333957651b7775e8ab40c2da0d0ea495a3fad1ef0ff498707952634832c",
+  "claims": [
+    {
+      "id": "claim_95da0fc210a24e509f26d5559207fea6",
+      "statement": "deploy.sh requires MYFEEDER_PG_PASSWORD and MYFEEDER_ANTHROPIC_API_KEY, and treats MYFEEDER_RAINDROP_API_TOKEN and MYFEEDER_TYPESAFE_API_KEY as optional: each defaults to empty, prints a warning when unset, and both are threaded through `helm upgrade --install` via --set into secrets.raindropApiToken and secrets.typesafeApiKey respectively.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh#L13-L32",
+          "version": "repo-lines-v1:sha256:aac464466baa2dd086e252e0b78a40e69a5d5cc411fd19e940469de9a0334699:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjdjODY0ZDg4NDIzYTdiMjkxNjAwZWJmOGNjNTA4MmI1NjAxODJiMjVlMzJjNTU4MTY4MGNmY2ZiM2M0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzY2QwNTdiYjIyM2FmMmYzMjQxNmZhYzMwYWFkNGRhZTA2MmVmNjIxNzJkYTdkNmU4ZGFjZDdkYzVmOGVjZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNDE0NjQwNzgyYjRlZjRjMTI5MzZlNTNkMjc1NWNkNjRjYjVhMGQ2ZjU3OTg5ZDljMjIwMWMxNTllNzE3NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6508b7e3e7864379a1b1136d8a8fda77",
+      "statement": "The Helm chart's app-secret.yaml writes secrets.typesafeApiKey into the Kubernetes Secret key myfeeder-typesafe-api-key, and app-deployment.yaml mounts it as the MYFEEDER_TYPESAFE_API_KEY container env var alongside the Raindrop token and other secrets.",
+      "evidence": [
+        {
+          "resource": "repo://helm/myfeeder/templates/app-deployment.yaml#L35-L53",
+          "version": "repo-lines-v1:sha256:bfca684504db83512077fa17992a6cd643ff8fdacadda7eb7f86df2b1af26384:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMzZmMGU2MTllMzg3NTNlZGI3YTA2MmMxYWM3NThmN2VjMTlhYjc3ZTE2YmJjMzc0NjQxOGQ4NmEwMDQ5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDk4YmZhMjMzYzJjMzI4N2U3MGQwYTIzMjM2M2Q1Y2EzMTU0NTdmNTNkOGVjZTgzZDdkYzQ5ZTFjZDE1NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNDY2OGIzNzFmYzBlYzIyMjdjYWI2OGZhZDYwODE2MGU3ZjQ4YmJlZWM2MGFkZjdlYjkwNjkyYTAxOTMxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZTBhZTY0ZTIyZGZkZGIxNWIyZTVkMWQ3ZWU4NDJmN2ZjOTEzMGQwZTdjYmUwMzlmZTI5OGQ3OTQ2NTAxYTQifQ"
+        },
+        {
+          "resource": "repo://helm/myfeeder/templates/app-secret.yaml#L7-L13",
+          "version": "repo-lines-v1:sha256:b4c9f963b3690a8e07696cd47e573bf3478a599d95207548ac3cf95a3d089131:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxMTAzYzA0YWRjY2FiOWE4ODc4ODhlMTI4ZThiNDQ3ZjM3MzQwNTUyNmVjYTY3OGEyNTJmYzdkN2VjM2ZhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE1MGYzNjEwMjBjNDY4ZWIxOWExMzIwYjMyMGM1ZDYxOGI2YjZmMjdmNjFjNGQ1M2QyYzY3NzI2Mzc0YjM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgyNDU3M2VjODVlZDFkMjM4NzVhNTU5YTFhMDY0NmY4ZGI4NjBjZjU3MmU2MzczNzBiZDFlYmNiODM2MDU1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEzZjFiOWZmY2RhNzM4MTE4MzdjNDdhYjJhYTllODFiNjU1MWU3YzA5NGVhNjcxNjJmZDE2ODgwZWNhODA5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e94ca46222d34ef89ea204cd0f47ab8d",
+      "statement": "A blank MYFEEDER_TYPESAFE_API_KEY (and correspondingly blank spring.ai.typesafe.api-key) does not prevent the app from starting: TypeSafeConfig defines its own TypeSafeClient bean so the starter's own bean (which would assert the key is non-blank) backs off, and isConfigured() simply returns false, disabling Jev calls rather than crashing the pod.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/JevApiClientImpl.java#L33-L36",
+          "version": "repo-lines-v1:sha256:070422a6d3b933f568a3f0ec1fbe71399e2d3575238ee39731b35fd1d7690a7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyZDYwNTNiODNjNzBjYWMyMWVlZjIwNGYxMzIzZTRlOTMwZTVhOTFlYzk5MTE4MWM1N2ZlNzEwZmY3Yzg4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNzA3MDg2N2U5YTc2YWQ0MTBmMWU4OTFjOTgyNDhlNjI3MTcyYWFlY2JiOGExZGUwZTQyZWI1ZDZjNjFiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODEwNmFhNmYyNjE4OGIzZjUwMDYzNmE0YTQ5NzA1OWUzZTI3ZTcxNTE0ZmE4YjIyZjExOGFiMmY0ZjExZDVmMSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L9-L18",
+          "version": "repo-lines-v1:sha256:e8f16c05540b0c0de78b47293bd57615c8b4ba438f2d01930c033475807f0aba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZTJmOWE0MTQ0NGNlYjMwZmQ2ODM1NzA0NzJhMDdlNmVmZTY2ZTIwY2Q1NGY2M2ZmZTMyOWYwM2I3ODUxNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MGFlY2UyOWQyMWUwNDUwMWI2Nzg3ZDJiMzZlYjhhYjc5ZTZkZTBiZTA1MzE2OWQzZDRlMzM2ODViMDNhOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZDZlNTliMDgzYWQ3ZDNkZGM1NzA0MmNiMDBiMjA4NjFmYWM0ZWZjODY1MGY2YmZjZDM4NWQ1Zjk1MjY0MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNmI5ZjRhODZhMTlmZmE4NzMyZWM4Yjg4MjFhZTdlNGQyMjM3OTU0NzZiZGRlZWEwNjdkYTlmZTU5OTQ1MWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37edbf2e89f446efb42874e7d5914ed3",
+      "statement": "Interest-scoring sweep pacing is controlled by myfeeder.interest.sweep-batch-size (default 50, candidates scored per sweep pass) and myfeeder.interest.sweep-delay (default PT2M, pause between passes) in application.yaml, alongside window-days, concurrency, queue-capacity and sweep-initial-delay.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L24-L24",
+          "version": "repo-lines-v1:sha256:f5ae21a5f1ee1d9fe34fbcd01dbbec44aab5cd09ce3037764d2ca94cf37b88ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVhZTIxYTVmMWVlMWQ5ZmUzNGZiY2QwMWRiYmVjNDRhYWI1Y2QwOWNlMzAzNzc2NGQyY2E5NGNmMzdiODhjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVhZTIxYTVmMWVlMWQ5ZmUzNGZiY2QwMWRiYmVjNDRhYWI1Y2QwOWNlMzAzNzc2NGQyY2E5NGNmMzdiODhjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY3ZGY1MmU1MTI0MWQwYzc0MDA2Zjk3NmQ3OTZiNTFjYjY0MTY1YWExY2JkOTIzODEyMDQzYjU5YTJiOTgwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWEwNjgxZmYzYzRmOTZhYWIxOTBhNzlkMjk4NjJkOGE0MTljOGE2NWQzOTlmNTVjZWU1OTViZDdiNWMxMjQ4OCJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L33-L39",
+          "version": "repo-lines-v1:sha256:937a657cc9c86a547955c9111c701ce62cf464c6b68e91355d63b0cd7d285342:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyNjA5MDkyODdkYTUwZWI5OWI1ZmY3MWJlNTZkYzZjNWRmYTRmOWM4NjMyMWYzYWFhN2Q1NDJkY2ZjNzQ3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllYmE0MmMyYzJmNWM1YjNiMDFlMWI4MjczYzM2NDIzNmRjZjJjZjBjYzk1ZmU5OGEyNzI2NTA4NTg5YWQ2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE3YWI1OTkyZmI0YWI2MWJhNjIwMDZlZDA0NTdlZmMzMTdiN2NkM2NkYmU2YmM3NmU4OWVjYWE4YjAyYmE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhmNmM1NjA3M2EzZjc0NmY4NjRkOGJiMjYxMTNlZmMzOWU1NjUzODc5MDE0MTUyM2ZjZDlmNWY0MzVkYzY4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_455839f5424a4e7c8f67ec923bed3247",
+      "statement": "An emergency sweep throttle can be applied without a redeploy via `kubectl -n myfeeder set env deploy/myfeeder MYFEEDER_INTEREST_SWEEPBATCHSIZE=<n>` (Spring relaxed env binding of myfeeder.interest.sweep-batch-size), which restarts the pod; the override must be removed explicitly with `MYFEEDER_INTEREST_SWEEPBATCHSIZE-` before the next Helm upgrade, because Helm's three-way merge can keep an out-of-band env var set directly via kubectl.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L155-L155",
+          "version": "repo-lines-v1:sha256:2792cc3857e708588bbbe94a695c3f120984037c59b9c4b418be1c7966aa998a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA1MDkwYWI3N2UzMTM3YTgxY2ZkYWEyMTIyZDkxYjk1MGNiMjY5OGM2ZTBmNjYxN2ZmNjlmNGQ4ZGIxM2M4OSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L33-L39",
+          "version": "repo-lines-v1:sha256:937a657cc9c86a547955c9111c701ce62cf464c6b68e91355d63b0cd7d285342:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyNjA5MDkyODdkYTUwZWI5OWI1ZmY3MWJlNTZkYzZjNWRmYTRmOWM4NjMyMWYzYWFhN2Q1NDJkY2ZjNzQ3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllYmE0MmMyYzJmNWM1YjNiMDFlMWI4MjczYzM2NDIzNmRjZjJjZjBjYzk1ZmU5OGEyNzI2NTA4NTg5YWQ2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE3YWI1OTkyZmI0YWI2MWJhNjIwMDZlZDA0NTdlZmMzMTdiN2NkM2NkYmU2YmM3NmU4OWVjYWE4YjAyYmE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhmNmM1NjA3M2EzZjc0NmY4NjRkOGJiMjYxMTNlZmMzOWU1NjUzODc5MDE0MTUyM2ZjZDlmNWY0MzVkYzY4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8dac1f56d92e45c7867e4eb442d67550",
+      "statement": "Unsetting MYFEEDER_TYPESAFE_API_KEY entirely (emergency stop) makes isConfigured() return false, short-circuiting Jev scoring before the circuit breaker or retry layer are touched, which is the hard stop used when throttling the sweep batch size alone is not sufficient.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L155-L155",
+          "version": "repo-lines-v1:sha256:2792cc3857e708588bbbe94a695c3f120984037c59b9c4b418be1c7966aa998a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA1MDkwYWI3N2UzMTM3YTgxY2ZkYWEyMTIyZDkxYjk1MGNiMjY5OGM2ZTBmNjYxN2ZmNjlmNGQ4ZGIxM2M4OSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/JevApiClientImpl.java#L33-L36",
+          "version": "repo-lines-v1:sha256:070422a6d3b933f568a3f0ec1fbe71399e2d3575238ee39731b35fd1d7690a7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyZDYwNTNiODNjNzBjYWMyMWVlZjIwNGYxMzIzZTRlOTMwZTVhOTFlYzk5MTE4MWM1N2ZlNzEwZmY3Yzg4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNzA3MDg2N2U5YTc2YWQ0MTBmMWU4OTFjOTgyNDhlNjI3MTcyYWFlY2JiOGExZGUwZTQyZWI1ZDZjNjFiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODEwNmFhNmYyNjE4OGIzZjUwMDYzNmE0YTQ5NzA1OWUzZTI3ZTcxNTE0ZmE4YjIyZjExOGFiMmY0ZjExZDVmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f8ff100a3314504938e1eeb58152e15",
+      "statement": "Per decision D-14, interest-scoring blend/engagement tuning constants (profile-points, learn-rate, learned-cap, engagement open-weight/save-weight/cap, tier thresholds, near-miss) must be committed only in application.yaml (and application-dev.yaml where they diverge from test defaults) and never set via Helm --set or kubectl env overrides; the sweep-batch-size/sweep-delay kubectl override is the sole sanctioned, temporary exception.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/interest-calibration/SKILL.md#L5-L5",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M4ZWI0YWNiZDhlMWYxODY4MjRiNmM3ZTRkMGVmNGVmMjkwNTZlMjgwMzc2OWY3OWRiZjVlMTU0ZTk5NzZkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVkZjI0YTI2YTAwN2E3MTZkMTg0NWRhMjM1MmNhOWJlYmY2YWEzNmJkOGIxMzhkOTllZTQwZjVmZTI4YmFjNiJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L40-L58",
+          "version": "repo-lines-v1:sha256:aea01f39223b2f54c37e6249392bc381f3bce0c7e7dfc11c5f674146c8ab21fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMmI1ODUxMGRlMDkyZjA2MzdiMmI1ZTljYjI3ODhlODQ2MGRhZjZhYmZiMzQ5NjU1MGI5Njg3NDc1MDY2YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYjYxNGFiOGJlOTE0NjIyM2NiZWQ1NjNkMDAwMGQwZGQxNGI1NGEyMGY0ZTRmOGIyOGE0YjY4YzQyYTE2ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMTE5NTFkYzQ0YjZhMTY1ZGY4MjlhMmRhMWFiMDYwMTkwZjdkMjA4N2ZhMmYzMmMxYmQ3NWFhZjVkMTdlM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0MDZhMmIwMmIwNGZmZjUxMTU5ZmFlYjg5ZTQwNWEwZjg4YTZhNDM0M2JkNjZiZDc3YWNhNzVlYzhiNjQ1MDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae27e24f65f0415cb868a228e5346271",
+      "statement": "The interest-calibration skill (.claude/skills/interest-calibration/SKILL.md) drives scripts/interest-calibration-replay.sh, a read-only psql replay of the production interest-scoring blend query guarded against drift by InterestCalibrationReplaySqlTest, used to validate tuned constants against real data before committing them to yaml.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/interest-calibration/SKILL.md#L1-L9",
+          "version": "repo-lines-v1:sha256:116defc3881ea261c9df851681b8d986d63df04eb0e5cb7e3fb8df5de42f2eef:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRlMjlkNDgwOTVkYTc4OGJlZmZhZjFmMTg1MzgzMGZjODVhNzc3MmQzYmY0Mzc2MTRjM2ZmM2MzNGY1Y2Q5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_466fda91b2054e6baf1af09afa69e691",
+      "statement": "JevEventLogging emits fixed-format log lines for Jev retry attempts, retry exhaustion, and circuit-breaker state transitions with no exception messages, response bodies, or API keys included, so production incident diagnosis can safely grep logs with `kubectl -n myfeeder logs deploy/myfeeder | grep -E 'Jev (retry|circuit breaker)'`.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/JevEventLogging.java#L27-L45",
+          "version": "repo-lines-v1:sha256:3a863abda5a1a235ea4e91044831e85e5233351a54c3aff5fea305ccb3dee44f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Y2MwODY4YTY1ZDVhMTZiYTBlZTMxY2U0ZWQzNTYxM2ZkYWE1N2ExM2FkMjM1MmUxY2Y2ODdmYTMyNjJiOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjNmQ2NDIwYWYxNWE3OTg1Njk0M2I0ZWFhY2U1NzkxZDM3OTZhYzRmYWMyOTE0OGE4NmZiZjFmNjY1YjBmZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhOWVjNWI3NDM5NzgxM2JmZWNiZDk1Yzk5YTY1ZTJiM2RiMjNlYzYyYmU2YjM3ZThhMWNiZWE0NjRlZTdmYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05d1ae3290ee4068bfa9ba137ecab443",
+      "statement": "This repository tracks tasks with beads (bd: bd ready, bd show, bd update --claim, bd close) rather than ad hoc TODO lists, with issues stored in a local Dolt DB synced via refs/dolt/data and .beads/issues.jsonl as a passive export, as documented in AGENTS.md's Beads Integration block.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L32-L48",
+          "version": "repo-lines-v1:sha256:0d8c7d2c4646581f7bbb2defacea8ee36fbbaba999417264901634bde1f14493:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4Mzg1NWQzODk1Y2ZmZWJhOTVkOGQ3NmQ1OTM5ZThkZDNiZmUzNGM3NzVlZTU5ZDVmZDU0YTI1MDQ1NmEzY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGY2ZWYyMWMxMDgxZmYzZDA2Y2Y1N2VlZmJkODUxMjMxZTE0ZGJlNzc1ZjkwMTA4NGYyODQ5ODQxMTU3ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YTY2YTZmYjlhY2JiYjgyOWNkNjBkYjJiYmRjOGYzZWE5ZTQ0YWFlMmFhMTlmN2Y1NTViZWYyZWIyY2IwZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85300718cde5419088927484522f1c9b",
+      "statement": ".planning/ holds GSD-style planning history and rationale (PROJECT.md, MILESTONES.md, ROADMAP.md, STATE.md, RETROSPECTIVE.md, and per-milestone phase folders under .planning/milestones/), useful for understanding why a change was made but not required startup reading; MILESTONES.md records what shipped in v0.2.1 and v0.3.0/v0.3.1 including deferred items and calibration decisions.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/MILESTONES.md#L1-L55",
+          "version": "repo-lines-v1:sha256:3d8e9aacee7f974984f16171c4edc7e5d000bad826875868a122ca0cbe3ee1b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NTllYjVkYjE5NjNiMDZjNjczZDc3M2I1NjIxYmYwYmRhYjdjYjVmNTQ3Mzc2ZDFjZTAzMzVjYTAzNGE0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_232aff5332914f4ea8f9673b6e70cbc4",
+      "statement": "The release skill (.claude/skills/release/SKILL.md) is the authoritative release procedure reference, covering the full cut-release sequence (axion tag, bootJar, docker build/push, deploy.sh, rollout check) plus deploy-time gotchas, and documents MYFEEDER_TYPESAFE_API_KEY as an optional deploy.sh input alongside MYFEEDER_RAINDROP_API_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/release/SKILL.md#L1-L30",
+          "version": "repo-lines-v1:sha256:18df21a0087661b9c02316a2dc81ad4a8117ca946bf1d911ece6b0f0321be980:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZjlkNzczMDcyNzBkYjA5ZjM0ZDYxZDAzMGIxOWU2OWJjZmU1YjAxOTNlNjgwNGQ4OTE0MTc2Y2IyZmJmYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwY2ZhYWIyM2Q1NjMzZjRhNzY0YzNhNDdlMGNkOWE5YmRhOWU2ZDNlOGJjMWFmY2JhYTA2ODkyNDZlMWFiNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f54ea361ee94d659b3980bca85109c8",
+      "statement": "The openwiki/ docs are regenerated by the GitHub Actions workflow .github/workflows/openwiki-update.yml, which runs on a weekly schedule (cron `0 8 * * 0`, Sundays at 08:00 UTC) or manual workflow_dispatch, running `openwiki code --update --print` and opening a PR on branch openwiki/update that can include changes to AGENTS.md and CLAUDE.md as well as openwiki/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L50",
+          "version": "repo-lines-v1:sha256:7ca7f3972d9bfd826d4cff17edcd073b756427a3daebaafbd85de752f7087ae2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0Nzc5NmQzMTczMmZiY2U4OTk4YTJmN2U3YjFiYjk3NTVjMjNlNTg1MDMyMGI5MDkzN2Q4MmMzZmQwZTYyYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T14:17:03.570Z"
+  }
+}

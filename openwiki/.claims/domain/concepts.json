@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:31f1aa09ab7fc3791dffadd77580491b794c22b29a3f814ec5ef0b355a541d65",
+  "claims": [
+    {
+      "id": "claim_eeac9e833b7b45f3904f3188f9401cfd",
+      "statement": "V5__article_extracted_content.sql adds article.extracted_content as a TEXT column used to cache reader-view HTML extracted from the article's original page.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V5__article_extracted_content.sql#L1-L2",
+          "version": "repo-lines-v1:sha256:40144184eb66db1770bd31199ab5e043f157d4218386b7cc428363058171a6a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4MzA3MzhkOWNkZGQzNDEyYjNiYjNkZThiMmU1NjE0NjkyYzhjN2ZlNmM1MWYyYjgxOWU0NTczN2JhYTU0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZiMjlkM2JmYzg0YTc4MDI5MGYzODYxNzYxOTY0ZDMyYTYyY2IwODRhZjRkYTE2NzhkMjhmY2MwODk2YWYwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf5920a0b1ab4342a66ce34253424329",
+      "statement": "V6__interest_scoring.sql and V7__engagement.sql add the interest-scoring and engagement schema (interest_profile, interest_topic, article_engagement, topic_suggestion_dismissal), which backs the InterestProfile/InterestTopic/ArticleScore/ArticleFeedback/ArticleEngagement domain documented separately on the interest-scoring-model page.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L1-L19",
+          "version": "repo-lines-v1:sha256:e15406662d711d50b932f24ce1f58566dda5084afe395eb760f5e470bd308151:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MGQ0NzQ2ZWJlNjVlMTQ4ZTgyMzk2YzM5MTI2ZmNmYmNhYjQzMzI3ZTdiZWZjNGIwMTA5OTYyNWFlNTQ5MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNzczNmJjZGJkZmIwMWQxYjY1MmIxZmViMzg4N2ZiZTdmYmZlN2VlNjdlNmVmMTMyZDQ5N2JlMGUyMWIxMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMzc1NGI3MDEwNTRmMTIxYmU5NWMzNDlhMjBhMzEwNTJlYjAzZDIyYjIxOTMyMTc4MDZlYzVhMjFhYzhhODIifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql#L1-L17",
+          "version": "repo-lines-v1:sha256:23c8aa1ef98430548e9ccc56722b6e4da2b4add3836a939f45d75c8fb452f2e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMGYxNzI5YmVjYzFhMWYzODg0ZDEwODkyZDVkZTUwNTU0ZGNjZjk2Yjk3MTY2OWMyZmY4ZTgxMjE3NWU1ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bf1109dc810497c90c6661565acf8d1",
+      "statement": "RetentionService.cleanupOldContent, scheduled via myfeeder.retention.cleanup-cron, nulls article.content, article.summary, and article.extracted_content together once fetched_at is older than myfeeder.retention.full-content-days, so the reader-view cache ages out on the same schedule as raw feed content.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleRepository.java#L23-L27",
+          "version": "repo-lines-v1:sha256:7d38a5fe067af8296ab22394fabd598a9e14a825d72e126d36f78aeedc8533ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVhYWZhNzU4YjlhNzk1NDNhZjI1OGQ4MjEzMjQ1MGI0NGRmODAyM2I5YWQzYTU4Y2UzZWRhNTA2OTEwYTBlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhNzI1M2MwZjljNDVhZmFhOWExMzU0NTgzNTQ4ZTNiYWM1ZmJhNWY3ODNjYTJlNDgwMjk4ZTkwY2VkZWNlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y4NzJjMGExNjhiM2ZkNmE3YzljMmM0NjdiN2E3YmE5M2YwZDg5MWQ5MDRkNmZhMTBhMWJhMzdjZjYwYWIxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYzNWM3NmJlMWNlZTY2NjA5ZDM3OTgyYWNkYTAwOTM3MzBlODcyOWFmM2ZiMjdiOGZhYWJjZDMyNTg2YzQwZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/RetentionService.java#L20-L27",
+          "version": "repo-lines-v1:sha256:8b02ebc921dd5680af3454db6784d5924195ece9feb3b928ffdba9a2142b5f5e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyZjc5ODBjYjU3NGEwMmZkYmUyNmM1ZTY1MjFkYjZiMmM1Y2IzZGJjMjA3OGFhYmEwMmM5YWE4NWI5NmYxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac83533637634eeab290a37345961b0b",
+      "statement": "ArticleExtractionService.extract(articleId) serves cached article.extracted_content when present, otherwise fetches the article's original page via FeedFetcher (reusing its SSRF guard, size cap, and User-Agent), decodes it via Jsoup using the HTTP header charset or BOM/meta-tag detection, extracts readable content/title via Readability4J, caches the result via ArticleRepository.saveExtractedContent, and maps failures to NotFoundException (404), IllegalArgumentException for a missing URL (400), FeedFetchException (422), or FeedParseException for unextractable content (422).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleRepository.java#L30-L35",
+          "version": "repo-lines-v1:sha256:281e3894fc26726bca467a29461f7036ddadf1eb1d1beb7549a9f75c95cb3eb1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJkNzBiOWQwMWExMGE5N2JiN2I4NDRiYmEwYzkwMmJkYjA1ZjQwNWFhMzlkZDUwNDBhZjkwYTVmYjlmYzZhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRiMTE0Y2M4OGNhZTc0ZjAwODM4NTNjZWIyZGQ1NTBhMTM1MjMyZjI0NGFlOGRjMjhmNmI3ZDI3YmM2N2E0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ0ODgyOGFjMjczY2JhOGYxNGNiOWFlMzJjZmJhYWI0ODY5YjNkNjhhYTNmMDNjNDliNTgxNGMwYmRhZDZiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU0ODQ1NGIyOWYwYWRkNzc5OWNmZGRkMTBiMWM2ZTE0YzYwN2NlMzkwZjBiMDFlMTE0NThmMDU3MzUyZmI2OCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleExtractionService.java#L17-L84",
+          "version": "repo-lines-v1:sha256:0475cb16711efcc25a9fa6a551f0ffcc3162dedfe4d331951d4bdd81aef97bad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjI3NzJjMjQ5ZWRlNGVkY2UwOWUwYmNlYTU1OTc0YjUwN2RkNjgzNzZlNTlhNmI2ZTdmYjc0OTg0MzdiOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzM2YyYzk5NDMzMGI5N2UxNjZmNTM4YTY4NzMzYzVmZGE3NmZlNTE5OTMyNThlNGRmYmIyZjk2ZjZjNzEzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c46f6450eb90410db09553bf1a88ad2b",
+      "statement": "GET /api/articles/{id}/extracted-content (ArticleController) delegates to ArticleExtractionService.extract and returns an ExtractedContent(title, contentHtml) record.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/ArticleController.java#L84-L87",
+          "version": "repo-lines-v1:sha256:9ce042ac96315d07a7c1fd9d5a0050a7bea96738d1c804e5811dbc81afc846d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ3MzZkMGI1ZDU1NjAwZTZkYTA3OGM5MWI5YjM5MTk5NmQ2ODQxMzg1MmFiYTc5ZjgxMjJlMzVlMzk0MmM2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAzM2FjZWMwNGMwM2QxOWUxMTI5NTliMjU0ZWNlMDE4MDMwMjkyYzVlMWE4NGQxYTEwMTQ0YTY1OWJlNDE0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhOTQwZTExNTVlYjg3ZDgyMTAzMGUyZWU5MDRiYWNlM2I3MjZmOTk2YTkxM2Y5YmQxYmEwZDJkNGNhZmY0NiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ExtractedContent.java#L1-L5",
+          "version": "repo-lines-v1:sha256:dd0ea3a2d842de46f7f1325f70d919e7238e087258f74b994a6daecb836ba63f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZmYmM1MWJkMmNlYzc0MGRjNDEzY2FiMGI4MjZiNTc2YzcwNjZiNzM5ZDE3NGE0ZmQwOThkN2IwNzA0YTQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4d782a9da794ad79009857e68ceecbc",
+      "statement": "The frontend ReadingPane auto-enables reader view only when the selected article has neither feed-provided content nor summary (readerView = readerViewChoice ?? (!!article && !hasFeedContent)), supports a manual per-article toggle button that resets to auto when a different article is selected, and only triggers the extraction fetch (useExtractedArticle) while reader view is active.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/ReadingPane.tsx#L171-L173",
+          "version": "repo-lines-v1:sha256:4d5f56b8ca3b2bf500170d1d75a88ffbcb155ccc7390965c1c33ccf09da319a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2NDdmZjU1YWYzNTQ1N2Q2NGRiZTE2ZTU3OGQ3ZTcxNGM3YmZkZjNjMjQyYmM0ZTE1OGZlYjU0ODAwOGNjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyZmNlMTg3MmUxN2E4MDdkYzcxOTA4Mjk2YWRmMjdhYWU1ZDFlZTFhYjhhOWE4OGMxMDczNjI2ZWFjMTdkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE0N2Y3NjVmMDcxOWI5ZjNiNDhkODc3NTMwZmZlZDU2YjJkNzAxZTMwNDI3ZWMyMjVlOWJmNmI0NDJjYjIxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE0OTMzZTIwMTQ3Njc5YjhjNDQwOWI2NTU5NDMwMjkyMjQxN2NhMzUxNzA0ZTYxNzA5OGRhNTg0YjQ3YjYzYyJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/ReadingPane.tsx#L35-L42",
+          "version": "repo-lines-v1:sha256:c3e8e8edc2fe6bbc8eede640e34254eb4a80ac2114072920fe040e3456bb8db4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2NDc0NDMzNTIxNGZkODE0MTg0ZmRiNTczOTJjZjYxODQyZDMyODQ4MDQ5YmUwN2EwODMwNmQ4Nzg2NDIyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdkYjc5MmFlMmQ2MjA3NzU1OTY1NjE3ZWE5ZjE2ZTQzNTk3OGVkZjQyOWI4MTMwZTU0NmI5NjM5ODU5NmY5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTljMjllNmQ3OWFjOGYyN2M4MTEyMmFhYTg1NDg5NGMzNzU1YzQ0ZTRlZDcwODhlMmViYjU2NWEzZmVlYzNmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVkZTY2MjVkODVjOGE1MDZmMmZjYWZiMTNjMmM1NjRmMDlkZjA2NmYxNjBjY2E4YjA0NzM3ZjQyZjM4YTRlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab22fbfec1ea4e72989d09024f62c20d",
+      "statement": "ReadingPane sanitizes rendered article HTML with DOMPurify before dangerouslySetInnerHTML; reader-view HTML additionally forbids style tags and the style attribute so publisher styling (e.g. dark backgrounds) is stripped and the app theme applies, while feed-view HTML uses DOMPurify defaults.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/ReadingPane.tsx#L94-L106",
+          "version": "repo-lines-v1:sha256:c1def5ebd5ce4150d8924c7ac57fc6cdfb5adbfc9670dc2aeaf92e8e07f5879b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZjVhMmQ4NjZjNGVkNjRhMTdlY2M4ZjFkNWY1OGEzOTRlZmQxNjI5M2ZlYzFhNWM0N2VhNThkYzk0NzUyYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZjkwNGUyMTE3ZWNmYTVjZGQ2YzVmNTcwMTI3MmM0OTFkYzQ4N2Q3MWJjZmI0OTlmZjVkNTkzZWM5Mzg5MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMDQzZjU4NGUxNzQ1NzBiZjdlZGY0NDVkODBiNjdjNTkzZjk1ZDZlMDJlNTdhNzA1YjE3MGRmOGIwYjQ3ZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c66d52299623406a8e10d7de7712fd06",
+      "statement": "Article carries four @Transient fields (interestScore, interestBreakdown, feedback, engagement) that are omitted from JSON unless set; ArticleService.findByIdWithBreakdown (used only by GET /api/articles/{id} and the feedback endpoints) populates feedback (null when absent) and engagement (the list of EngagementKind values, [] when none), while list endpoints never populate these two fields.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/model/Article.java#L26-L43",
+          "version": "repo-lines-v1:sha256:8d8dcd351407df62755a85ab4064570ef7b88c2cf7e0e79e5e52d240cca2bf7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlN2RiYzg0NTI1Njg1MTA0M2RjYjg3Nzg0N2E1MzA4ZTRiNmFkNjEzOTJjM2Q5NjY5ZTgzNTg1ZWRjM2IyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMGI1ZTBiNjRkOWNjOGU5ZmNiMDc4NzRiOGRkZGU4ZDY4NTNjMzQyMTMzNDgyODNiMWU4YTlkZDczMTFkYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzZjYjNmYTY4OGUzODhhMDdhMjQwZmUzMWQwZDdmY2JmMDIyNmY2MTdkNjM5YTcxZjRkODdhYzUxODVhNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleService.java#L29-L49",
+          "version": "repo-lines-v1:sha256:45b687614aa3acaf860ba8827499a088e088389dfac1ace34ed81e785bd0f022:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZDI0YWFjYTQ3MTQ3NjIxMDkxMjYyMjBlYzQ1NzFlMGZiOGFhZjVmNjg0ZGFjOTQ0OGZiOGRiMTQwYjVkZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMTNkMzkzYmQ2ZGU4MzJhNGYzNDEzOTYwNzNjNjdjMzcwZmY2ZjM1NzlhZDliNmFjMzljMDk3ZjQ1MjYwZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZDNjYWRlNGNhMzAwZGJkNzY3YjBiMTJlNzkxYWU2MmFjNDAzZmZiMWFkOTY0ZmJiYTRjNTNmMTg1N2FiZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYjYxYTJiNDQyYjFjNGUxYmQyMDVhMDc2ZWYyYjBhZmJjMzAwN2NjM2M5NGM3NzQyZmYxNjNjOGJjY2Q4ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d864a00fdc349c189b3b2d4e752e0b9",
+      "statement": "EngagementKind is an enum of OPEN_ORIGINAL, STAR, BOARD, RAINDROP, whose declaration order is the API and display order.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/model/EngagementKind.java#L1-L6",
+          "version": "repo-lines-v1:sha256:d70aa5caec8ea5b108e82fed0fb4eb149eaeaafe822d383beef919c3da713e5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2ZDg1YjI1ZDdmY2JiNmU3YjExN2EzODcxNWY4ODk1OGRmMzU2MjU5ZWE3NDJlODA2MWI2ZTRhNjllOTkzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ded296e150c4260a7409659d3711c89",
+      "statement": "OpmlService's XML parsing configures DocumentBuilderFactory with FEATURE_SECURE_PROCESSING enabled and doctype/external-entity features disabled (disallow-doctype-decl, external-general-entities and external-parameter-entities set false) for both OPML import parsing and OPML export document creation, guarding against XXE.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/OpmlService.java#L30-L36",
+          "version": "repo-lines-v1:sha256:4f5b651dde7d90060c9f31dc2e4bcf411b7b695f98e92e365c76fd146c840fec:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIxMzNmZWViNzAyNjM1Y2FkYzUyYzc4ODcyYTVlMmQwN2EwYWEzOGFjNDVjMmRlOTI5N2FkZjQwYTBiM2NjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA2YTRkMDgyOTU2NzI4MTg4NzA2N2IwMjRkM2NjNzIxYzY3MjRkYzU3M2Y2M2U2ZGE5NjhlMWQ3ZGY1YjAwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThhMDkzOTRjZjlmNWQ2NWNiZTk1YjhiODQ1MzJhZWRmOTkzMmQ2ZjlkMjg0ZmRhNjhiYjY1OTI2MTZkZDA1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNkNDRlYWE5YWNjMGYxOTc5MDg4OThiMzFjMTRlMWJlN2U1MWQ5NjMzMjE1MmVhMDllYmQ4ODI1MzE2MTBkYyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/OpmlService.java#L62-L66",
+          "version": "repo-lines-v1:sha256:7f1c012fa0831cae49fedfd24c614fa7d1eea0c62bf4b04c0eb1c51ad9380d06:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM5ZDcxZTM4ZTUwMjY3MDQxMDc2MjkwNDM3NDc4NTA5MjQ3MmNkMTMwOWIyMTg5MmQzOWJkYzlkNmE1ZGZkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA2YTRkMDgyOTU2NzI4MTg4NzA2N2IwMjRkM2NjNzIxYzY3MjRkYzU3M2Y2M2U2ZGE5NjhlMWQ3ZGY1YjAwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFmY2EzZWUwZGQyZTg5ZWU1NmNjNjNiZGVmYWFjODAxMjc2OTMxNTVlZGIzYTVkZDhjZDJkNTEyNzAyMjVjMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T14:17:03.570Z"
+  }
+}

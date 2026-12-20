@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:eeb6645cafe37aab1e4b2909f4e0ce1f6ab4f0ecb86379ab73ba796091641180",
+  "claims": [
+    {
+      "id": "claim_978fc85997c84f47997fb3ef0fd0f578",
+      "statement": "FeedService.subscribe performs an unconditional FeedFetcher.fetch(url), parses the body with FeedParser, saves a new Feed row with pollIntervalMinutes defaulted from myfeeder.polling.default-interval-minutes (default 15), and publishes FeedSavedEvent(saved) via ApplicationEventPublisher, which is what triggers the scheduler to register polling for the feed.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L45-L50",
+          "version": "repo-lines-v1:sha256:8d9a27960e1c27b3cea37c0286636143ed7b0b7f9d97821997c42f6289ec4d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmOTMwYjE0ZmYwYzJhMDQ2M2YyNTIyNGMyMDU2MWQxNjQyYjgzZGEyZTRhZTVmZWY1Zjg3N2Y3MmNjYjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQxMDk1NGMxYmFiZjc4YTE0ZWVjNDU0M2FhOTMyZjYzZGEwMDA4Yzc0Y2MxMDA4ZTJkOGFkMmNmZDZkYTQ0NSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedService.java#L37-L54",
+          "version": "repo-lines-v1:sha256:00d17c1be99e9096b49e2661aa577bf22511eed63b9cdab189bf1e3208736532:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGJjNThiOTlmZTE0ZWVlOWVmODMzMjM1Y2EyMDJkYzAwMmJhNGZhMWNjNDQzYjFjYmY5NWZkODZiY2E4NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYjE2ZDY1MDIxMjZmNzVlYzIxNjJhMjlmZDQ2ZTE2NzZlMDM5MjFlYzVlYjc4MDE3YzJhNjIzNDkyMTI0MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNGJmODZhZjczMjM1OTk2ODI2NDNiZmYyN2U2ZDUzOTBlY2RkYWU0Y2VhZjQxZTg1NjJlNDU4ZGJhMjYyYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_212a2d742c7a4969870e6ff31bdfc6d7",
+      "statement": "FeedParser.parse throws FeedParseException (mapped to HTTP 422) when the parsed result has neither a title nor any articles, guarding against '200 OK with garbage' responses that would otherwise violate the feed.title NOT NULL constraint.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L46-L59",
+          "version": "repo-lines-v1:sha256:8d31258ca37b46a9001983d4ed472dc7df1483f63008e033b1a0d4549b24dfff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDUzMWJlYjE1NTBmOTE4ZGY4MTE1MTdjMDQ5OWFkMTA1NGRhMWZhMGJjMGRhZTgxNWQ0MTRlMWQ3YTY2OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNjg3OWRkNGQzMWM1NWMyYWEwOTA5MDU0OTNjMDMzOTE3ZjcyNmZmMjY1MDFhZWQ4OTRlMzAyOGNhMWQ3NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMWY4YzcyZGIyMzNiYjNiYjY0NjhjZDUzMDNhNzQ3YWY0OGIxMWFiMmZlNTg0ZWNiZmZkNzMxYjgwZTU0MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fe7761631f24da7865b30dc3ecfc302",
+      "statement": "OpmlImportService.importOpml publishes FeedSavedEvent only for newly created feeds during a bulk OPML import; feeds that already exist by URL are updated in place (title, folder) without a new event, so the scheduler does not re-register already-polling feeds on re-import.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/OpmlImportService.java#L44-L69",
+          "version": "repo-lines-v1:sha256:59ba14b1cdade234e4e901f8b39212fa4d96a8090abffd87f151648eecdb5ef1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZWRmNzkyZWRiMWNhZGQwMmNiOTczMjE5OWFjYThhY2I1MTNkNjA2ZDY3ODk2NzNhNmQ3NTcwN2JiY2E4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZjNkZDAzYTYwM2UzMTU5MTk1YWM0ZGZkZmE2ZDA5ODdlNmJmMDY0ODhlYzAwY2MwODYzOGZhODQwMmIzZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYzgzZjYxYzZhMTk4NWFjOGQ4MDc0NGE5YmU0ZWJmZTQ2MTY3NjUxYTMyOWI3MmI1MWY1ZDBmODgyOGIzYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86d2b5a03efe49faa502b379c56d886e",
+      "statement": "Every feed fetch (subscribe-time and poll-time) is guarded by FeedUrlValidator.validate, which requires an http/https scheme and rejects hosts resolving to non-public addresses (loopback, link-local, RFC1918/site-local, any-local, multicast, carrier-grade-NAT 100.64.0.0/10, IPv4-mapped/unique-local IPv6, limited broadcast) to prevent SSRF against internal targets like the database, in-cluster services, or cloud metadata endpoints; the validator explicitly accepts two residual gaps for its single-user/LAN deployment target: no pinning against DNS-rebind TOCTOU, and no per-hop redirect re-validation.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedUrlValidator.java#L11-L29",
+          "version": "repo-lines-v1:sha256:f41d27803de393aac42a723f5af6ad30d9a3132d8145dc394330c0ee3ffdd6ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWY2Zjg2NjBiNDUyNmY0NTMxZDJhNmY2MTBjODc5NmI4NDUxY2MyOGUwNTYzMjM1NWEzYzM2YTA1MDE2NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNzQ3NWEwYjkxYjY4NWQ4NGY1NTZhZGM0ZjA1YWQ4ZDlkZGRhZDEzNDJmNmYwODg2NGFkNGUyZTc4Y2I0MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZmRmOTg5ZGYxYTJjYzE0M2M1MGZjYzJkZDg3NzhmMTYwNWNkZTI5MGE0ZDczNTdhZjYxMzMwMmJkOWJlY2QifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedUrlValidator.java#L55-L135",
+          "version": "repo-lines-v1:sha256:d75e12636d4a7372f44eaf895da7fadebc9fcc8d3034b3b4f0c604b915bb1c22:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YzllODM3ZjUzYTVjZTgzMmUyYmY1NDliMzk0NzhlMmJkOTZmMWI3NWY1YjA1NjlkZmY5ZDU1MTE3NTZhMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZDU2YTc0M2Q0N2NmN2ZhOGFjYWE1YmZlMDJmY2Q3OGMxMWNjZmYyODAyNGM3MjFlMmFmMjM5YWYwZGUzOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b09261c70b5c4d81b6674c285177b8cc",
+      "statement": "FeedFetcher caps the fetched feed body at DEFAULT_MAX_FEED_BYTES (10 MiB) by reading at most that many bytes plus one and throwing FeedFetchException if the body is larger, bounding heap usage against huge or streaming responses.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L18-L19",
+          "version": "repo-lines-v1:sha256:3cdf6b98c26d60d0e8c3cd867b01a6afca1d1f0cb017f49265b6ad60f3c87b0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU3OWI1NDk3N2ZiMWFmZjE3NGEzZWRiY2JiYjQ1ZTgzMTE0ZTU3ZTQzZWRiNGY4NjY2ODQ5NzgyNTM4OTA3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5MDNmYzJhMTFjYjI4ZDdkZWJlY2QyYmNkOTE5MGQ1ZjkxYzYzNzA0YmZlZjlhNTNkYjM1OWExN2FiOTdkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFkZTIxNjU4NDIzNTExNDNiZTE0MzdkYWM4MzlkODQ2ZGY0OGM3NWU5ZTI0NGFiMDdjNjMwYWJlY2JiNjc1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjkxMTkxZGY4NjZkMzI3OTc5MjBkMGVkMjEyYTg4ODU1NmVmMTE3MTUxYmI3OWI3ZTZkZGZmM2FmYTczMmQxZSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L66-L72",
+          "version": "repo-lines-v1:sha256:d1d5a628bca67a3de9abf40cac336c3139164b0892d7745f311aac9b6d9e192e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI3NjFlNDhlMmI3MDIzZDIzMTFmMWI1ZTQ2OTE4ODIwNzc1MWViMTk0NWI3NmUzMWIyOTY0M2Y5MTc5NDM3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiMzM5YzE3ZDRjYzU0ZTcwYzRmY2ZlY2I2MTFiYjllN2QzNjNmMjViMThlMDkyM2ExZDMwNmNjOTU5MjRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE0MWExMzI2Y2YyYzgzMzMwZjgyYzg1YjBjOTMyNTE4NDk2NmMxYzkzOTY4YWIwMzFkOTc5YzlkYmZhOTQwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkzYThmNGZiYzk4OTAwNGVhYjIyYzVlOTRlODQzMjVhMGZlOWM5ZjgyNTc5NjkwNzg0MTJiOWRmOTg2MmU2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9cd050435214c75840507a9b6ea8f69",
+      "statement": "FeedParser resolves XML (RSS/Atom) charset with HTTP semantics: an explicit charset in the response Content-Type header wins; otherwise ROME's XmlReader raw-detection mode is used, checking the byte-order mark, then the XML prolog's encoding= attribute, then defaulting to UTF-8, deliberately avoiding HTTP-mode detection's RFC 3023 us-ascii default for text/xml which would corrupt multi-byte content. JSON Feed bodies are treated as UTF-8 per spec via Jackson's auto-detection.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L38-L45",
+          "version": "repo-lines-v1:sha256:943e8f9b120e94faf27025f013c61028ee8a496142be7f6337703c713fc41b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QxZTFlMjYwYmRhNzcyZmFhOTgxNTVkMzgwOGYwOTVjOGJkMmE3ZTlhNTM2Y2I3N2I5YTQ3YzcxNDQ2MTY3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNiOGNhMGI2YjEwYjI4YWZhN2Q4YzUyMTg0ZjJiZjQzYmIwY2YwNjRkMTYyMjExYmQ0NGIzNzgyNDVlYmM1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVjYjk5NjcxNDdhMTZhOGNkNmU3YWYxNDNmODliMDMwODVmMTY0NWMwMzhiNDQxOWQwMDg0MTQxM2Q3Yjc3ZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L94-L105",
+          "version": "repo-lines-v1:sha256:f506791b7e8c19a76333a33d18b48d9883aad26874b3942baa173b45193073d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTczYWJiMjg1MGEzZjNmY2E4YWQ3MDE1NmIwMjQ2MDczMWI4NTRiMjc5Mzg4NjhmNjY0OGQ0Y2UzZjM5ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZmFhMWJiYWE1ZjQwMzNhZDE3NDQzOTg4MzQyYjhjYjhjMWRjZDgxMzQwYTgwN2U1MjBhMjliOWRmMThjNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NjM2MWZlOTg4M2M5MDkzNTFhNzc1NWI4ZWEyZDZlOTg1YjdmOTVmMDFiYTY4MjFjMzkyZmY4ZjBmYWQyNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c970a02d194e4ef996045324ae36a56c",
+      "statement": "FeedPollingScheduler never schedules/cancels polling directly from mutating code paths; it reacts to FeedSavedEvent/FeedDeletedEvent via @TransactionalEventListener(phase=AFTER_COMMIT, fallbackExecution=true), so it only acts once the feed row is durably committed, while still firing in non-transactional contexts; on ApplicationReadyEvent it registers polling for every existing feed at startup.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L37-L51",
+          "version": "repo-lines-v1:sha256:108183a096f610a4f32c82cd99a8276ae066b2cb2f8cf71c13ded0c10c438487:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTEyZDRlOTA5MzJjYzE1OGY3ZGMwMTEyMWUxY2UzNmRhZGYzNTZjMWM5MTk2ZWU4MjEwMDc1MzU0NmFkYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZGEzOWQ3OGI3NGU1NGU1MjdlNmRmYmRlYjQ1MWNkZTUxNTdhZDU0MDlhZDBkMmY0MGNmM2Q3YzU1ZjViOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2E0MDg5MTUxOTVkZTMzYThiZjg3OWQzNjNlNjEzZDk0YjYwZDZmYjQ1Nzk1YmVkZDFmMzVlMjg3MTA0NzMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L53-L61",
+          "version": "repo-lines-v1:sha256:25d1aa8483247a6d04bcfd9ae19fe7d115b82f5461bf3fc59e16b1dd46e8c1de:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIzYzY4NGY0YWNjNTVlYjY4MzhiMjhhY2ZmYjk3NTJlNTI2NmNmM2M0NjU3Y2Q3MTQxODc3Y2Q5ODFlNmE2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkyZDY0YTE0MGIyNTVjNmE1ZDcwNTRiMDQ3NmRiNDAyODA4ZmRiM2I1MWZlMDU3YjMxMDY4ZjRjOTUxZTE1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGEyYjY3NTJhMWQ2ZjU5MGYxOTNjOWJiZWYyNmY4NzkyZmIzZmFhYWY4Mzg1MjRiY2QyMjM5MTdjYzllZWY5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6b6fb6c374742c3b282b712f90a2aac",
+      "statement": "FeedPollingService.pollFeed performs a conditional fetch (If-None-Match/If-Modified-Since), short-circuits on 304 by only updating lastPolledAt, deduplicates incoming articles by (feed_id, guid) via articleRepository.existsByFeedIdAndGuid before inserting, resets errorCount/lastError on success, and on any exception increments errorCount and records lastError while swallowing the exception so a single bad poll cannot crash the scheduler thread.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedPollingService.java#L31-L73",
+          "version": "repo-lines-v1:sha256:8aec660ca5afbd58eccfc309c769f9ef07982195a1769aa28d195f17ce30ce83:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZGMzNjFmNTMzYWU0ZTc5ZTUwZjVmYzA0MTJkYjBjMWYxYjFmMTY4NjRmZGI0Y2RiMDIzMjJkZmE0YTFlZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MjUxN2IyYTAyZDA2NjI5MTliNTk5MGMyOGQ2Y2RiYWQwMjNjYjJkYmFjMGJiMjEyOTlhMTU2MjcyZDIwOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2YjcyMDAyNDI0MjU3NGM5MGQzMDUzMmI2YjlkMzNkZDBlNmFiMDQ3ZGMyOTNmMTc5ZGE2NDE0ZjE4OGQzMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81bdbfba73d04fab91401b590ae9b15a",
+      "statement": "After a successful poll inserts new articles, FeedPollingService publishes ArticlesIngestedEvent from inside its own try/catch block placed after the success bookkeeping completes, so a failure while publishing or handling that event can never reach the catch block that increments errorCount; InterestScoringListener.onArticlesIngested consumes the event inline on the same polling thread (pollFeed has no Spring transaction) and only enqueues article ids onto the bounded scoring queue, swallowing its own exceptions, so the hand-off to interest scoring adds negligible latency and cannot affect poll success/failure semantics.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedPollingService.java#L62-L89",
+          "version": "repo-lines-v1:sha256:aae7e4a6111286779d268e6da100e0915af00561dfa6249cd992071ce2fc6698:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNmFjMWU1OGNkY2JiMDliZWUzYzk5YjUwZGE3MmUzNjIyYjhhNjEyYzU4NDFiNmNjMDczNDNkZjczMzU5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0YjE0N2ZhNGUwNTkwNGNjMmRkNmQ4YzVlMGM3N2VkMDdlYWQwYjY2Y2RhMDcwODQ5N2RkNzhlYmU4YzFjNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNDBhMDk2MDFhOGNhODJkOWIyZjNlMGRmNGNmNDYzMDEzOTY4MjZjMGI1NTk0MDA3MDBjZDIwMzIxZjYyYTcifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestScoringListener.java#L13-L37",
+          "version": "repo-lines-v1:sha256:3b652ea0a8f8f8bf8713eecceb64a5cfd555b73538532c5ed68613fc83fe0f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3Y2ZiNzI4MjNlYTRiNzRjZjE2YzdiM2Q1YTViMjJmZGM5NTc1NzhlMjU5M2QyYmIzMWRhMTc5YjQ3ZWRjYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_990e334c4e8649bda0c7533f7eb2de41",
+      "statement": "After each poll, FeedPollingScheduler.pollAndAdjust re-reads the feed's current error state from the DB and recomputes the effective polling interval: once errorCount reaches backoffThreshold (default 5), the interval becomes pollIntervalMinutes * 2^min(errorCount/backoffThreshold, 30) computed in long arithmetic and capped at maxIntervalMinutes (default 1440 minutes = 24h); the exponent cap and long multiplier specifically prevent overflow into a negative Duration, which would make scheduleAtFixedRate throw and crash startup for a feed with many accumulated errors.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L45-L50",
+          "version": "repo-lines-v1:sha256:8d9a27960e1c27b3cea37c0286636143ed7b0b7f9d97821997c42f6289ec4d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmOTMwYjE0ZmYwYzJhMDQ2M2YyNTIyNGMyMDU2MWQxNjQyYjgzZGEyZTRhZTVmZWY1Zjg3N2Y3MmNjYjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQxMDk1NGMxYmFiZjc4YTE0ZWVjNDU0M2FhOTMyZjYzZGEwMDA4Yzc0Y2MxMDA4ZTJkOGFkMmNmZDZkYTQ0NSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L79-L120",
+          "version": "repo-lines-v1:sha256:20df92db0bc1122b868d22265b3cca6c41018f51b21c6c3dc0bd6e9f1a879d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYjI4MmM5ZDMxNjBkMDk4OWIxM2NiNzA2ZjU0MTQyOTY5MGNiMjMxZDQwZmYxYTg3ZjQyNjMxYWQ3ZDI1YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjY3MWUzZTZhYjczZGQ1OGJjZmQ0MmMwNDY3MmMwMzQwNzMwOTQ1MmYyOGI4MWE0YjAzY2M0MWRlNjRkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_762eb916e5154ec88caf28b567032cba",
+      "statement": "When the recomputed effective interval differs from the currently scheduled one, FeedPollingScheduler cancels the existing scheduled task and replaces it with a new scheduleAtFixedRate whose first run is one full interval away; this makes backoff engage progressively on repeated failures and clear immediately on the next success, without any external cron sweep. Interval re-evaluation is wrapped in its own try/catch that logs a warning and keeps the current schedule if it fails, so a transient DB error during re-evaluation cannot silently unschedule a feed. A concurrent external registerFeed/cancelFeed (e.g. a user edit landing at the same moment a poll completes) can in theory race this self-replacement; the code's own doc comment accepts this as fine for a single-user deployment, with worst case being redundant polling until the feed is next edited or deleted.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L71-L103",
+          "version": "repo-lines-v1:sha256:fc4686579191f37fcb42d8cd9fb2174ae100a2a97995293d06f2a215194b6de4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NDJkYWQ5MDhmZDE0ZDZkMzRhNmIwMjIwMTk4ZDFhZDI1OWJkODYxN2UyNDM2NTVlODI5ODlmZmYyODI1ZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c83d8b4270b4650b8c464c43dbe63d5",
+      "statement": "FeedPollingScheduler.pollAndAdjust self-cancels the scheduled task for a feed if pollFeed throws NotFoundException (i.e. the feed was deleted mid-flight between poll invocations), independent of the FeedDeletedEvent cancellation path triggered by FeedService.delete.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L79-L85",
+          "version": "repo-lines-v1:sha256:fa3bf7ec6d598a7540818e1a1312058c9698fe8ea4ad57eca3873dfbd0c2a4c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiMjgyYzlkMzE2MGQwOTg5YjEzY2I3MDZmNTQxNDI5NjkwY2IyMzFkNDBmZjFhODdmNDI2MzFhZDdkMjVhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM2NjcxZTNlNmFiNzNkZDU4YmNmZDQyYzA0NjcyYzAzNDA3MzA5NDUyZjI4YjgxYTRiMDNjYzQxZGU2NGQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWIxMTcwOWQxODE4ZDQ3YWQwZjExOWI5OWMzYzg3MWY2ZDFiNTA4YmFjY2M5MjVmYmMwYTgyOTk1ZWM5YWRjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9132f7e247ea445b836414f18db57220",
+      "statement": "FeedService.delete deletes the Feed row (cascading to its articles via FK ON DELETE CASCADE) and publishes FeedDeletedEvent(id), which FeedPollingScheduler.onFeedDeleted consumes to cancel that feed's scheduled polling task.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L43-L51",
+          "version": "repo-lines-v1:sha256:baa2f0466f8703ba63777be175c0408549343480bb6b04344698e907c2646e97:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4YzI0ODdhNGZhZDEwOWRlYTI4NTk2ZmQwNWI4ODMyMjIxNTBjNDBlYTcwZWVlNTc4ZGVlOTJmZGE0MjcyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNiMWE4MThkY2I3ZmMxOTVjNzY3NmE2MTAxZTIyOGQ4MjVmNTVhYjAyNTNkN2MzMGI5NzZjNjE2OTcyY2M2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODkzYTQwODkxNTE5NWRlMzNhOGJmODc5ZDM2M2U2MTNkOTRiNjBkNmZiNDU3OTViZWRkMWYzNWUyODcxMDQ3MyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedService.java#L74-L77",
+          "version": "repo-lines-v1:sha256:e66fd3660676a1c2658769a287d21c11cc5853e8b32154906626073a0e59ff50:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIyNGU3OGViY2JmNDhmNDRjN2UwMDhlYmM3Y2E2MTA2MmRjZjVhOTZlOWRjZTJkOWE4MDFlY2I2Y2IzZjM0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMzNGNlZjM3ZjY5YzdkMDZiYWE3NWIwZTNhNGRiZmM4MGE0OGJhZTE5MGU4ZmRkZWRjMDg5YmYzZGVmOGQ5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_16ecd120667241a6acf5d002c7a5e6e5",
+      "statement": "RetentionService.cleanupOldContent runs on a separate @Scheduled cron (myfeeder.retention.cleanup-cron, default '0 0 3 * * *', i.e. daily at 03:00) that clears the content/summary text of articles older than myfeeder.retention.full-content-days (default 30 days) via articleRepository.clearContentOlderThan; this job is independent of the polling/backoff scheduling mechanism, only trims stored text, and never deletes rows or touches scheduled polling tasks.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L52-L56",
+          "version": "repo-lines-v1:sha256:3fb6e1980da9aa1182616669bf29de19faa6ccbf03121a04e520ef285f765779:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmOTMwYjE0ZmYwYzJhMDQ2M2YyNTIyNGMyMDU2MWQxNjQyYjgzZGEyZTRhZTVmZWY1Zjg3N2Y3MmNjYjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NjYjY2NjNiMGJkZWUwZDE0YWZiOWY3MDkzYzEyMjc3MGQ4MjU1NDI5MzdiNzI3ZGMyMDNjY2E0MTk3YTZiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODAxOTczYjRlZmFkMzcyZDc0N2EzMjY0Mjk4MzEyNDZmZTQzNzkwODQ4YTdkZTI4ZjQ5OGNlNjIwMGNlZmJmZCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/RetentionService.java#L20-L27",
+          "version": "repo-lines-v1:sha256:8b02ebc921dd5680af3454db6784d5924195ece9feb3b928ffdba9a2142b5f5e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyZjc5ODBjYjU3NGEwMmZkYmUyNmM1ZTY1MjFkYjZiMmM1Y2IzZGJjMjA3OGFhYmEwMmM5YWE4NWI5NmYxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T14:17:03.570Z"
+  }
+}

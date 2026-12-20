@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:722fdf8c8543e683666be6410dedad8598243bcc789787c09f531ed2a0e4d6e4",
+  "claims": [
+    {
+      "id": "claim_2b77ea494088430a9bb1ec7cbd859f14",
+      "statement": "GlobalExceptionHandler maps Jev-specific exceptions to fixed-text ProblemDetail responses: JevNotConfiguredException to 503, Resilience4j's CallNotPermittedException (open circuit breaker) to 503, TypeSafeBadRequestException/TypeSafeUnprocessableEntityException to 422, and the catch-all TypeSafeException (429s, 5xx, auth failures, timeouts, missing answers) to 503 — deliberately using only the app's own fixed text because TypeSafe exception messages and bodies can echo request content.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java#L58-L105",
+          "version": "repo-lines-v1:sha256:767b084b94d133a5245753ba1bdd9d1f5f626ed2355836928440c00ec9d54673:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYjZhNjhjYTk2Yjg4MTJhYTM2NGJkNTJiZDJjNzczNDhlMjc0ZTQ4OGM5NGFlOTY0NGEzYzg1OGI0ZjA5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlOGI0MTM4NmNkZTdhODU0NmJiMTQ5YzQzZWRjMTA0YTFlMzJhMzYyMWYyMzI2MjQ2OTE5NWU3N2Y0NzgzMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9daf6d3f14ec47c9b28a767c2e0fe690",
+      "statement": "ArticleController exposes /api/articles/priority (blended-score ranked, cursor-paginated), PUT/DELETE /api/articles/{id}/feedback (thumbs vote), GET /api/articles/{id}/extracted-content (reader-view content), and PUT/DELETE /api/articles/{id}/engagement[/open], delegating to PriorityService, ArticleFeedbackService, ArticleExtractionService and ArticleService respectively.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/ArticleController.java#L22-L127",
+          "version": "repo-lines-v1:sha256:b16b36dd3d04283def29f4d9188a7c03a4da7bfd8bfe32141b2a046a8b8b26e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MDJiNWYyZGZhNjkzOTA2MThmNjZhZGI2Yjc5NmMzNDY2MjMyMWM3N2I0MGYwM2RhYmU1MGJlMjE4N2ZlN2U4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNzA3OGIyNjk1N2M4YTM4NGE1YWYzNDU0OGUyMTUyNTU2YzIyMThiNTQ4NDQzMTBkM2RlOGJhODE1ODJlMGRmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ce22e88660d4c5cb1c75ee7ea400473",
+      "statement": "The /api/interest surface is split across InterestController (profile, topics, learned weights), InterestPreviewController (/preview), InterestRescoreController (/rescore), InterestStatusController (/status) and TopicSuggestionController (/suggestions), each a separate @RestController bean sharing the same base path.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestController.java#L14-L49",
+          "version": "repo-lines-v1:sha256:f25c5f743ed71252e22c150eddac57a25e3032b106bfd14762115697e83d4e66:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZjI0NDQwYWY1YzlhYTZlNGY1OWE1NGE0Y2JjZmIxMDU4ZjY2M2Q3NTgwNmJjOTE4ODFmYmE3NTZlMjMyOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZTcwZmI5N2ExMjNkYjk1ZjRkZjAwYjZlYTliYTIwMTY5MzViMzA4MThiNmUwYmYzYzNiYjIyYjMxMDVmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYTM4NWRhNDU2NDAzZjc2YTE2ODJhM2JkNjE4MDlhZTkwMjhlZGIxYzY2MzA1MmNjZjM1OGRjMDliYWU0ZWMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestPreviewController.java#L11-L21",
+          "version": "repo-lines-v1:sha256:f28216ef6ffad92617c29ee7f59b20995c78d3817cf39a0b717b822a00313cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestRescoreController.java#L13-L32",
+          "version": "repo-lines-v1:sha256:d1118c64208157b5cbfe98538a7ea2474bd056b6bad5bfd58d5c6683e538dfaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestStatusController.java#L10-L20",
+          "version": "repo-lines-v1:sha256:453cbb8eba7c9daa9a55579506c0e11fb4f5de7bd6f814b0c60dabf884cd10b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/TopicSuggestionController.java#L15-L35",
+          "version": "repo-lines-v1:sha256:910200d2f87efee3495180ecfb839926c68f15abb1e3cccd81584f301121b971:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MmYxNjQyYjgzMGJiNmNmYWNiYTZmNzBhYzkzYWJiMjViZjkzZmI5M2E5NjRiMTE2MGNlMmQ1ZjdjNmE3NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68760a92069f4ce3ad681a500159816b",
+      "statement": "Two external integrations are wrapped with Resilience4j under one shared convention: @CircuitBreaker and @Retry annotate methods on a dedicated API-client bean (RaindropApiClientImpl, JevApiClientImpl), never on the calling service, with application.yaml fixing circuit-breaker-aspect-order=1 ahead of retry-aspect-order=2 so the breaker treats a retried call as one unit of work.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/JevApiClientImpl.java#L32-L48",
+          "version": "repo-lines-v1:sha256:4f44f140b3fd10a07ab18b5cae6eb54736cf8df96b0b23aedf723bdb6b8fb2a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZjk0MWE2ODU4M2YzNGJlNmExMjg4YTE2MjFmZTVkODA0ZTc2Mjg2MzY5OGQ5YTZjYWRmODNlMmQ4OTQwYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZWZjYWJkYTMyZjViYmZhZTllODIyNTcyNDYzNDUyYjRkZmNiMTUwNDdiODMyM2YzM2YxZTA4ZTQ5MjNjM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNTk4NTkwMjU5OTRjNDQxYTY2N2I1NmJiYmY3M2U3ZjJkOGY2NDc5OTZhOGNjMWM4YWE3MmE4NDVjN2U0YjgifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L30-L51",
+          "version": "repo-lines-v1:sha256:5983c253a1290b6fcf3311ae6f5521b11bfcb3c585e137bb0d1d8d90f010a0d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2OTFhZDU3YjMzOWNiNDI3NGUwOTI5MmViNWMyZmRjZWMzMGE1NDg2NDY1ODFlNGMzMjVmODg3MWVjZTUwZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZWYzMTQ0ZTIzYzYzMDQ3OTBjZDM3NDE3YjU3NWQ0ZDIzYmM3Njc0Zjg3MWRjOTUwZDE3ZGQ4N2U5OTI0MGEifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L60-L94",
+          "version": "repo-lines-v1:sha256:0af6954ea716b9e26d0664324d4fed401462d116bf0ca6fc10875857876e3d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDI4YTFjZWI5OWIzYWVhMTMzYmRiMzYwZTNiNWNiZjU3ODZmYThkM2E4YjEwZDVlM2RjMDk3YTA0NGJiZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MDQ5NjA1ZDA0OWU2MmE3ZWQxOWJiMDBkOWZkM2EwNzdkNjlkM2ZiZDgzOTk1M2YzN2JkYmExOWFlOTNjNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYzQ1MTlkZmYzODVkNzk5ZWVmODBmZGZiOTg2YzFmMTE5ZGUyYjNhYjJkNDBmMzczYWFmZjE4NmJlOGY5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZGE3M2JmMzZkZjRiZmIwYmI1OTU3MDI5ZmU1MGU3YTk5YWFhZGNhNDIyNDE5ZmE1NDZkZDhkODMzMjY2M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb10aa8809d24fa5aed2d90f854d9227",
+      "statement": "JevApiClientImpl.judge carries no fallbackMethod so typed TypeSafe SDK exceptions and CallNotPermittedException propagate unchanged to GlobalExceptionHandler, while isConfigured() carries no resilience annotations so a configuration check never touches the jev circuit breaker.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/JevApiClientImpl.java#L32-L48",
+          "version": "repo-lines-v1:sha256:4f44f140b3fd10a07ab18b5cae6eb54736cf8df96b0b23aedf723bdb6b8fb2a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZjk0MWE2ODU4M2YzNGJlNmExMjg4YTE2MjFmZTVkODA0ZTc2Mjg2MzY5OGQ5YTZjYWRmODNlMmQ4OTQwYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZWZjYWJkYTMyZjViYmZhZTllODIyNTcyNDYzNDUyYjRkZmNiMTUwNDdiODMyM2YzM2YxZTA4ZTQ5MjNjM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNTk4NTkwMjU5OTRjNDQxYTY2N2I1NmJiYmY3M2U3ZjJkOGY2NDc5OTZhOGNjMWM4YWE3MmE4NDVjN2U0YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebea0a0c37b4404fafc8f3f7ac2ac487",
+      "statement": "TypeSafeConfig defines the TypeSafeClient bean itself (rather than letting the TypeSafe starter's own auto-configuration create it) so a blank MYFEEDER_TYPESAFE_API_KEY only disables Jev calls instead of crashing the app on startup, and supplies a custom RetryConfigCustomizer that honors a 429 response's server-supplied Retry-After (capped at 10 seconds) before falling back to exponential backoff from the configured wait-duration.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L35-L84",
+          "version": "repo-lines-v1:sha256:5c2b8821f942d46c2b2d1f4979e27b773bc8b22e545cb7c10d3ea1029e283673:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYThjMTE2MGViMGE5NTFkOWQxYzkzYmUxYmM0NTRiYjM0ZmY5NTM5NjNkMTNlMTdkZmE4OGM1NDMwZDBhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZTBkODdiNThlMDJmN2JlOTA0OTRlMWVjZjAzZDBjNzhiMDY3NTFhNzFmNTQxZjUwM2Y0MDU4NGRjM2M4YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10bcb5ea96be4e24a07fc8c2550f61e4",
+      "statement": "InterestScoringConfig registers a dedicated ThreadPoolTaskExecutor bean (interestScoringExecutor) sized from myfeeder.interest.concurrency/queue-capacity, explicitly marked as not a default Executor candidate so it never displaces Spring Boot's applicationTaskExecutor; ScoringQueue hands article ids to it explicitly with no @Async, tracking in-flight ids so an id already queued or running is never submitted twice, and releasing an id on rejection so the periodic sweep can retry it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/InterestScoringConfig.java#L7-L39",
+          "version": "repo-lines-v1:sha256:34d0579793a412401ee59eea26e5deaf5d215510fbdc71d6209dc5be96d89025:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyOTljOTE1OGM5NzQ2ODM2NGUyY2M2M2QyZDc5NzNhOGM1ZTQyNjE1NWVkNWZhZmQ0MzIwMTNmODUzYjM4NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ScoringQueue.java#L17-L44",
+          "version": "repo-lines-v1:sha256:8dd8212ee69a8f51de1c58e8be08a51dfc60ca19eb8ded2dffe3949dc3ca9ce3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxOGFhYzQ3YjkyNDlhN2Y0NmVlZmJjNmM2YWEzNTEzMTY5MWI1MGFkN2YwZGI2ODY4ZjlmZmMyY2RlMjA1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMGQ0ZTM2ZDc4YTBiODViOTVkZmYxOGFkNmU4NmM4ZGM3OGYwNWMzMDlmODgxNTBkMDc5MzdlZTRjOWY3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YzU1MDRhY2E4MTU4MDlmMWU5M2M3OGJmZDQ0MzFkZDg4N2NiOGUyZjkxODA2YjgwNDNkN2U5Y2FhMGQyN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_276b03b15d6247d3b8980bd3589d4226",
+      "statement": "InterestScoringSweep is the single periodic scheduler job that drains the interest-scoring backlog (covering launch backfill, outage recovery, and the re-score drain); it checks the jev circuit breaker's state directly and skips enqueuing while Jev is unconfigured, during cold start, or while the breaker is OPEN/FORCED_OPEN, resuming automatically once the breaker transitions to HALF_OPEN.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/InterestScoringSweep.java#L17-L54",
+          "version": "repo-lines-v1:sha256:e1b9a96b66e52c4697a51b5535532424f1ade98400d95fc0a7ea7f3fd0ccb4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNDE5ZWI2Nzg5ZGFkMjAwMTBlYWE5YTQwMzBlY2JiYTRhYjA1NDk3OTY5ZTBmMTIxMTVmN2JiZWRjYzRjOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMDk1MmM5MTgzZGQ3ZDU2NGUzMTZkZjgyOGJjYzNkYjU2NjhhYjU4MGJjZWEzNWNiMDMxZTY2NTJjMDQ3YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49d374f8d8c3417d9e53ce8c19cd2b5d",
+      "statement": "ArticleExtractionService implements the reader-view feature by fetching an article's original page through the shared FeedFetcher (preserving its SSRF guard, size cap and User-Agent) and extracting readable content with Readability4J, caching the extracted content on the article after first request.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleExtractionService.java#L17-L49",
+          "version": "repo-lines-v1:sha256:9b4190cfd8abc61ad1719bb468ebc936ae2518580fdde8a7f992e7454a4add0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjI3NzJjMjQ5ZWRlNGVkY2UwOWUwYmNlYTU1OTc0YjUwN2RkNjgzNzZlNTlhNmI2ZTdmYjc0OTg0MzdiOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMzNlMWFhNDViOTFiMDhiOTc4NTI2NDA2ZDNkNDUwZTMyODQ2ZTgzNTJhMDliNjRkOWIzMjg2NGNjZDc4MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzM2YyYzk5NDMzMGI5N2UxNjZmNTM4YTY4NzMzYzVmZGE3NmZlNTE5OTMyNThlNGRmYmIyZjk2ZjZjNzEzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3OWJiMzEyMDVmYWE0NDIzNTJjOTU3NDA5M2M0NGVjZDI0MWZmODI5ZmMwOGVmNDMzNzU1MTA1NzY2OTE4MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_848f6649df914a8f965606d85ebe0073",
+      "statement": "The frontend adds a dedicated /priority route rendering PriorityList, myfeeder's interest-ranked article view, wrapped at the App.tsx root in a TierContext.Provider supplied by useInterestTiers (badge tier thresholds from /api/interest/status, falling back to DEFAULT_TIERS).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L112-L123",
+          "version": "repo-lines-v1:sha256:e33bc37ca7fc76057ca697f835e044b57442a9ab9e28585f89badb546d9974c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNmE2OGIzM2M5ZGJmNjFmMTM1YTJjMmFiYjA5YmFlZjAxMTdhOTVmN2IzODRhYWRhMmQ5ZmEyNDgzODczNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MWYzYzQ4MmQ4Y2I5NzQwZmEwZDE2M2E0YWZiNjM0ZmUyOGFmODY1NTAzYTNmNGMxNWU2ZTI2MTY1YTA5YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2OWExMDAxOTcyMGM1YjdmMTdkMTc2OWRkZjdhZWY4MmZkZjkwNzI2OWYzZDQ0ZTRiOGY5OGY0N2EwYWI5MzMifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/App.tsx#L14-L21",
+          "version": "repo-lines-v1:sha256:5e47e281b3dbe72ecc1b3e224f93fdee5d0fc29457748f4251b652c90a34fb6c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAzZTU1OTZiNTZlYjhhZjYzMzdkODE2MGU5NGVkNDk1ODAwNmYzYzBhMzhhMTYwN2JkNTBmMThhMjdhNzM0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU0ODNmYmI2YzZiOWI1ODU4ODdhMGQ2NGRkYzkxZDgxYzcxNmY4NzM5Y2YzNTAxZmI2NTcwNmQwMWVmMmJhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQ0YzA4Yjc0Zjk0OWMyZjQ2MDA0ZWU2YzRmZjlhMGZkMzI5MjJlOTdjMDM2YWYyODNiMTE0ZDQxNmY2OWUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg3MjBmNTU4MDBjODA5ODBlMmE5NDAzNTg1ODk3YzNhNjYzODcwZThjZTkzNzcxMTRiMDJjMTRjNmZjNTYxZiJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useInterest.ts#L33-L42",
+          "version": "repo-lines-v1:sha256:6e509148601a543ff7c7b7ee47b0eac02272cda3821aa976657d35c5d8bb46d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NWYxZTE4OGI5NGY0NzQ2NjgxMGI1Y2QxYjJiZjEyYmY4MjExOWU0Y2E1ZjgyZWIxZjQwYWNhYTdmNWNkOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjk1ZjJhMmZmNDU0NDJlMTM1ZDA0ZjY2ZmIyNTRiYTcwMTBlZTMyYmU4YjNhY2EwMDI3M2UxNzdkMDlmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYzQ0NDIwZmVkOGU3ZDE1YzZkMDZmYjhhM2ZhYzNjZjE2Y2YwODEyMDc3MmEzNzY5NmUxNjBkZjY4MWUwMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a75bb1964e624e4cb1e0db11625868bd",
+      "statement": "In the reading pane, ScoreRow renders the InterestBadge plus per-topic chips and engagement status, with a 'Why N?' toggle opening WhyBreakdown, which displays the server's score rows and capped/floored total verbatim with no client-side score recomputation; FeedbackBar renders the thumbs vote controls and a thumbs-down vote can open NarrowPicker to scope the vote to specific matched topics.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/FeedbackBar.tsx#L1-L24",
+          "version": "repo-lines-v1:sha256:55d8da52eb8a964edbe6eb60b68645920d2064ae2449716dfe9303220858c67e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZTg3YzFjMWM0ODc1MGM2OWJmNDUzNWM5MGFmNWY3NWZmNTcyZWRjMWY5MTFjNWVmMjk5NDhmYTQwNDg0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/NarrowPicker.tsx#L20-L29",
+          "version": "repo-lines-v1:sha256:02aefc46ff9a1addd7a111c6cfea0b1dae8024e66d27e1db2c395da2846c6135:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOTM1MzdhZWNjMTkxMDVjNDM3ZWQ5NTkwN2FiNTU0NDkzM2Q1MDFlMmQxNzYzOTM5YmQ0NzM5NWU1ZTMwYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3Y2Y0OGE1OTdiNzQwMTYwZWRmMjgxMzNhNDYxNjk1YjhjMDUwY2JjOTc4ZmM3NTA5Y2I1MzU5MGQ2NDZkZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YjM3ODU4YTJhZTI1YjM4ZTI2ODAwNjNmZjZhMjNmYWQ0YTFkMWRiNTJlZDc5ZDNlMDg1OWY2YzU0NGQ5ZDgifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/ScoreRow.tsx#L15-L29",
+          "version": "repo-lines-v1:sha256:835bd3e581f661cdd4aa7119083403d1c91d91a00d838ed419ad53b6a849c45f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTM4ODAxM2U3YTJjNjBjMmIyYmZkMjcwMzA5NWRhYzk2NDYwNjdjZjA2MTI1Yjc5MDI4ZDdiNDUyMjAzYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZTNlMmU5YWViNjNlMzA0YjRlZjhlZTA5OTE5MzcxMzA3YzQ2OTE3OTdlNGY2MGIzOGVkOWFmMDFkNDE4YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxNTZjODdjZTJkNTk1NmI2OTZhODY4MWMxN2Q1N2ViZWNlYTY4OWQxNTE3ZThiMmZmNjk2MTg2ZTM4NDZmMzkifQ"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/WhyBreakdown.tsx#L9-L16",
+          "version": "repo-lines-v1:sha256:d7b19ddcb0eb44573897669c564846f39688e86e2d3a52f0792e00fb4478d610:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIwMTM5MjQ1NDVmZjRmZTZkY2U4ZjMwN2IyNmJlYWE2ZThhM2FkNDE5MDQwOWViZjYzZGY3ZjFhODBlODFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQzMjRiYTYzNWI4MjZkYzMxNGE4MWY1MjNmM2IxOGVmOGY3YmQ1MjBiNzY4YmMzY2NmM2RiMTBhNjhmMmE3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRiOTIxMzRlODgxMGFmZjVjYTA2ZmJkMzBhYjg0NGIwNmNkNzkzMGVlZWQwNjAyNzY4ZWY4Mjg3YTQ5MGQxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNiMzZjYzIwMzkyNjE2YjFkNWFmZTI4OTMwMDEyYjQ0ODllYjg1NmE4NzUxNTc4MzcyZWI1MWYyNTU0MzFiNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1b3a9de9e8749e5866e724b7c1bb8ab",
+      "statement": "ReadingPane's reader-view toggle defaults to automatic (on only when the feed supplied no content/summary for the selected article), can be forced on or off manually per article via local component state, and resets back to automatic whenever the selected article changes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/ReadingPane.tsx#L36-L45",
+          "version": "repo-lines-v1:sha256:95088d6924865c2260f912562aac464c78da0bf463be7d28abe7e83ef85561a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2N2E5OTBjNTdmYWU0NDNmNjk0Nzc1ODA2MzYzZmZmNDNmOGIwNjA5Y2QzMDI2MzY1ZjJlMzhlMGY0ZmFlYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjZmYmZhODg5OThkYTc0NjU2YzUwMTk0OTU2YzI1ZjA4NDk0NTc2NjBjMDA5ZmU2M2QxZTlmYTlkYzkzMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MGY2YzJmMTA4NzYxNDJiMDUyYmUwZDNhMWVhZWRlYWY2N2NmOTUxODE2OTVhY2Y1NzY3ZWZhMDA3NTkzN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NTM2ZTA2YjQzZDIzZDMyNzg2ZTc4MzNiNzRmMWQzZDhhOWM3NGQ0ZGY1MzIzZmI0Y2ViMGExYTFlYzYwZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6309bbc241994982a3e03486b794dcd0",
+      "statement": "PriorityBanner shows at most one status line above the Priority list (not configured, cold start, scoring paused, or N waiting) sourced from the shared useInterestStatus query, so it never issues its own polling request.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/PriorityBanner.tsx#L9-L15",
+          "version": "repo-lines-v1:sha256:9b2b17ae43fce5904e3f49b8234afe117c01a461aa4bb8c0e617ab268f3703dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRmYWQyZmU4MjMxMzQzN2VmNzJiMWM4YTNmZTBmZTFkZjZhM2Y3MDc4NzcwODE0YjliZTUyZDIwNjg0MzMzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU1Y2ExYmIzZjBlNzdlMDQyN2I4YjliNTM3YWUyNTY1NzkzMDI5NzQ0YzA4NmJlZDc1Mjg1MTVhM2RkYzY5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc0YTMyZTM4ZGNiYjYzMDY3NGE0ZTg1YjJiZjQwOWYxMDhjNTgwMGM1OGJiOWZjY2IzODcyNTMwNGM0NGMxZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T14:17:03.570Z"
+  }
+}

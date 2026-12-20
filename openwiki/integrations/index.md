@@ -1,9 +1,4 @@
----
-type: Documentation Index
-title: "Integrations"
-description: "Files and subdirectories in Integrations."
----
-
 # Files
 
-- [Raindrop.io Integration](raindrop.md) - Documents how myfeeder exports saved articles to Raindrop.io — the RaindropService/RaindropApiClient split, the Resilience4j circuit breaker and retry configuration, the RaindropNotConfiguredException fallback-rethrow pattern, and how the API token is configured without being stored in the database.
+- [TypeSafe Jev Integration](jev.md) - Documents the TypeSafe Jev judgment-model integration - the app-owned TypeSafeClient bean, what a judge() call sends and returns, the Resilience4j breaker/retry configuration (including 429 retry-after handling and aspect order), fixed-format event logging, the Jev-specific exception-to-status mapping, and the operational throttle levers used during incidents.
+- [Raindrop.io Integration](raindrop.md) - Documents how myfeeder exports saved articles to Raindrop.io — the RaindropService/RaindropApiClient split, the Resilience4j circuit breaker and retry configuration, the RaindropNotConfiguredException fallback-rethrow pattern, how the API token is configured without being stored in the database, and how a successful save also records a RAINDROP engagement signal.

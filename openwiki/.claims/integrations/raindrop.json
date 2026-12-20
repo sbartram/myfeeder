@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8e99e1bb4575757a906e582950d8dfeddafb039fcb1b4d5f36e64bf00e641d9a",
+  "claims": [
+    {
+      "id": "claim_5819e3adbce04fd39c887dbde74da726",
+      "statement": "A successful RaindropService.saveToRaindrop call records a RAINDROP engagement row via ArticleEngagementStore.recordQuietly immediately after raindropApiClient.createBookmark returns, outside the circuit-breaker-wrapped client bean, so a blocked or failed save (which throws before or during createBookmark) never records an engagement.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L26-L53",
+          "version": "repo-lines-v1:sha256:0e030d266054cf7e8e3e31fc8d1ff486244954882a7428a34f916dc93a5d1dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiZDk3ZTljNDdiNjViMDFiNmIyMzI3OGFlMjM2ZjY4YjE5MWQyZDgyODg1ODQ3ZGRmZjY4MjhhNmI5NzRkZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4b7cc96b6b64ef5829f32677dfeca5a",
+      "statement": "ArticleEngagementStore.recordQuietly never throws: it swallows DataAccessException, logs only the engagement kind, article id, and exception class name at WARN, and the underlying insert is idempotent via ON CONFLICT (article_id, kind) DO NOTHING.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleEngagementStore.java#L27-L44",
+          "version": "repo-lines-v1:sha256:82055ba68bf4df27506c55c8659917a42e74b2a34b59bf0dfbb091acb1b17db9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1M2Q3YTYyZjM4MzUwNTBhMDZhNWQ2N2Q2ZTVlZDlkOGE5MTAzMWQ4ZjQ2YzYwMWMwYTI3YmNkMTQ2NjQwMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZGFhMzFlOTU5ZWJhOWViN2IxOTg1NDFjZjdhZWVkNTQ4ODhiMWU5MmViYjc1MGU2NTgyOTljODUwMDE1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmN2UzZGNkZjExNWViOTU5M2I5OGJlMGI4YzZjZTVhOWVkZjYwNWE1YTYyYTNjZjRiYTNmNjc3YjFkOTc4ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e5430b4b28d49efb1dd22d92b6ff84b",
+      "statement": "The 'breaker/retry on a dedicated client bean, business rules in the service' pattern established by RaindropService/RaindropApiClientImpl is also followed by the TypeSafe Jev integration's JevApiClient/JevApiClientImpl split.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L13-L64",
+          "version": "repo-lines-v1:sha256:8d2cfe9cc955fefbb1fc5cd16fb1b35a6630a7c199aa08c00741bd083edd6fb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZjIxZmVmODkwY2E5MWI4YWFjM2FlMTZhZTM2MmQ0MjQ4MWVmNWQ5OWQ4YjM4ZWJmZDc1MzMxMzgyZjYxYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0N2MxNzdhZDMyYmQ0OGRiMzJjYmI4ZmM1YTZiMjQ3Yjg3MjRhYmY1YWM5YTNiZDVjMTY4YjQzMjdlMzRlYjYifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L18-L53",
+          "version": "repo-lines-v1:sha256:293d0d7d0acb09d2f6a7411768119287747bb1e171d5ce1e351d6b3927c8409f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzM2YzQyYjJmNTIwN2I3NzVlNTBhOGRhY2UyZDZkMTViMjZmNjFlOGNkYTJjYTRkNDNmY2U0YWU0ODQ0ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1dba4ba0b24848aebeed56ed457cf78f",
+      "statement": "The Raindrop API token secret flow (local MYFEEDER_RAINDROP_API_TOKEN env var -> deploy.sh --set secrets.raindropApiToken -> Helm chart secret myfeeder-raindrop-api-token) remains accurate and now sits alongside an equivalent optional secret, secrets.typesafeApiKey (env MYFEEDER_TYPESAFE_API_KEY, chart secret key myfeeder-typesafe-api-key), added for the Jev integration using the same warn-and-disable pattern in deploy.sh and the Helm chart.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh#L30-L31",
+          "version": "repo-lines-v1:sha256:5f2413765f9d885c8719ebbd3e0cdf33a2055b1e350c65b34816fc8a8914e2f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk0MThjOTQzNjM4N2YzZGE1NDM4ODE2MDI3NTgyYTljNzZiMjM0MmIwMjEyMjU3YWU1MTc2ODE4NDlkYmE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM0M2VkNDk4MTg5OTM2ZTYwMmMyNmMwNzQ3OWViNzBhOGQ0YWJkMTVhZWM1N2YzN2RlNmVlYWU3ZGIyZThjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjMWU4YWQzMzE5NDBjYmZmZTFhMGY3NTJhZDVjNWI0YmQwZjMwMjNmNTVmMWE3MTM1ZDA0NDU3MDcyMWRlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNjZDA1N2JiMjIzYWYyZjMyNDE2ZmFjMzBhYWQ0ZGFlMDYyZWY2MjE3MmRhN2Q2ZThkYWNkN2RjNWY4ZWNmYiJ9"
+        },
+        {
+          "resource": "repo://helm/myfeeder/templates/app-secret.yaml#L12-L13",
+          "version": "repo-lines-v1:sha256:e8666e6ceda49776ddb3ab34ce029bc40397d3aea3d342b237a3f9b37694b477:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMDkxZmFmMjFkYzFjZTA1NTMxNTJhZmIzY2I2YTA5ZTUyZjAxYzI4MDQ4MjJkZTlhMGYxNzMwNmJkYTE5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE1MGYzNjEwMjBjNDY4ZWIxOWExMzIwYjMyMGM1ZDYxOGI2YjZmMjdmNjFjNGQ1M2QyYzY3NzI2Mzc0YjM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzAzNTQyOGRjY2IzZWFmY2Y5NWVhZDRiYzkzNmYyNjUwYjUyYjU3ZjBiMDlkZjZmMjkyMzA2ODBlZjE1OTEyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEzZjFiOWZmY2RhNzM4MTE4MzdjNDdhYjJhYTllODFiNjU1MWU3YzA5NGVhNjcxNjJmZDE2ODgwZWNhODA5NSJ9"
+        },
+        {
+          "resource": "repo://helm/myfeeder/values.yaml#L50-L51",
+          "version": "repo-lines-v1:sha256:1cdb26ee653fd40f4e436e089f227e79286c13ffb343bef2a2cc475b03c0fd4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk1MjRkNmQwNzExMTIxOTNlZTNmZjc3YmU2ZmQ1YjFiMmFhNjdkNDMxZmM2ZWVjYzEzYTliZTc5MGExZjZhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NhMGI5Mjc0YWFiMDRjYzU4ZDk0NDE0NTQ4NmFjOWZiNzBjZmMwYTM4NDEyYWY3MTc4NTAxZmQyNTE1MDgwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjZDIzZmQ2YmI2Y2U0OTc2N2YyODNkYjM5MTJhYzRjOWM5OWVlYjE0MjQ3NjZkNDgxMGMxNTkzYmQ1ZDQxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA5NWRmZDBlZjgyZTM0OTM4YjgwNjU3YTdlYzJkOWMzYzQ5Yzg4Y2NmNmYyOTY4ODkwNGY4YWE0NTU5YmM1OCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T14:17:03.570Z"
+  }
+}
