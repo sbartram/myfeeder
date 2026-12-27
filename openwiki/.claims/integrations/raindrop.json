@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b58cecd9563bfc866faeea2dd13ae8803e339d5cb2f87b06cc04df02cab1c736",
+  "claims": [
+    {
+      "id": "claim_8b74b10c9796407f81068dbd557bac8b",
+      "statement": "RaindropService.saveToRaindrop records a RAINDROP engagement via ArticleEngagementStore.recordQuietly immediately after raindropApiClient.createBookmark returns successfully, so only a confirmed bookmark creation produces an engagement row.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L27-L53",
+          "version": "repo-lines-v1:sha256:ec13b68686dbbc1c6d16c629df8aa8a01265e51ed3d2a3135d3ee94796551a2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MzlmM2VlMDc1NTc3MDRkZGU4YWNlYjY3MWJjOGZjNmE2ZTkzNjg4YjBmMzI1MzI2MTQ1ODM4MGVlYmMxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/integration/RaindropServiceTest.java#L80-L96",
+          "version": "repo-lines-v1:sha256:b96835ca831da30f2432b5eda0304aec4249575a4a6b9296e22d5e6ec9efe9da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYzMwMjQ1NjBjNjliNzM3ZmU5MTFlMjlkMzY0NzdiYmZkOTMyNDk0YjA0YjljYWEyMDQ1NmUxNTNiNjdkM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NjMzZTY4MDBlMmJiZWFjZjlhM2QzZjc5YmExNWMyM2Q5NTkwZjIwOWY5NzNlY2FiNzE3MDFkY2M5NGI4MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjRlZmJmZWUyM2M1NDUwNGU4ZGNjODJlZjhjNGU0ZDAyNTY3NTQwNmUxMTdjYTk3ODJkYTQzMTg5OGE0MGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5daf08dde43e4cbd9f894e50ea52cec3",
+      "statement": "A failed or blocked Raindrop save (validation error, RaindropNotConfiguredException, or the client fallback's wrapped IllegalStateException) never calls ArticleEngagementStore, because the engagement-recording call sits after createBookmark and the preceding checks/fallback always throw before reaching it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L30-L53",
+          "version": "repo-lines-v1:sha256:6e4a4bc01eaf31205fe33267592513bf19b30ded154619a257e96d6a24a5c970:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDFiY2UxNjI0ZWY0MGJmNGRmMjU3Mzg1MjkwMmIwOTIwMjdhMTgyMjM1YWYwNjQ2NjMyYTQ4ZmQ1Mjk1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MjBhZDlmYjRlMTJlMzgyZmM2NGFiYmFiYWNiMWUxYTE3MDI2Y2RiOGNkNzNjNjk0MzgwMGU1OTBhYjIzMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/integration/RaindropServiceTest.java#L98-L124",
+          "version": "repo-lines-v1:sha256:120d41fd964605943e24f0a51672bfd32805d6cd173945a35933d5cb1b06f6b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMDQzYTkxMDdmYjI4ZmM4ZTQxZTlhMzAzMjQ4NzFkMjM4ZjA5ZGQ4OWM1ZGI4Y2E3ZWJhYWMzNzRlNjI4ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMjViYjdmODM4ZjE4Y2M3ZGE4NjczNTUxNzZiZGQxNWM2ZjE4ODliZTM0Y2M5OTVlYTc1ZWYxOWNhOWYzYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f7115f60af9471c8526c8870dd851e5",
+      "statement": "The engagement-recording call in RaindropService is made directly on the plain RaindropService bean, outside the separate RaindropApiClientImpl bean that carries the @CircuitBreaker/@Retry annotations, keeping engagement capture unaffected by circuit-breaker/retry mechanics.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L13-L62",
+          "version": "repo-lines-v1:sha256:f4a9c756ae780863df5c84724125b69bee862995c0201f40903ce1f9beffc41c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYWY3MWYwNzY3NzdmYzhiYjljZTIwZGMwN2UwNWM1ZDFhZTFkNWYwMDA2NjYzOWZmMDkzZWIwYTNjYWE2MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjODY3ZGM1NGUwODE4ZjgzYWYwZTdlZjEyOWE3NWUzMGM2YTA2OWNlNWQ5MDAxYmU2OGU2ZDc1NWNlNDFjYzMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropService.java#L18-L53",
+          "version": "repo-lines-v1:sha256:293d0d7d0acb09d2f6a7411768119287747bb1e171d5ce1e351d6b3927c8409f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzM2YzQyYjJmNTIwN2I3NzVlNTBhOGRhY2UyZDZkMTViMjZmNjFlOGNkYTJjYTRkNDNmY2U0YWU0ODQ0ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDhhMTNmOTFjZTc5YTBhMTI2ZTQ2NWU5OWQzM2I4YWY3ODBiODMwMjFkZjE4NjE3MjFlMDQ0Y2FiYmM3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGM2MjYzNTcwZmExMmIzMDVhNzZlMDVmZjg0NWRhMjhiZDljZjllZGRkMzZiYzhhMjU2MzFkOWFmMjZjNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODVmYjkwMjc2MTNkODQzOWI0YzE2ZDg2MjQ2NWQyMjI3ODY0NmIzMTRmNjcwMmY2MzRhNDI2MDE4ZjRiODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_660235f95691440b9aa9b6dd5ed5aab3",
+      "statement": "ArticleEngagementStore.recordQuietly never throws (it catches DataAccessException and logs at WARN with only the exception's simple class name), so the engagement capture after a Raindrop save cannot itself turn a successful save into a reported error.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleEngagementStore.java#L34-L43",
+          "version": "repo-lines-v1:sha256:fa97b9c2fb7d0d983b443daa3f30a7b123733eedc07c0d9a8b68a3da08cb1d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3YjNkYjg1MDA1MmE3YTk2MjVjZjEzM2FjYTdlNTQ2NWI0ZWQ2OGViMWY4ZGI0NDVmZDMwOTE5OTIxODAyMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNTcyYjBiNGEwNmNiMjlhOTQwN2VmOWFiZGIxMzk3MjUwODQxZmI5YjdmZTMwYjRiNjZiODI2ODY1OWNjZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76843bb8820d46fea36f0019de21cb77",
+      "statement": "RaindropApiClientImpl requires a non-blank myfeeder.raindrop.api-token (bound from MYFEEDER_RAINDROP_API_TOKEN) before each listCollections/createBookmark call, throwing RaindropNotConfiguredException otherwise, and both the raindrop circuit-breaker and retry Resilience4j instances list this exception under ignore-exceptions so an unconfigured token does not open the breaker or burn retry attempts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L17-L62",
+          "version": "repo-lines-v1:sha256:5646ae067ab02692b9f56e7f5bd2b75377ee79026dd43819abd4cad5aeff9e43:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NmQwZjliZmYwYjg5OTE5NWViY2RjMDdkYTgwNDIyYTg2MjMxYzI2NjAwZjhhY2M5NTRhZDBmYTEwYWRkZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYWY3MWYwNzY3NzdmYzhiYjljZTIwZGMwN2UwNWM1ZDFhZTFkNWYwMDA2NjYzOWZmMDkzZWIwYTNjYWE2MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NDU5ZmM0MTM1M2IwMzMwYTgwOGVkMzVhZTRhM2JjMDRiMzAwZjQ0OWNhNGEwYmRhMzdiZTYyYjRhN2QxM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjODY3ZGM1NGUwODE4ZjgzYWYwZTdlZjEyOWE3NWUzMGM2YTA2OWNlNWQ5MDAxYmU2OGU2ZDc1NWNlNDFjYzMifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L60-L100",
+          "version": "repo-lines-v1:sha256:26b33e72ad21effbb607f710cebe5033ed30d8f91ab35239b1e4ed2e71f32f5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDI4YTFjZWI5OWIzYWVhMTMzYmRiMzYwZTNiNWNiZjU3ODZmYThkM2E4YjEwZDVlM2RjMDk3YTA0NGJiZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NzEzNjZkNWVkYTY2YTNmMTg2ZjYzYWRiNmY2ZmZmMzI2MjhmMWIzODI3NDUzNGJjZjE4MDYyMzFjOGQ5NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYzQ1MTlkZmYzODVkNzk5ZWVmODBmZGZiOTg2YzFmMTE5ZGUyYjNhYjJkNDBmMzczYWFmZjE4NmJlOGY5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0Yjg1YTg5MDg2ZmI2ZTI3ZTQwNjQ5ZTllNjEwMGRiNzBjZTllYzgwOGRkYmQ1YjU0ZjQ3NmExMDcyNjNjOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a460b1e8252f4b5f95ce6bef6571b62b",
+      "statement": "RaindropApiClientImpl's circuit-breaker fallback methods explicitly rethrow RaindropNotConfiguredException as-is while wrapping every other throwable in IllegalStateException(\"Raindrop.io is currently unavailable\", throwable), so a missing token still surfaces as a distinct condition rather than a generic circuit-breaker failure.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/integration/RaindropApiClientImpl.java#L66-L80",
+          "version": "repo-lines-v1:sha256:5db5518b33513fa230c24c37618f6dc84496febac4f72731bf0f4f1a9164ad1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNDE1YzE1MjllOGQ3NDY2YmE1NDFjN2QyZDZjMGU3MDc3YTgwMmVjYmM0M2I3NjIyNDhjOTE5ZTVhNjQ1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjODY3ZGM1NGUwODE4ZjgzYWYwZTdlZjEyOWE3NWUzMGM2YTA2OWNlNWQ5MDAxYmU2OGU2ZDc1NWNlNDFjYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNjUwNjkzOTE0MWVkZjBmZjI3OWE5YTE1ZjRhMzJjMTNiMTc1YmY4YWI2OTZiNThmZWFlOWZjMDA1OTdjMTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

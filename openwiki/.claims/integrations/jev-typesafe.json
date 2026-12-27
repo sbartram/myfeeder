@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:02a34a6e090704d95d844ced4e1e615ff0dd7113301a5951573dc21bb112c0fa",
+  "claims": [
+    {
+      "id": "claim_bd9a40dcb0404a21a08226b73f7ce7a2",
+      "statement": "TypeSafeConfig defines the app-owned TypeSafeClient bean so Spring's @ConditionalOnMissingBean on the TypeSafe starter's own bean backs off, avoiding the starter's Assert.state crash on a blank spring.ai.typesafe.api-key; a missing/blank MYFEEDER_TYPESAFE_API_KEY then only logs a fixed INFO line and disables Jev calls rather than failing app startup.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L21-L42",
+          "version": "repo-lines-v1:sha256:7ea11cf80f93070bd145370f42ccc28e7219ec255eaac87b223cc70854e205dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzAyMGQ0ZTY0NDMzZDkwZDAwYjJkNDhiYzAzNzIxNzI2ZDMyZTc2MWQ2OWU2MTBkZTczODhkOWMxN2Y4NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NWE1Yzk2ZmZmMTc3Nzg5NWM2MWE5ZjRkNWE2NmM4NTc2YzAzYmFhNjZhY2JjM2M2OGY2YzU2MTk2ZTFjNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyOWQ4ZjE5NzFjNzI0NjYxZTVjNjI2ODdiOTJhYjdlN2IwMmM0YzI5NDRiYjJiZmMzM2I3OWUxNGZjOTY1OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_474c5033de3649f8b70f739e678d97e0",
+      "statement": "The TypeSafe API key is passed to the SDK only via the Supplier overload apiKey(() -> ...), never the String overload, so a blank key is legal at bean build time and the key is never logged; baseUrl is set explicitly from TypeSafeProperties so the SDK never falls back to its own TYPESAFE_BASE_URL/TYPESAFE_API_KEY/TYPESAFE_DEFAULT_MODEL environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L43-L54",
+          "version": "repo-lines-v1:sha256:3a8111c71298bbbc87054b7ad0c1d1e28199d531a2d432ab738945e50ce214ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDg1ZWUyNzQ1MWMxZTFjZTk1Yzg1N2M0N2YzNTM5MmU2YTUxNDAzM2JhMWJlZmNhMWVhNmI5MzdkY2UzY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YWNiZWE3MTNkZjViYWZlZTdkZWExYTg0NzY5YjIxYjBjNmVjMDQzNjhhMTRlODg5MzNkNzAxZmFhMzdmNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkZTk5OTgyNGRlYmQ1NmM2MzdiZTVhZjVmNjJjOTVjOThkNDIyOWI1MGRhZDkxZTVlOTY1NGZhYWY0NjdiMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc58a1fb05f44bc3b2e5d42a5a8b69a4",
+      "statement": "TypeSafeConfig builds a Jev-only Reactor Netty ClientHttpRequestFactory (connect timeout 5s via the JEV_CONNECT_TIMEOUT constant, read timeout = spring.ai.typesafe.timeout, defaulting to 30s) and attaches it only to a clone() of the auto-configured RestClient.Builder, keeping the shared builder/timeouts untouched for other outbound HTTP (feed fetch, Raindrop).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L36-L54",
+          "version": "repo-lines-v1:sha256:c8d22a80c0c3090e7299d7a0c1161240a0f162d7d53d83506981853bb8241d99:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YjkyNWM5NDJmMDJkMzI5ZTljYWQwOTQyYzNiNzg3ZDkwNDA2YjgzZDNlOWU2MWU2ZGIyNTExNWNhNzRmNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDg1ZWUyNzQ1MWMxZTFjZTk1Yzg1N2M0N2YzNTM5MmU2YTUxNDAzM2JhMWJlZmNhMWVhNmI5MzdkY2UzY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzYWUxNTEwMGQ1ZjUzMDI5ZmVkZDQ1YjYzZmNiNTIyMjM2MDhlYzQzOThhY2VkNzUwOTQyYmE3ZDZhNjI3YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkZTk5OTgyNGRlYmQ1NmM2MzdiZTVhZjVmNjJjOTVjOThkNDIyOWI1MGRhZDkxZTVlOTY1NGZhYWY0NjdiMTcifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L5-L17",
+          "version": "repo-lines-v1:sha256:c52ba0ce70da1a29edab5ddd6fad4a207f74e7b2d9391bcc86548453c732452c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1OWI4MWU0NjJiYjllM2I4NDg4M2QzMWNhODE1MGIxNmQ2YmM1NWU4NmMyYjY2MzhkNDhkNTc3NjYxNmFmODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOTlkOGMyMjczZTJkYTU2ZWYyZDVlZWU5ZjQ3MWY4Mzg5ZTMyNzEzYTAxMGE2NTA1MDFmMTMxMjE5ZGZkZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyYWQ5YzRiMzQ2N2Y4ODA0ZjBiMzMyZTJhMThhYzUwMzJjZWQxMTQ5YTU2MjRjMTUxMTg0ZTllZjAxZmIxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZTFiZmQ3ODFjOTZhM2VmM2Y3Yzc2Y2FkYzFjZDJkNWQ5YzgyZTdlZWM5OWFkZDFiNGFmY2FiMmYyNjRmMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e82e0f971a54782b90ab0b441df0c55",
+      "statement": "The SDK's own retry layer is disabled (spring.ai.typesafe.retry.max-retries=0) so the Resilience4j 'jev' retry instance is the single retry layer, configured for 3 attempts with a base wait-duration of 1s.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L104-L111",
+          "version": "repo-lines-v1:sha256:56ea71460f9d8deb1ffe070e6f6014dfb7bcc16c40d13db7d833778afeebaafa:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY1MjBhZTUwNmU1NmQ1YWZjMzBmODYwNzAwOTNjMDhkNzNiMzk4YzUyNzNkNTVlNDk1OGEwMDUyZjczNWM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc3MTM2NmQ1ZWRhNjZhM2YxODZmNjNhZGI2ZjZmZmYzMjYyOGYxYjM4Mjc0NTM0YmNmMTgwNjIzMWM4ZDk1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRiODVhODkwODZmYjZlMjdlNDA2NDllOWU2MTAwZGI3MGNlOWVjODA4ZGRiZDViNTRmNDc2YTEwNzI2M2M5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBiNDc1MjkzMjhkOWVhOGVlN2Q0ZTBhZTZlZDIzMzg5NDg4MmNhNWNmMmRkNTAyNDA5YzA1NmE2OWZhNDQ4NyJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L11-L17",
+          "version": "repo-lines-v1:sha256:d28f8bec27a81e14cb45fe617ac6b978c97786e6017d5285affa1af3c3757a51:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZDMwYTc0ZjZlMTY3YmUyZjFhNmI0NDAwMzY3NjJjMGVmZTkzYThjNzJjZDNlYTY0NTdjNGIzNzJmYmY0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY5OWQ4YzIyNzNlMmRhNTZlZjJkNWVlZTlmNDcxZjgzODllMzI3MTNhMDEwYTY1MDUwMWYxMzEyMTlkZmRlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRmNTIzOGRiYWFlYWRlMzYwNjcyZTU3MWM3YWFkYWEyMzVkN2MzNTk0MmFhNzIxM2UwMjBmMmZhMmIxYzJkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMWJmZDc4MWM5NmEzZWYzZjdjNzZjYWRjMWNkMmQ1ZDljODJlN2VlYzk5YWRkMWI0YWZjYWIyZjI2NGYwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_00d8ee500dd644329f575eecbcc11e18",
+      "statement": "TypeSafeConfig.jevRetryInterval is a RetryConfigCustomizer that replaces the 'jev' retry instance's wait calculation: for a TypeSafeRateLimitException (HTTP 429) carrying a non-null retryAfterMs(), it waits that many ms clamped to [0, MAX_RETRY_AFTER_MS=10000]; otherwise it backs off exponentially from the YAML base wait-duration (1s, then 2s for attempt 2).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/TypeSafeConfig.java#L58-L80",
+          "version": "repo-lines-v1:sha256:87e53e3b6760d0b42f133b5a1566a0a2ec5f0c1b9c60dfa36f8eee7e9351398a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTQwNmM5Yzc1ZTkyNDI2YTIyMjFmYjI0NGMyN2I5YmU5NzdhMDZlN2RlMmQ5ZmNhNTVhMzE2M2Q5NTA5MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZTk5OTgyNGRlYmQ1NmM2MzdiZTVhZjVmNjJjOTVjOThkNDIyOWI1MGRhZDkxZTVlOTY1NGZhYWY0NjdiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZWJkNzgyZGRkZGI1MmM4MTk1OTZkNTI0ZmE0NmM5MmMzMTk4YWExNjlkOTEwMWNhYmYzYTZiMjViMGVmOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d3ac216cc3144ef9761c747dea3de26",
+      "statement": "The 'jev' retry instance's retry-exceptions list covers only TypeSafeRateLimitException (429), TypeSafeInternalServerException (any 5xx, including the 529 TypeSafeOverloadedException subclass), and TypeSafeApiConnectionException (connection failures and Reactor Netty timeouts, which surface as this base type rather than a distinct timeout subclass); 400, 422, 401 and 403 are never retried.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L104-L111",
+          "version": "repo-lines-v1:sha256:56ea71460f9d8deb1ffe070e6f6014dfb7bcc16c40d13db7d833778afeebaafa:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY1MjBhZTUwNmU1NmQ1YWZjMzBmODYwNzAwOTNjMDhkNzNiMzk4YzUyNzNkNTVlNDk1OGEwMDUyZjczNWM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc3MTM2NmQ1ZWRhNjZhM2YxODZmNjNhZGI2ZjZmZmYzMjYyOGYxYjM4Mjc0NTM0YmNmMTgwNjIzMWM4ZDk1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRiODVhODkwODZmYjZlMjdlNDA2NDllOWU2MTAwZGI3MGNlOWVjODA4ZGRiZDViNTRmNDc2YTEwNzI2M2M5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBiNDc1MjkzMjhkOWVhOGVlN2Q0ZTBhZTZlZDIzMzg5NDg4MmNhNWNmMmRkNTAyNDA5YzA1NmE2OWZhNDQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_25742ade6eef40529627ede130e0d0f5",
+      "statement": "The 'jev' circuit breaker uses a COUNT_BASED sliding window of 20 calls, a minimum of 10 calls before evaluation, a 50% failure-rate threshold, a 15s slow-call-duration threshold with a 50% slow-call-rate threshold, stays OPEN for 60s, and then automatically transitions to HALF_OPEN without requiring an inbound call.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L69-L82",
+          "version": "repo-lines-v1:sha256:f217ab4525526440ff3cc69db934b1a9addc2a0530804a4b4b774d8493eb4466:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOTlhNjA3YWViMTRhNDdkOGQ3NTk3NDIxNWYyNmU3OTJiYmYyYjQxYzAzYzhkZTlmOTczZTc3YWUzOWJjMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MThiNTVkY2E3ODY2ZjNjZjQwYTZmODYzZmQzNTc1ZGMzNTMyMDY5Y2ExYzI3ZmMwMTc2MTFiNTdiMTRlOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1MjMyM2M5ZWYzZmQxNWJhNzkyNDQwOGQ5OGNmOTBjODI0MDg2YzBjNWUxZjA0NjMxMDNlYmZiYjU3N2M5YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MjFmMGY4Y2UxMTgzMmRjYjFlYThhMTE3OTc0NzkwODA5NGQ5ZWE2MGMwYzIxYmJkMjk0ODE0ODU4MWFkZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c4cb46517414a16a6a9852c110d2d1b",
+      "statement": "The jev circuit breaker is configured as the outer resilience aspect relative to retry (circuit-breaker-aspect-order 1 vs retry-aspect-order 2), so every retry attempt for one logical call is counted as part of a single breaker outcome.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L104-L104",
+          "version": "repo-lines-v1:sha256:e6520ae506e56d5afc30f86070093c08d73b398c5273d55e4958a0052f735c99:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY1MjBhZTUwNmU1NmQ1YWZjMzBmODYwNzAwOTNjMDhkNzNiMzk4YzUyNzNkNTVlNDk1OGEwMDUyZjczNWM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY1MjBhZTUwNmU1NmQ1YWZjMzBmODYwNzAwOTNjMDhkNzNiMzk4YzUyNzNkNTVlNDk1OGEwMDUyZjczNWM5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRiODVhODkwODZmYjZlMjdlNDA2NDllOWU2MTAwZGI3MGNlOWVjODA4ZGRiZDViNTRmNDc2YTEwNzI2M2M5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYxZTZkNTBiZGJmYTg2MjI1ZmVmMTAwM2M1ODg2MWFlY2ExYTQyMTliYmZjNjA4NzZhNTY3NmZmNDEwNTYwZSJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.yaml#L65-L66",
+          "version": "repo-lines-v1:sha256:46354220404d1a170f2cd4cef2eaaef7a891a5fe330259038d517ab9b9f34048:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmNWU2NjlmYzUwOGRmODY4NGM0MjRlNjRkZDk3MDE3NGU0OTIyZDE4NjRiY2U4MjdlZjYyMDcyNzk5NzRkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZkYWVhZjVhNzgxYzViMDVjNTFkZWI2N2M5MWEyOTRmYzY5YjM5YzE2MTRjOWNlZTFiNzVlODA2OWVjOTkzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdiMTJhYmVkNDc1MGI5NThkM2FhYTlhZDc4ODc1NjQwMWYxN2MyZDdkN2IzY2Y1MGM5MDQxZmE5OWQxYzcyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE0MmNiZjVhNWZmODUxZjE3Mjg2ZWM1MDZiMzExZDRlNDU1YjFhYWUwNzI5Zjc0YjZiMmQyYjg4ZWYyNmNhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_66a558dbef434834bcec11588e6fe2d0",
+      "statement": "The jev circuit breaker's ignore-exceptions list excludes TypeSafeAuthenticationException (401) and TypeSafePermissionDeniedException (403) deliberately: unlike 400/422 (TypeSafeBadRequestException/TypeSafeUnprocessableEntityException, both ignored), a rejected API key is recorded as a breaker failure so a bad key opens the breaker on its own.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.yaml#L83-L89",
+          "version": "repo-lines-v1:sha256:0dfb2f6add5ad659825a248608bc6f61a399caa32c02f5abeb1eee20129f8920:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM2ZDM1N2FhMThmZDcxOWIzZGIxMjA5ZDg5ZWE0NTYwZmQyZjI3OTg0YzA3ZWE5MGI2YzJjMWEwNGY2YWRmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY5ZWQyNDM0MTViNGFlNWM4M2Q2ZmNkZTVmOGE3ZDZjOWY2NTFjMjg1MjBiYWEzOTI0ZmVkNmVhOWUxN2ZiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY0ZmQyYmY4ZDk2MTdiMDEyZjZhM2JiNjk0MDM0NjBmMjM1Y2VjMmUwYTJiZmQ3ODFjM2I5MWRjZjQ1OTZhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY2NDc0NTA3MzdjOWZlYjI2NzgxMjYxY2Y2NjlkNWEyZjgzNDU0YmRhMjViMTg2OTNlODIxYjBkNTEwM2I1ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1529f4c3d2ed44c0813d08a4b78d6943",
+      "statement": "GlobalExceptionHandler maps Jev-specific exceptions to fixed-text ProblemDetail responses that never echo the underlying TypeSafe exception message or body: JevNotConfiguredException to 503, CallNotPermittedException (breaker open) to 503 with 'Jev is temporarily unavailable', TypeSafeBadRequestException/TypeSafeUnprocessableEntityException to 422 with a status-only message, and any other TypeSafeException to a generic 503 'The Jev request failed. Try again later.'",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java#L68-L105",
+          "version": "repo-lines-v1:sha256:ed93848a9fe1933d218c063ae070ae776e658f0f3da20f2dd8a2fae3452d4d5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMjdiMjdjOTUwOGYyMjI4MzUzM2NiMmVmNDQ2NzA1N2Y0OTlhYTUzNjIwMGE3Y2UwNmE3NzdiYjJjNzJmMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NzFlZGQ1ZTMwYzBlNTQ4YzIwMWU4ZGU2Zjc4NWFkMTQyMzlmYTAwMDEzNmY0NzQ0YTQwNjk3NmNkOWNkMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3793f6efd57c40e5b294c481beeb8057",
+      "statement": "JevEventLogging subscribes as a pure observer to the existing 'jev' CircuitBreaker and Retry registry instances (the same ones used by the @CircuitBreaker/@Retry aspects on JevApiClientImpl.judge) and logs exactly three fixed-text lines — a retry attempt, retries-exhausted, and a breaker state transition — each carrying only simple exception class names and numeric values, never an exception message, response body, or API key.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/JevEventLogging.java#L10-L46",
+          "version": "repo-lines-v1:sha256:8780a56509c96d2ad84f7e06cf41375f2aa71ca9a0c571879d13cbe2c7e2ebae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NzdlNGU2NzY3ZmExZTE0ODk1YjE4MjA0YmEzM2MwOGQwZDQ1OTRiODk2OTkzYTcwOGVjMDRmOTRjZDc2NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMDdjZDg1OWRlMDdiOTMzZGExMWM0Y2Y1NzNhMGE0MWQ4NDUxOTMwNjQ0MzZmZTNjN2IxZGM1ZWM3YjVjZGUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

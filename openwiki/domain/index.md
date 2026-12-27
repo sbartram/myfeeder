@@ -1,9 +1,4 @@
----
-type: Documentation Index
-title: "Domain"
-description: "Files and subdirectories in Domain."
----
-
 # Files
 
-- [myfeeder Domain Concepts (Feed, Article, Folder, Board, Integration)](concepts.md) - Explains the core data model — Feed, Article, Folder, Board/BoardArticle, IntegrationConfig — their schema, relationships, Flyway migration history, and the business rules around article sort order, cursor pagination, and read/starred state that every API consumer must respect.
+- [myfeeder Domain Concepts (Feed, Article, Folder, Board, Integration)](concepts.md) - Explains the core content/organization data model — Feed, Article, Folder, Board/BoardArticle, IntegrationConfig — their schema, relationships, Flyway migration history through V7, and the business rules around article sort order, cursor pagination, and read/starred/extracted-content state that every API consumer must respect.
+- [Interest Ranking Domain Model (Jev Scoring, Topics, Engagement, Feedback)](interest-ranking.md) - Schema, model classes, API contract and invariants for interest-based article scoring — InterestProfile/InterestTopic/InterestBreakdown, article_score/article_topic_score, article_feedback, article_engagement, topic_suggestion_dismissal — and the limits, cold-start and score-invalidation rules every reader of a score must respect.

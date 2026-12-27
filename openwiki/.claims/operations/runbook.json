@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e8f8961615cf6a34e929f7525d45a8572a0ecb52f37976740bbb5cea184b8d7e",
+  "claims": [
+    {
+      "id": "claim_9cd87a6908344ad2914bc3f2d9beb1cc",
+      "statement": "myfeeder runs on Spring Boot 4.0.8 with a Java 25 toolchain, as declared in build.gradle.kts.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L1-L16",
+          "version": "repo-lines-v1:sha256:b71e1867fde8034b78f0df1602e43c127e8c086a4f3e0d426acef3543b36868f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MDQwMTAzMTViZGJiMGZlYTBmZDZmZjAyMTRkOGJjOTIxY2UyODM2ZDFjYzZiY2I4ODQ5ZjM1NzZjZjVhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NWMyNzg4MzUzYzY1MjQ0MzlmMzY5YmU1NTZiMDgyNzI1ODBjODk3ZGY4MzcwM2MwZmI1YjMyZjU0OWFmNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e293401ca8c48f1985e3142d4db5184",
+      "statement": "deploy.sh requires MYFEEDER_PG_PASSWORD and MYFEEDER_ANTHROPIC_API_KEY (no fallback, used directly in helm --set), while MYFEEDER_RAINDROP_API_TOKEN and MYFEEDER_TYPESAFE_API_KEY are optional: each defaults to empty and only prints a warning when unset, leaving Raindrop or Jev interest scoring disabled rather than failing the deploy.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh#L13-L32",
+          "version": "repo-lines-v1:sha256:aac464466baa2dd086e252e0b78a40e69a5d5cc411fd19e940469de9a0334699:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjdjODY0ZDg4NDIzYTdiMjkxNjAwZWJmOGNjNTA4MmI1NjAxODJiMjVlMzJjNTU4MTY4MGNmY2ZiM2M0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzY2QwNTdiYjIyM2FmMmYzMjQxNmZhYzMwYWFkNGRhZTA2MmVmNjIxNzJkYTdkNmU4ZGFjZDdkYzVmOGVjZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNDE0NjQwNzgyYjRlZjRjMTI5MzZlNTNkMjc1NWNkNjRjYjVhMGQ2ZjU3OTg5ZDljMjIwMWMxNTllNzE3NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b9f3a3781354f6c91d9f161d6d2d3c1",
+      "statement": "The TypeSafe/Jev API key flows from deploy.sh's --set secrets.typesafeApiKey through the Helm Secret key myfeeder-typesafe-api-key into the MYFEEDER_TYPESAFE_API_KEY container env var.",
+      "evidence": [
+        {
+          "resource": "repo://deploy.sh#L19-L31",
+          "version": "repo-lines-v1:sha256:430d14163c21234db34604f827944bb6484c962372c6512377c3dc633f6511e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MzMxZGRiOTdkMjU5NGE5YjdkMTFhMmQzNDViY2QyMmVjYTkzOGNkYWY3ODhlM2FjNWJhNjM2OTE2ZmI1YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNDNlZDQ5ODE4OTkzNmU2MDJjMjZjMDc0NzllYjcwYThkNGFiZDE1YWVjNTdmMzdkZTZlZWFlN2RiMmU4YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3ZjM1ODdmNDU2MTQ3MzRlZTc3MjdhNmZjYTc4YzhiMmMxYjE0ZGU0YTE3OTY2MTBkOTY5ODc3NWMxNGVhMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzY2QwNTdiYjIyM2FmMmYzMjQxNmZhYzMwYWFkNGRhZTA2MmVmNjIxNzJkYTdkNmU4ZGFjZDdkYzVmOGVjZmIifQ"
+        },
+        {
+          "resource": "repo://helm/myfeeder/templates/app-deployment.yaml#L55-L59",
+          "version": "repo-lines-v1:sha256:76ebbe12a7f866f4047c23a889262a3037a786aa355241b5862d56f25261fa16:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE4MDYxMmFlNjlhZTk1YzNmNWYzNGY0YWVlMWRhZDk5ODU0NDVlODg5MTQ2NTFjMTg0NmY0MzQ2MTA3ZmY2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI2ZWRhNzk3YjhjNjFlZjIzYTJhYjYwMWNkNmY0NzY2OTM4Mjg1Y2YzODZmN2VkZjlhNDE5MTk0YTVjODI5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBjMjExNzdlYzgyM2FiYzc3YjAzY2ExZDZkMDFlNGY0NGQxNmQwYzljNzZiZjEyMjRmZGVlNmMwNGU4YmQ1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAzMzZkMTZjMzYxN2UyYWMxNjBlYmFiM2FkODYzY2Y4ZDc2YzgzNTgyMDVkZWIxNGJkODFkZjdjMzlkOWMxZSJ9"
+        },
+        {
+          "resource": "repo://helm/myfeeder/templates/app-secret.yaml#L8-L13",
+          "version": "repo-lines-v1:sha256:c3d670a97115f4b2079605ace17c9f1c734cbaee3185f8ee02341b019d561821:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZhMmU5YWJlYWM5OGNmMDRlOTk1NmQwN2IxZDJiOTA0NjZjNGVkNTE1OWVkMzU2OGNlNDEzYTZiMDY2MTg1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE1MGYzNjEwMjBjNDY4ZWIxOWExMzIwYjMyMGM1ZDYxOGI2YjZmMjdmNjFjNGQ1M2QyYzY3NzI2Mzc0YjM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA1YWQwOGIwMGM3MTRlNzdhM2NiMjczZjBlYjRkZjAwM2NjNjk4Zjg0YTBlNzYyN2IzZDZhYjY5ZGYxYzJmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEzZjFiOWZmY2RhNzM4MTE4MzdjNDdhYjJhYTllODFiNjU1MWU3YzA5NGVhNjcxNjJmZDE2ODgwZWNhODA5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1e508285dae4471830653f8e0759503",
+      "statement": "A blank TypeSafe/Jev API key does not crash startup: the app-owned TypeSafeClient bean (config/TypeSafeConfig) backs off via @ConditionalOnMissingBean and only logs 'TypeSafe Jev not configured; interest scoring disabled'.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L149-L149",
+          "version": "repo-lines-v1:sha256:d721598ff80c6e35781bf82aebf36f60c526a9efbf6a5797c1967188014a27a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMTU5OGZmODBjNmUzNTc4MWJmODJhZWJmMzZmNjBjNTI2YTllZmJmNmE1Nzk3YzE5NjcxODgwMTRhMjdhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMTU5OGZmODBjNmUzNTc4MWJmODJhZWJmMzZmNjBjNTI2YTllZmJmNmE1Nzk3YzE5NjcxODgwMTRhMjdhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ4NjlhMGM5YWQ1YmJhMjZhNGFiNjcyYmIwZWJjYzkzNGQzYjI2MGYyNGMwYzQ5NTM3MzRiYzg4N2Q0ZDdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIyNjE1M2YxNWQ0YzQyOTA3YzA0YWMxMWY2MmRlNjA4ZTIzZGI3NWVkYWJlMmRmNDM5MzUyMzBhM2YzMGI5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_80a11dcc4f3647c6a356536db9a97840",
+      "statement": "For a scoring-load incident, operators can throttle the Jev sweep without a release via `kubectl -n myfeeder set env deploy/myfeeder MYFEEDER_INTEREST_SWEEPBATCHSIZE=<n>` (restarts the pod); once the chosen value is landed in application.yaml's myfeeder.interest.sweep-batch-size and shipped via a normal release, the out-of-band override must be removed with `kubectl -n myfeeder set env deploy/myfeeder MYFEEDER_INTEREST_SWEEPBATCHSIZE-`, because a subsequent Helm upgrade's three-way merge can otherwise leave the stale env var in place overriding the new yaml value.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L155-L155",
+          "version": "repo-lines-v1:sha256:2792cc3857e708588bbbe94a695c3f120984037c59b9c4b418be1c7966aa998a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA1MDkwYWI3N2UzMTM3YTgxY2ZkYWEyMTIyZDkxYjk1MGNiMjY5OGM2ZTBmNjYxN2ZmNjlmNGQ4ZGIxM2M4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_820fdd8375e142a6b56f1189a44870c2",
+      "statement": "The emergency full-stop lever for Jev calls is redeploying with MYFEEDER_TYPESAFE_API_KEY unset, which cleanly disables interest scoring because the TypeSafeClient bean backs off on a blank key instead of failing startup.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L155-L155",
+          "version": "repo-lines-v1:sha256:2792cc3857e708588bbbe94a695c3f120984037c59b9c4b418be1c7966aa998a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5MmNjMzg1N2U3MDg1ODhiYmJlOTRhNjk1YzNmMTIwOTg0MDM3YzU5YjljNGI0MThiZTFjNzk2NmFhOTk4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA1MDkwYWI3N2UzMTM3YTgxY2ZkYWEyMTIyZDkxYjk1MGNiMjY5OGM2ZTBmNjYxN2ZmNjlmNGQ4ZGIxM2M4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd63dee978bf4e7cb08fdb5b1170c1f4",
+      "statement": "All Jev-related structured log lines (retry attempts, retries-exhausted, circuit-breaker state transitions, emitted by config/JevEventLogging) are prefixed with 'Jev ', so `kubectl -n myfeeder logs deploy/myfeeder | grep 'Jev '` isolates Jev scoring activity from other application logs during an incident.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L151-L151",
+          "version": "repo-lines-v1:sha256:34e91f9284ca1295db57091bffb31f0f39733aedb7ac3fce5e2ab3b73ca42ff5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlOTFmOTI4NGNhMTI5NWRiNTcwOTFiZmZiMzFmMGYzOTczM2FlZGI3YWMzZmNlNWUyYWIzYjczY2E0MmZmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlOTFmOTI4NGNhMTI5NWRiNTcwOTFiZmZiMzFmMGYzOTczM2FlZGI3YWMzZmNlNWUyYWIzYjczY2E0MmZmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM4ZjgyMGU2Y2U1YjY5YTY4OWRkZWRjNzA3MGQ5YzRlOWMxMzRjMTA4NDFiYzNjZThhM2VjY2YwZjI4ZWFjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjYyYWM5YjQxOWNhZjRlOWVjMmY1Mzg2NWI2YWJlMmUxMzkzOWRmOWJkOTFkYWE5NmM5MjU2MDllNmZhNTcxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_41ddda5910eb4486b0dc05432de9aee2",
+      "statement": "The OpenWiki regeneration workflow (.github/workflows/openwiki-update.yml) runs on a weekly schedule (cron '0 8 * * 0', Sundays at 08:00 UTC) or manual workflow_dispatch, not daily, and its resulting PR can touch the openwiki/ directory plus AGENTS.md and CLAUDE.md.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L8",
+          "version": "repo-lines-v1:sha256:fc223d539920e2475848d8b857fc5f3d4f9c3e04b7937681400c6395f8cb6619:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmN2QzN2ZiMjk3Mzk5ZmVhMmE1Y2VmMWNjNDAyOGM4OTk3OWE5MDUwYTkyODU2ZjBkOTZlMWMxOGJhMTlhNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L37-L45",
+          "version": "repo-lines-v1:sha256:c005772ea34e59226370c1dfb416d73e70fd0454e2f6fbab46ef318fa62e0343:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFjZmY0YWQzM2JhOTFiMTQ4ZTFiMWI4MjkwYjhmZmYyN2IyMDNmYWJmZWU1ODcwMjgyZGUzNjczODNiMWJlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlhN2I5ODEzNWNhYWY1YTIxOGE2MDI2Y2RlZmVjYjgzMmQ0OWI5YzgzMTQ0ZDExYzkwNTg4NmVkY2FiZDYyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EyOTY5MmUyYzUzNGNlOWMyMGQ3NjVhZGMwOWZhYmIxZmVmOTg3YWM0MzdjOWEyOGY1MmMwZTE4NzIzZDA3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmExYzE0MTcyNTM5OTExN2JkMTBhOWJhMGQ3MzBhYzExNjkwM2I5OTlmZTM2NjA4YjYyMDZiNmVjNmMxZmJjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b11037f667c4bfc9b4ac854730f32a9",
+      "statement": "The Helm chart hardcodes JDK_JAVA_OPTIONS=-XX:MaxDirectMemorySize=64M on the myfeeder container regardless of the current eclipse-temurin:25-jre runtime having container-aware memory defaults, as a holdover tuning knob from the old Paketo buildpack image's far smaller 10M cap that used to starve Netty/Lettuce.",
+      "evidence": [
+        {
+          "resource": "repo://helm/myfeeder/templates/app-deployment.yaml#L60-L61",
+          "version": "repo-lines-v1:sha256:cc33b2b1d8fd83600233f428893917e33539c3846cda28039a47bf4e1f3b4a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkYWE4MzZlMmU5N2Q3ZDkyNDQxODgyMzY4Y2Y0MjQyOTM3ODExODA2Y2Q3MmQxY2ZkYmRjNDA2ZmUxMTM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUzZmViNWJmMDNmZDQwM2FmNTg4OGRkZDdmMDJlYzkyNjgwNTdlNmJlNWViY2MxYTUxZGVjYmNiZTBkYmNmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdjMDU2YTFkMTIxYzgxZjkxMDI3OGE2YzI5YTZhMjJkMGFlM2MxOWU3MGMyZjViNmRmNDY3OTZkNmViY2Q4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYwZmVlZGVlZmViYzc0MTU5MTFlZDY3ZjM5Y2EyM2JiZmQ2OWIyNzJhMzQxNmNhZmMwOTE2ZGY2MWRjNDczMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_35ca774ada60425f8ab8e352d270c0d1",
+      "statement": "The Helm chart's startupProbe is configured for up to 5 minutes (periodSeconds 5 x failureThreshold 60) via values.yaml app.probes.startup, and gates the readiness and liveness probes defined in app-deployment.yaml before they begin.",
+      "evidence": [
+        {
+          "resource": "repo://helm/myfeeder/templates/app-deployment.yaml#L66-L83",
+          "version": "repo-lines-v1:sha256:709a91feeb695aa47a0a67312da7e03454594aa287ba32ae776cf6cec498e402:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwM2NmOTNhMWY0MWVkMzQ0M2I0ZTdlNjBkMmJmYjMxZDk1ZjdhYTkxMmQzNDg5ZDI3Yzc5ZmYzZWViNWQ2MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OTRiNjEzMjY3ZGFhMGVhZDZiZDM3MDJlZjBiMGNmMmRkMTk3M2ZkNWVhNmMzMDQ4NjM5ZWM1NDczYTM5YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZDVlMDNhODY3ZWEzYjE1ZTFiMjEzYWJhMDA2NzQ0NDQ5OWRiMzQ1ZDcwNjcyY2QyMjcxMDczYWU2NTZmYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZTg5ZjcxZWJkZjkwNmFjM2FmMTUyMGExN2U5NWJiZWEwZjM2NjdkMDFmYzYwMDc5M2Q5YmQzZjNkNDVmYjMifQ"
+        },
+        {
+          "resource": "repo://helm/myfeeder/values.yaml#L22-L31",
+          "version": "repo-lines-v1:sha256:e9d432e33f68210793f9fdaf57dc094446ff2c9b6d9f4eaefae22e6c96e0a235:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MmFmNTIxN2QyZGRlOTM0N2FiNjllMDg5ZWVmYmE4MGVjMjg1YjBmN2Y2ZjRlNWMxMzYzZWFhOTg0MjBjZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZmI0YWE1NWQ5MmNlNzRkNmQ0ZmZhYzcwYzAwYjJiMDIwNTkyY2RlY2Q5NTk2NjFlODFiMWQ0OGJkYjY2NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5N2UxMTFjZTM2OTlkMDU5OWIxY2U3OWQxNDU3ZjkwNTZlYmEzYjI0ODk1M2Q1MGI5YWRkNWVlYmFlZjEzNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ODkzMGUyOTc2Zjg2MjhkNDQwYTVmN2I3ZmU3YWNkMGI3NjdhMTAyYTQ2M2UzNGQxNGE5MTg0MmM4YWI5NzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c94a0914907444a7bfc30127a381ddfd",
+      "statement": "The Helm chart's default imagePullPolicy is Always (values.yaml app.image.pullPolicy), intended for development where SNAPSHOT tags get reused/stale under IfNotPresent; IfNotPresent is only safe with immutable release tags.",
+      "evidence": [
+        {
+          "resource": "repo://helm/myfeeder/values.yaml#L5-L8",
+          "version": "repo-lines-v1:sha256:6eec6d8b8d78be38b7942b3b853e079233c47f013568cd1620073b4b3bab47e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q4YTI1NTdkYjkwYjYwMDFmZjkwMDM3YjkzOTU5YTA1MDFiNzNiN2EzN2VkMzdkMzk0MzIzYmVlMDI0OWMxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyYTZlYWI4ODRiN2JhNDQzNDkzODNlOWE0MGZhNjY1M2EzMGQ3ZTFkYzQ2NzJhNDVjZDIxYjE0MDhmMzdjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzcxOGUwZDgyYWI1OTY3MTBjZTdlMWFjYmY3YWM3ZWFlZDM0MDE3MDUxNjdjMDRiY2FjZGJhM2RiMjUyOWJlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYjdjYmI3ZjhjYzQ3N2YyNzFkOTEzODFjZGY5ZGM2OTUxZDZjYmE2ZTYxM2NkODE3ZWVhOTE2MjM4MDI5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d7dd386cb5a451f8840f1b7a4ff4b86",
+      "statement": "The runtime image is built from a hand-written Dockerfile (eclipse-temurin:25-jre, non-root appuser) rather than Spring Boot's bootBuildImage/Paketo buildpacks, because Docker 29's containerd-backed image store corrupts buildpack image layer exports in a way k3s containerd rejects; the Dockerfile only packages the pre-built build/libs/*.jar.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L22",
+          "version": "repo-lines-v1:sha256:a3bc181d984fe5108c1bf994a7b1a8c7f77d3dd40786ee0c778271f678367429:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNTkyYTRjNWMyMjkyYzIzYzRlMjhhYmI1MmM3ZWY2MTY3YWEzMDMzYjZiNzI1ZTlmYmFiNGViNTU2ZGQwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxODY1MWY3MWNiZDM1OGEyZGFiZmFjMGM3NWIyZjRmY2I3ZDcxZTc2NDIxYTVhY2RiODVmYTA2ZTFkMzRkNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44c42f40378c486b99da78d0c55fc68a",
+      "statement": "build.gradle.kts disables the plain `jar` task output so that the Dockerfile's `build/libs/*.jar` glob unambiguously matches only the bootJar artifact (preventing a stray -plain jar from being picked up).",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L135-L140",
+          "version": "repo-lines-v1:sha256:b28a42d5c4733d9f61fded2992abbb5f70e8405e22975ff9a4b2d067242c3543:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc2ODMxNWFkNGE5NDQ2OGM3YThiNGFhMzlhNTY4N2VkYjc0ZWU0ZGNkODA2MDViNDliOTQ3MzJhYmFhNGFhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM3Mzk1NmUyZjNiZjM1Y2Q1N2E3MDgyMDljY2EwYzkzN2FmZjM5NTRmNWFkNmI1NGJlMDBkYzM1ZjE2YjA5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3070aefca34c4dde8dd54c9b90348a73",
+      "statement": "./gradlew release finalizes via a custom gitPushRelease Exec task running `git push --follow-tags` instead of axion-release's built-in jgit-based push, because axion's bundled jgit cannot read OpenSSH-format keys.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L82-L92",
+          "version": "repo-lines-v1:sha256:d45265610f4cdaaf02302116e0759b23998960981737fa55b8fcf478a68a2423:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MzQxZDRkNjk3NGFjOGUzMGJlMDBiNDVjMzdjMDk1MGUwNjIyM2MzZGY2NjZjNjk5YTZmODI0MTZhYjExNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMzMwZGQ5NGY4YjA4NGY3M2UyMjVlMzQ1ZjFkNDZiNTNlZWQyY2ZjZjkwMmI4YTg2MjM2ZWRhZDMwMDkzNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZmZiMTgxNDc2YTQ5M2Q5MjhlOTAxMTdmYWFmNjEwMmJjOTQwMWRlMTgwZmVjMTMzNWQ0Y2MxZGUyZjZiNzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

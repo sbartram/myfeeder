@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:28cba5c95cab83a64fab83159cbcc91ac178624c9fe2a64d706347fd6ec644f7",
+  "claims": [
+    {
+      "id": "claim_006cb5219a7945fda1a2cb40ee2f4465",
+      "statement": "FeedFetcher is the single HTTP fetch path for both subscribe (unconditional GET) and poll (conditional GET with If-None-Match/If-Modified-Since), and it calls FeedUrlValidator.validate(url) before issuing any request.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L35-L47",
+          "version": "repo-lines-v1:sha256:516cf686a543475e4467fa412989f6b8cbb956fdef86cac8986052877db144e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNjI1NzA5N2E4MjU5YWUwNGM3NjRkMDFiZGYwYzQ0OGY5OTgyZjBkYzU3NGVhZjQ0NTQ3NjI0ZDA2NTYzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiN2I5OTRlOTU5NDdhOTc2YjA4ODBiMjBjOWFmOTc0YTZlNjYzNmZkNGYxZjJlYzgwYjlhNDFhZmE4ZjNkNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWJkMTI0ODUyMmE0Y2ZkODM2NjJjYWY0MDE4Y2QwZTQ4MDNhYTVjZTdiY2ViMzFlNjdiMmM4Zjg1N2Y5ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d43349f5e212412190f4c5e2e38f244b",
+      "statement": "FeedUrlValidator enforces an SSRF guard: it requires an http/https scheme and rejects requests whose host resolves to a loopback, link-local, RFC1918/site-local, any-local, or multicast address, as well as IPv6 unique-local (fc00::/7), IPv4-mapped addresses (checked via the embedded IPv4), CGNAT (100.64.0.0/10), and the 255.255.255.255 broadcast address.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedUrlValidator.java#L52-L82",
+          "version": "repo-lines-v1:sha256:0f6af2574fb5bbc71824bc978cb763fa715a33ca24980551636ee73b11a570a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMjFkMzViZTI0YWZlMTY5YTBmZmQ1ODA4ZTk5ODdmNDg3YzYzMzkwZWI0M2JjOGJiZDczZGVjYjk5MjQ5OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NjIwNmVhZmNlMWZkYzhmMGE4ZWUwZjAwOTk3MjI3ZDQyNzAwNWRjNjgwNDdkYjMxZjRhNWIxOTQ0NDA4ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YmZhN2M2OWZiYWIxNDMzY2NjMjk0NWVmYzk1NDJkMjU5ZTc0NDQzYmY2Y2RlMzhjZDcxNWJlYjkyMDg0MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmM2UzN2Y2NzljZDY2NzAyYjcxZjNmOThkN2IyYjYyZTAwMGEzM2FkYjQ4OTE1NDdjNjZhOTJkNDEyNGIxNzkifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedUrlValidator.java#L88-L133",
+          "version": "repo-lines-v1:sha256:eebf2d0d4f34e6e67319d09f13d0dba2ea04a76d2aa4ab4901ac3a2961aeefc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkOWI3NTZjYzc2ZWZmNmNkMTFmNDQ1MDY3MDBlOGQ0YzUzZmMwZDMyNDNkYzhiZDMxY2I1OTBiYWRlOWJkY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5M2YxMWUwMWRmZDM2MGU3YjU2N2ZjNjI4YTE5NTU5MGJiYmUxYmNkNzBkYWUwNGM2ZTExMTU5YjFjNDc0ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZWU1MmZkNWQ0MWQxYTA3MGEyYmMwZWVlNTViODk5ZjBkNjY0NmI0MGQxMDdhM2YwMjk3Y2QyY2Q4MmI3NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afdb0d880a4145ddb9615eb090c1f528",
+      "statement": "FeedUrlValidator accepts two known limitations for the single-user LAN deployment: it does not guard against DNS rebinding/TOCTOU between validation and connection, and it does not re-validate redirects per hop.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedUrlValidator.java#L17-L26",
+          "version": "repo-lines-v1:sha256:84b3c262b9b9ab2fec0d520af30f3bb30b69ddf5df288e64541e2c34bd86d4ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YTMxYWU4NmExZTFhYmI3NzIzZDBjYWUyNjYzZmE5ZjgzZTY5ZTJjODk1MDVhN2U2ZGRiMzY1NzljZWQxYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwOWJmMjk1YjQ4NjRkNjA3MGE3YzNlZGNmMDc2NzQzMzZhNzM1NmZiZjcyNGI3MGUzMTU5Mjg1ZDI0ZGQyNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1NDk3NzZjNzkyYjZlYWZkM2RiMGQzZmM5OTEyYmVkMzQyYjFlMjYxZDMwNjUyMGIxNTQyZGY2OTgzNTIzMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a08de1659a24b76a9c97fbb328aee7a",
+      "statement": "FeedFetcher caps the response body it reads at DEFAULT_MAX_FEED_BYTES (10 MiB = 10 * 1024 * 1024); exceeding the cap, or receiving a 4xx/5xx status, throws FeedFetchException which GlobalExceptionHandler maps to HTTP 422.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java#L29-L30",
+          "version": "repo-lines-v1:sha256:984ef1be49a6043355e5d9817ab94b59e753e50b6043fd74dbd0f9a39969b042:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRiOTdhYmQ1ZTE5NDNhZDJkYTFlNDYwZGJkNzE1ZjljYTcyM2M3NWJjNDAyNzA0M2JiZjQ4MjFhMjZmNjllMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRjZjlhZTY2MjE3OWRkY2I0ODZiZTRmM2FiZGIyNGFiOTFmNDJhYTQ1MGY5MWY4OGEyM2MwZmY1N2Y1OWUxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwMWQ1YjcwNTY0YzcyMDVhZGI0MzAwYjgwYWE0ODVkMjhkMzhhNTFlYjliNTk3NGQ5NWI2MGI2YjA3OTYyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMwZjM4NWJmNjZkNzM2Y2Y4ODRmMTg4Mjg5NTBmN2Q3ZTgxYmMzZjQ2MDgzMDYwN2E5MjI4NzM3MmI5ZmU2MyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L19-L20",
+          "version": "repo-lines-v1:sha256:28267810f82ea9e77520c91e342f47e31cf8eadc8ba5d679ad570970031b40df:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5MDNmYzJhMTFjYjI4ZDdkZWJlY2QyYmNkOTE5MGQ1ZjkxYzYzNzA0YmZlZjlhNTNkYjM1OWExN2FiOTdkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTViY2U5ZTVmNDU4ZjY2ZGQwZTNkYzQwMWRiZWNjM2MyZTM4YzdjNTFjYWY3NTg4OTI1OTg4NWI3MmU5OTgxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1MjU4ZWI3Y2RjMjE5NjI3Y2VjNDcxOTFmNTliZDc1NTljMDhhZGZiODNhYjEwMGZiMGUzY2EyODk3ZGNmOSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedFetcher.java#L59-L73",
+          "version": "repo-lines-v1:sha256:73712e7441d6d033bdc4a21eb11ea594971b6c94e22bf0f8ca0f78242a920eaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZTg1NzAwZmE5ZjBjZWViYWViOWQzM2Q3NGRhMWFmMWEyZjcwYWUwNGU0NmQ0YzU1MzdkMjA4YzYyMzA5MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZjAwMjYwMGM1ODEzMDlmNjE1YzFhODU1OWM3YTRhNTcwMzdjZDE3ZjU2NzhkODE0MTk5ZTdlN2E3OTg5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMGE1YjBiZWJhOTMxMTBlY2U3NWUwMjdiNmNjMGUyYTJlMDFjNzE3MmEyNzQ3NGI0MmVjOWEyNjkwMzc3MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZmI0OTU3ZTM2YTVmMDFmNDMyM2MwNWFjMjYyYjZhZGNmYjgzMTgwZGI0Y2Q4YjUwMjA1YmI4MmJmZTNkMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f1ccc37733c42b39583493839e486f6",
+      "statement": "FeedParser resolves XML (RSS/Atom) charset in priority order: an explicit charset in the Content-Type header wins; otherwise ROME's XmlReader detects via BOM then XML-prolog encoding in raw mode (avoiding RFC 3023's us-ascii HTTP-mode default); otherwise UTF-8. JSON Feed is treated as UTF-8 with Jackson auto-detecting the UTF family.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L36-L59",
+          "version": "repo-lines-v1:sha256:1013c9cc1d2504acc8c5b9a0dcc3038b44541d6351a47c3611ad9b95879eeef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNDNlNzE0MWZmZjFkZjI5ZmE0ZjM0NzM4MDk2YzQ0OWMwN2E1NWE5NTZlN2YxMTNlZWU1NDg4N2U0ZmE4M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZTZmMGE2YTEwMzI4NzJjN2YwMzNjYTM0NjI1ZWI2ZjBiNjVhNWMyZTNjM2VmMTBlNmJhNzg4ZmUxYjA4NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMWY4YzcyZGIyMzNiYjNiYjY0NjhjZDUzMDNhNzQ3YWY0OGIxMWFiMmZlNTg0ZWNiZmZkNzMxYjgwZTU0MjkifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L92-L102",
+          "version": "repo-lines-v1:sha256:0060227292b48bba0ce3a16d1eff2fc6779aee3da27654bd85900338a8a368a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMzQzNTFhNThkMjNlM2IxNmY4ZWFhMDU2MWYyNzVjNzkzZWUzN2M1ZWU3NDgwY2RjM2RkM2IxYTAwYzQwOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYzVlNGU2YWYzYmQyZWMwMzgwMWQyMjUwMTQ0Y2U2ZDgwYzNlNDgxZTFkOGEwYzRlMGQ5NjQxYjlmZmIxYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MjhlZTUzOTQxMmUxZmU4NDQ3OWVjYjFkMjc2Y2I3MTFjMzQ4ODYzNDlhODA4NzUxNDMwOTIwNTM1NDk0MmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3deb7350c214f7d875f25ac610cd4b1",
+      "statement": "FeedParser.detectFeedType sniffs feed type by decoding the raw bytes as ISO-8859-1 to find ASCII markers ('{', '<feed', the Atom namespace), which works regardless of the document's real encoding since ISO-8859-1 maps every byte to a character.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/parser/FeedParser.java#L61-L70",
+          "version": "repo-lines-v1:sha256:f884361074c09357b3959bcdda402ffcd428e292ef1e6fed45a0864ab7c07878:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOGM1YTY0ODNlZjQwZDNmZmU5NGQ2NWFhMzE1MTc3ZTRkMDAzMzVhZDVhYTM2NjkwMzU3ODUyMjU5NDY0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMWJhMzhkZjk1YzEyYzFhYmI2YWMxYzM2MjRiZTdmYzg1ODQ4NWIwMzMwNWQyMGZiM2FiMzdhODkyOGY2MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYWQ5NjI2YzM3NWZlODcwNjlkYTc1Y2I4YWNjYThhZTBiMjRjOWE5Njg3NTYwZDc3MmI3MTE1ODhkZGY5ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcf2aa2d56304502993c80e057adbdc4",
+      "statement": "FeedPollingService.pollFeed publishes an ArticlesIngestedEvent with the newly inserted article ids after a successful poll with new articles, and InterestScoringListener.onArticlesIngested (AFTER_COMMIT, fallbackExecution) hands those ids to ScoringQueue.submitIngested without rethrowing, keeping scoring failures out of the poll's error bookkeeping.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/FeedPollingService.java#L60-L85",
+          "version": "repo-lines-v1:sha256:fb2235acbea7f0fc73a7a818cf33e2db910fccb8ba05055dd444823c0294d7e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMjRkZjU5MGFhMzQzZTM2N2NiNDUyN2U4NDI0NmJjZTE4ZTdkNDY4OWE4NzBkYjJiNDQyYzIxMTcyZDQxYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjA5Mzc0Y2RkNmE1MmEyNGY0YWUyMGQ4MjkyNmExY2U0ZjhjODZlM2EyODM2ZGIzM2Y4MWYzNTYxOWQ2YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZmRmNDFmM2MyYzNhM2Y4Mjg1YWIwMjgzODkwMjczMzQwNzcxMWY2ZjUzYjNkMzJjZTMwYTA1NzNhZGY4NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlM2RkZGExYjRlZjRkNDYzOGNiMDVlNTg0ZWQ4MDJmNmNkZDlmNDcwOGE5YjYxMDEyYmY2NGFjNTQ4ZmNlN2IifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestScoringListener.java#L26-L36",
+          "version": "repo-lines-v1:sha256:5fa543dd69dd7070f11d7dd6986880d467e14236a2481fbc6e86ac0ad8a000c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOGMyNDg3YTRmYWQxMDlkZWEyODU5NmZkMDViODgzMjIyMTUwYzQwZWE3MGVlZTU3OGRlZTkyZmRhNDI3MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMGRhYTY2MzcxNmNhNmI0NDI5NGM1N2IwMzE3Yjc2ZGI1MzAxNTM4NzA3YmU0MWVlNDk2YmIxOGZmNzkzNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73c9a31553d2489b86e2816067aac7f0",
+      "statement": "FeedPollingScheduler.computeEffectiveInterval computes backoff as pollIntervalMinutes * 2^min(errorCount/backoffThreshold, 30) once errorCount >= backoffThreshold (default 5), using long arithmetic and an exponent cap to prevent Duration overflow, and clamps the result to maxIntervalMinutes (default 1440).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/config/MyfeederProperties.java#L48-L49",
+          "version": "repo-lines-v1:sha256:a941d6e30dd64c7a9a892992772025d9438e81e07bfaa1b592294e2c51534339:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmMWE3ODlmZTU5ZmQ2MDQwNzc3NDRmZmQ0MGZkZWM3ZWE0MGYwY2RmMGU3ZmFjMWFkZjA5YTg4MjAwMTMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhjYjJiYTcyOTJhYWZhMGFiOTMyMmYxZTAyZjY0ZTg3Zjc4ZThkMzZjNzhjYmRiM2IwYzVkOGNlMTE1MTdmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc0ZWM5OTdkMWFiMjNiZGEzMTcwMGJlZTY3ZDNiOTQyMDU0YWQxNWNkOWM3NTA4MjIxMTBjODNmMjgxYjQwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThmYzE5ZmExMjk5ODQyMjE2MTQyY2I1MTdiY2I3Y2VmNzVjODNjYTJhYjdiNDBjNjNiM2I1ZTY2OGU1YjhlZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L105-L117",
+          "version": "repo-lines-v1:sha256:0fe50f4f7b0b5d3def0655f172cd7e4562645f144774cd787128dcf854d8ef00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZWM3NDliNTU1OTVhN2VkYTRiYTRlNmY0YTdkNTc2NDUxNDBmYzc4NDljNGUzYTMyYmRiZjQ4MDRhNGY5NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MTgyZmVjMzk1ZDczYzVhMjdiYTU0MjE1ZjgyYjc3OGM3NDExMWNjZWIwNDAxMTI3MjcyMDA4NDI3NzY2NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe9956f31a78452ca4e0cf423581f2ba",
+      "statement": "FeedPollingScheduler.pollAndAdjust re-reads the feed's error state after each poll and, if the desired interval changed, cancels and reschedules the fixed-rate task one full interval from now; it self-cancels on NotFoundException (feed deleted mid-poll), and wraps interval re-evaluation in a try/catch that preserves the current schedule on failure.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/scheduler/FeedPollingScheduler.java#L68-L103",
+          "version": "repo-lines-v1:sha256:8f6989eb3769866b8e57ab102fcd5b7d828c27822c284d33255d91c363bea3ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyM2NiNzljOGNlNmVhYzZiZWRmMGE3MWQ0ZDc1MjY1ZmQ4NDdlZjhjNzU5MjFlNDM4YTAwMDU1NjY4YjVkYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NDJkYWQ5MDhmZDE0ZDZkMzRhNmIwMjIwMTk4ZDFhZDI1OWJkODYxN2UyNDM2NTVlODI5ODlmZmYyODI1ZGYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

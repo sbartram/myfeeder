@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4a1b635a2b127b3376ff422da9028493ba617aa914a6a4aa07c0b033a51f6f21",
+  "claims": [
+    {
+      "id": "claim_1c8c04713a69403ab3cd4c7fffcf011b",
+      "statement": "InterestService is the sole enforcer of profile/topic limits (profile text max 2000 UTF-16 code units, max 25 topics via count-then-insert in one transaction, weight range -50..50 with default 20, name max 40 chars, description max 500 chars), every limit violation raises a fixed-text IllegalArgumentException that never echoes the submitted value, and version counters bump only on an actual text/description change (name/weight edits alone never bump InterestTopic.version).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L140-L157",
+          "version": "repo-lines-v1:sha256:9a11965c7fa9f5ba0dffb73bd457122f9aef04ae4409807025513ffbcdd70854:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMzczMTNkN2QyMTA0MzczMjVlZDhhOGZmNGViN2I2NjVjNTNkZjExZDA4Nzk3ODY4MTRlOTdhNmNkODFiMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMzEzNzI5OGQxNWYwNDE1NDRiZGQwYmY1NGExODAxNDA2NGE3OWFlOTEzYzRiM2ZjYjFkNDk3ZWU2Yzc1OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L16-L29",
+          "version": "repo-lines-v1:sha256:d92e1d777f2f8866048e01f58ebc4c111e813aa695e1f08371d69a8693053edd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZDZjZGFlYWYzNzNiZmEzY2NmOWUyZTc0OTlkY2NhOWE0NjBjYTQ4MjM2YmUwMTRiNWViOGEzMGJiN2NiOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZmNjMjVhZmExZTE3ZjI5MDQwYjZkY2FjODI0ZDQ4N2MxNzEzMGIxM2Y0YzZiNWJjYmI0YjRmNjk1YzIyMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMDVkOWFlNmEwNmE2OTUyOTUwNzZlMmVmNjNlMTgzZDBmODYxZTAwYTdmZDMxZDkwMzE1Y2E1MjUzNzllZDAifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L40-L112",
+          "version": "repo-lines-v1:sha256:9465043f2502174a28b92103f4e05c897cbfff80e811c53f14909e291f927988:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNDhmNTllMjQyM2ZhYzlhYmE5MWIwNDNkYTUwNDFmNzQ5MTg5NWU3ZTJmNmRkZWE1YmIxZTQyYzA3ZTBlZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNzRmZTIyNjU3ZGM0NTExZGE3ODZjNzFhYTAzZWFmNDEyNTI5MTIzYmQxY2U3YmExMmY2YTAxZjBlNzIyNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63e356584c574b1f87f6263570c445e5",
+      "statement": "GlobalExceptionHandler maps every IllegalArgumentException thrown by interest validation (profile length, topic name/description/weight, missing weight on update, confirm not true) to HTTP 400 Bad Request with a fixed-text detail.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java#L45-L49",
+          "version": "repo-lines-v1:sha256:8de0027badb1779aaaba168656fc6525ec227cd4775c5fa0070094b06436c985:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE5ZmNjMjI0YWI4OTAwOWNhNTIzNWMxNzU2ZTc1ZWFlZjhiYzhiMzY3MzQ0ZWIyZjk2YjY1MTFhZGVlNzA3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdkZDc1ZmVlMzJmOGExMmMwNjQ4Y2RkMTJmYTk0OWMxNmJhOTE0Mjg1M2RiZmIyZjNmYTI0N2U4MWU3NzFhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxMjc4MGY5NzQwNDJjZjZmMDdlNjA0NjBjMjRiZTczN2RkZTA4NmY3MDZjNmEwMGQzMTQwMTZlOGEyMDkwNCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L140-L157",
+          "version": "repo-lines-v1:sha256:9a11965c7fa9f5ba0dffb73bd457122f9aef04ae4409807025513ffbcdd70854:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMzczMTNkN2QyMTA0MzczMjVlZDhhOGZmNGViN2I2NjVjNTNkZjExZDA4Nzk3ODY4MTRlOTdhNmNkODFiMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMzEzNzI5OGQxNWYwNDE1NDRiZGQwYmY1NGExODAxNDA2NGE3OWFlOTEzYzRiM2ZjYjFkNDk3ZWU2Yzc1OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8276cc80df9547b2a2951aaa6b6ad653",
+      "statement": "V6__interest_scoring.sql defines the complete interest-scoring schema (interest_profile, interest_topic, article_score, article_topic_score, article_feedback, article_feedback_topic) and states that later phases add no further migrations; V7__engagement.sql only adds article_engagement and topic_suggestion_dismissal on top of it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:9c8dad8b5702267b83b8a79de91f603aa2def565fee3f1c16631c8a6d42a36a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MGQ0NzQ2ZWJlNjVlMTQ4ZTgyMzk2YzM5MTI2ZmNmYmNhYjQzMzI3ZTdiZWZjNGIwMTA5OTYyNWFlNTQ5MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMDY5M2FkYTI5MmEwZDZiNWVlMDAxYzNjYmJkZDk5NjNjMWM4MDYxMDVhNGU0MTYxOGNiN2E0MmI5NWVjYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MTJmYmM4NDEwMzUyMzA3NWUyMTMyMjk5NGVjYWVlMDI1YzI0NDliMDJiMGUzNTNiNDI3MjRlZGM0Njg1NDcifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql#L1-L17",
+          "version": "repo-lines-v1:sha256:23c8aa1ef98430548e9ccc56722b6e4da2b4add3836a939f45d75c8fb452f2e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMGYxNzI5YmVjYzFhMWYzODg0ZDEwODkyZDVkZTUwNTU0ZGNjZjk2Yjk3MTY2OWMyZmY4ZTgxMjE3NWU1ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c0ab6954dc14d17b0dbcc3115d54d0b",
+      "statement": "interest_profile is a singleton row (id fixed to 1 by a CHECK constraint) seeded at migration time so the application can always UPDATE it; InterestProfile.version is a plain column bumped only when profileText changes, not an optimistic-locking field.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/model/InterestProfile.java#L10-L20",
+          "version": "repo-lines-v1:sha256:189cd9f38e43176e8cd751bbfd29452e01c39a8e8df7bc7837e8e2d40c5440ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMDczZDYyNjU5OTc3ZTk2NDEwNzgyMDcyYjQyYTgyMDA4ZDRkODgyM2JmMWFjY2FiZjI5ZGZlMTFmY2NiN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMWU0YmVmZTEwZjM0N2NiNjEzYjFhZDZkYWRhOTI0MTRhNzQ1ZWYzYWZjN2RmZmFkOGUwZTA4Y2M5YjVhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YzNkOTk3ZWU4ZjAzNTRiMTM1OTM2NWJhYzRhYWNiYjdiNTk2OGEzMGMzMTcyZmRlYmM4YWQ3YTNjM2JkZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L4-L9",
+          "version": "repo-lines-v1:sha256:badd619af8e93a82b65ee119f1b09232b7fcdc8fe28c7a71cb08f1a24760ba97:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVmMjM2YjRhMWJjZGJiN2MwOTg0NDNiYWFhNTMwYmVhOTA4YmJlMGNhMDJkZWZlNjZhOTljZDE2NmIwNjc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJiMDIwNTM0OTZjMWMwNjg1MmJkMTlkYWNlMWI2ZmE4NTRiMTE4ZWFhOGNiMjVlMzVlYzhjY2FjNTRlNDJiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIzOTE1MDI0Y2ZjYjU1Mzc2MmM0ODhiYWUyMTdjYjE5ZjEwYWEzZWE2MTZkZDRlNDRhZmYwYjExNjg3MzFmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30894784d057477b8e9028ab13cbd2f8",
+      "statement": "interest_topic.weight is constrained to -50..50 points at the database level and name is a display label never sent to Jev while description is the text judged by the Noul question; InterestTopic.version is a plain column bumped only when description changes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/model/InterestTopic.java#L10-L25",
+          "version": "repo-lines-v1:sha256:fe5c263522a795f3310e7c559dad202958d3f1581413c8772f552bcf5ebbc57a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZWQ3Mzg4MDhlY2JmMTQ2NzE2N2Y4NDlhYzU4ZDIyNGQyMzZjNmZhYTJlYmEzNWNjMzQ5OGRiOWRhZmQwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMWU0YmVmZTEwZjM0N2NiNjEzYjFhZDZkYWRhOTI0MTRhNzQ1ZWYzYWZjN2RmZmFkOGUwZTA4Y2M5YjVhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YzNkOTk3ZWU4ZjAzNTRiMTM1OTM2NWJhYzRhYWNiYjdiNTk2OGEzMGMzMTcyZmRlYmM4YWQ3YTNjM2JkZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L11-L18",
+          "version": "repo-lines-v1:sha256:cea47d2473c145d787af80c83f2682938ac976d0b41240915115784c20d9f32a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwNjkzYWRhMjkyYTBkNmI1ZWUwMDFjM2NiYmRkOTk2M2MxYzgwNjEwNWE0ZTQxNjE4Y2I3YTQyYjk1ZWNiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDViZjIxZGNiNmZhYzEwYWQwODFkNjE5MDQ5Y2RkNmRlNWNkMDZjOTcwYWFkMzUzNjIxNjE5ZGI0MzUzNGRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxMmZiYzg0MTAzNTIzMDc1ZTIxMzIyOTk0ZWNhZWUwMjVjMjQ0OWIwMmIwZTM1M2I0MjcyNGVkYzQ2ODU0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c6421961f2a4b1aba5b3a101082c3d0",
+      "statement": "article_score models a write-once state machine (SCORED write-once, FAILED counts attempts, SKIPPED terminal) with profile_version and per-topic topic_version columns, and article_topic_score is a child table that cascades on deletion of its parent article_score row.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L21-L40",
+          "version": "repo-lines-v1:sha256:124d10ff272a32afc89f66b139e5182203aa1861437972f9a824afa1f9e48957:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYzMzOTkyNGM4NjM2MmI2NGRjZGNmYzA0ZDdjNWZiY2M4OTQyZjM0NjljYTFkNDgxZGRhNmY1YjljMTA5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDEyYmU2NDk4ODRiYTFlOTg1ZTY4NzRmNzU0NWE3MThmZDExYjM2ZjIwYTE2MTk4Njk2ODdhYWFhNTFkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MzZjOGFjZWNlNjNlNjYxZmVjZTM2ZDY4ZmFiNjJjMTNjMzUzMWFlOGJhYTFiMGY2NzdhYzEyNTY3ODAyMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f8ec8a9283342999e81a7d0470eaa27",
+      "statement": "article_feedback stores one vote per article (PK on article_id) with an optional topics_narrowed flag; when true, only article_feedback_topic child rows count toward the vote, zero child rows penalize nothing, and no database constraint ties picked topics to the vote direction.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V6__interest_scoring.sql#L44-L59",
+          "version": "repo-lines-v1:sha256:865120b59aaeef80f3cdd131be6e74fec5eed922f4c7bed336898b15e1e1654b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NDI1OGJmNTFlNDk2YWVlNDEzM2VhN2ExOTJlNzk0NDJjOTE5ZWQzNWI2ZGE2OWQ3NzdmMzg5ZmM3ZDVhZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MzZjOGFjZWNlNjNlNjYxZmVjZTM2ZDY4ZmFiNjJjMTNjMzUzMWFlOGJhYTFiMGY2NzdhYzEyNTY3ODAyMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjOTgyZDIyNWI0ZTg5MzRhYTQ5NTA2NmE0OWE3ZjMyNGRhMjQxMDE2YmExMTg1ZmI1OTk1MTkzNTlkYzhhMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5851669d802497eb576642645009ecb",
+      "statement": "article_engagement (V7) stores one sticky row per article and engagement kind (OPEN_ORIGINAL, STAR, BOARD, RAINDROP) that cascades on article/feed deletion, and topic_suggestion_dismissal has no reference to interest_topic so deleting a topic never affects a previously dismissed/handled suggestion.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/db/migration/V7__engagement.sql#L3-L17",
+          "version": "repo-lines-v1:sha256:5a809ddfcbc4aabfea6398b48f21f6a683b095ef64e26ffec5ad17c6f56099f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZjlhZTZlNGExYzUyZWI0MTIwM2M2NDA1NjMxNTVhZDc1OGRjOGM1MjA5OWFiMWY0ZDBmZDY4ZjE0ZTczMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYjk2MmUzZmEyZDAwNGY2ZjM1MGYwYjI4YmNhMjM1YTJiMzk0ZGVjZjg1ZGMyYTdjNjkwZmEyMTk2Y2RlODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_396bd19186704c379707d453a115b599",
+      "statement": "InterestBreakdown's Row type is discriminated by kind (PROFILE/TOPIC); a TOPIC row's weight equals baseWeight + learnedWeight, and learnedWeight itself splits into thumbsWeight and engagementWeight, both already clamped, so baseWeight + thumbsWeight + engagementWeight also equals weight.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/model/InterestBreakdown.java#L8-L48",
+          "version": "repo-lines-v1:sha256:c1ba5abd9985d2b8548c83d4b7e809a84706dec8c09f8c8e2a409c7e8a6a53cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MDJmMjQxNDg3YmQ0OWQ2Y2E3ZDkyYjJlMWY5Nzc0Mjg4MThlYmYzYTdkMTAyNjU2NjRlMmU1YmQ0M2JiMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZTlmMDJmNmYwYTA0MzRhNDM0ZGMwMDhhYWZlNDM5NGYxNDRjZjBjYTNkNTQwM2MzODg0N2I3MmM1OTIzZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_040b23321e28441296ab76a2e8f24f16",
+      "statement": "InterestService.isColdStart() is the single cold-start predicate (blank profile text after trim AND zero topics) and is the only method that should be called to determine cold start; it is consumed directly by ArticleScoringService.score (skips scoring), InterestRescoreService.rescore (refuses with 409), and InterestStatusService.status (reports the flag to the frontend).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L45-L48",
+          "version": "repo-lines-v1:sha256:890d6818b75b4c9254c84500a68b0aaef55233f8716d8bce5c6da6192fbbbb29:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwMTk5ZjA2NGFjMWIzMTBlMmVjZjNmMThmNzY0ZWJlZGJjMWJmZjE4OTdmYzQ4MTkyZDg2NjVjZjEwNDg0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMxMGQ4NzVhMjE1NTg2YjU5OGMzNTQ2NjY3NTM3NDZjZTljMzc2YzZmMWFjNjQ3NWRhNjQ3ZDYxNjA2MjlmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VjNWI1MjI4MGY1YjdhOTRlMDc2MjA4ZTM4OTcyZTBmYmZlYTM5YjExMWQwN2NkMTlkMmU5OTI0M2RhMTBmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNlMDgxNGNjZjNmYjQ1NWZmYWQ1ZTEwYjI0ZGY5M2VjOTc0MGRhMjYwZDBiNmE4NzhhNTU0ZDAwODM1ODQwOSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestRescoreService.java#L36-L41",
+          "version": "repo-lines-v1:sha256:8d7d6e780ce1907171e095019680be95397a672350e82e2643b547487910260a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg2YzNjNzA4OWYzNDFiZjEwOWJlODU0YjEwYzgyY2M2Y2JkZjYwYmZjZjYxZjBmMTQ4MTMyZjgyZjIyZDU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1ZTU2NTQ2YmM2OTUxZWI0YmYyOTk3MzRhOWMzOGU3YWNlM2Q3NWMyZmY2NDU2OGEzZTY0ODUyOGQ1YzFjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAwNWU5OWNkOTVlODhlODUyMmExYjk2MjE2ZWUyN2YyNTc5NTRlZTk0OTljNzkwNmU2NjkxYjdjODU2MTUzOSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestService.java#L126-L134",
+          "version": "repo-lines-v1:sha256:8d80946906a68f56339481f33b5fb77747c24266d58240e1bddbca632d75021c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlkMTViMmFiYjQ1OTMxNmM1NzYxM2JlZGVhYTY3MTI0NDM5MWY5ZGRhY2I2NjZiODgxMzIyNGY3ODRmYWUwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhmNTI3MzIzZjI5ODk2MmE3YWEzNmY5ODRjZmI3ZDJhMzQ3NjE2YzU0YTkxYTQzZDBlNTIwNjRlOTAyNzYwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUwODk3MjlkMDVhMWEwNTBmMTY5ZjkxZDE0MzZhODQ4ODExMmRjZTI2NzkyODFmNDUxZWU4NDQzZTVkN2NiZCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestStatusService.java#L22-L33",
+          "version": "repo-lines-v1:sha256:1a813ca7b7bc9272fa505987e76bf1436eed15b9e558c4333ac5f86a1776903d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OWExZGYwYmFlMmI1ZTA3MzFmZmZkYmNjYzQ1NjUzNzFjYTNhYjhkYTBmYjUwMjJkYmRmOTdjOTFhMzYxMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljN2NkM2M2OThhZTg2OTBlZGNmYmNkNjkxMTg2ZDZhMWI4NWI3NWU1YmVmNzFkMjFkN2YyMzMwMzE4NTk2ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjY2E3NmZjYjM0YTVjMDZmY2NkODlmOGRiMWRlNWRhMjA2YWEyMTAwNDlmZDQ1OGE1NzY5MTQwNTI4NWVkZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0YzAwNjM0NTllNThmOTg5YzU5ZjZjZTg0ZDZmYjI0MGUxMWY4ZTkwODUyYzRjYzYyZDY5YjM0ZDcwN2UwNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d53ddd767bc1426c8a6b1bba97421674",
+      "statement": "The /api/interest route surface is split across five controllers (InterestController, InterestStatusController, InterestPreviewController, InterestRescoreController, TopicSuggestionController) sharing the same request mapping, covering profile, topics, topics/learned, status, preview, suggestions and rescore.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestController.java#L14-L50",
+          "version": "repo-lines-v1:sha256:a2ee5a6530617eb0dee6aeb45402569664bb35eb0819e31ec3a497eee1f19a8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2E1ZjkxMGJjODVhZTdmNGUzZjA0Nzc4OGQ0MzE0NzUyYTE0MzU0YzkzN2E0YzU0MDg1ZWViODlkOTRlN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZTcwZmI5N2ExMjNkYjk1ZjRkZjAwYjZlYTliYTIwMTY5MzViMzA4MThiNmUwYmYzYzNiYjIyYjMxMDVmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestPreviewController.java#L11-L21",
+          "version": "repo-lines-v1:sha256:f28216ef6ffad92617c29ee7f59b20995c78d3817cf39a0b717b822a00313cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestRescoreController.java#L13-L32",
+          "version": "repo-lines-v1:sha256:d1118c64208157b5cbfe98538a7ea2474bd056b6bad5bfd58d5c6683e538dfaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestStatusController.java#L10-L19",
+          "version": "repo-lines-v1:sha256:217eb7dc94bbb9fe4e1d16501fd711846d8ab151f5efa8a8fb6cac0ead6f3d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYWUyNmY5ODc4OGU1YjNiYmM3ZDA4N2IwYmY0N2U1NTRkNjgyOTEyZmIzOWUyOThjZWMwY2ZiYTY0NzVkOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTRiOTdjMTU3ZjNhZjA0OWVhNjFkMGY2N2U2M2JiNzQxNWU2OTViZDBlMTk3NzlkNTQ0NmY2YTE1MTZmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/TopicSuggestionController.java#L13-L35",
+          "version": "repo-lines-v1:sha256:6189bf2baff1dd0b14416e9d30d082ff4dea86278ceb7b969dd238502a8ee52f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYjJmMGNkNDk3NDI1YTMyYTE0MjM2NmI2ZTc0MWIwMzNlMjE1MWE4NGYzNDVmOTA4YmMwZjBlYmVjOTMwZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_018a991551e946fb862fd04ee21ab610",
+      "statement": "POST /api/interest/rescore returns 409 when Jev is unconfigured or the system is cold-started (IllegalStateException mapped to HTTP 409 Conflict by GlobalExceptionHandler), 400 when the confirm flag is not true, and 415 for any non-JSON request body because the endpoint is declared consumes=APPLICATION_JSON_VALUE, which also defeats cross-site simple POSTs.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/GlobalExceptionHandler.java#L50-L56",
+          "version": "repo-lines-v1:sha256:c21ebb8f6c79df5e54de7ff0be6ac6092dbcac516b2300d677b6ad758ecd5f30:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5OWNkYzQ2MjkwMjNiZDBlMGVmNDlkZTU3OTdlMWU0MDkyOWE2NjdmYTA3ZDUxNGNiYmY2OGEzMzRlMzlhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwMWQ1YjcwNTY0YzcyMDVhZGI0MzAwYjgwYWE0ODVkMjhkMzhhNTFlYjliNTk3NGQ5NWI2MGI2YjA3OTYyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg4ZGUzNWVlMDBmOTZhMDVjY2Q3ZWUzZmFhNmVmOGE5YjFmMTM0MjY2OTA1MzZkNDAzMDQwODcxODc4ZWYxNiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/InterestRescoreController.java#L19-L28",
+          "version": "repo-lines-v1:sha256:dcbb718cd4a3d754e9f724b3589619791e7a1cbfa50fb2effa8ae03bf6ecdc19:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NmRjMDEyMGZmZTc1NTMyOWFmY2M2YmNjZjk5Njk3OTRiYjExYzdiMTJmNzM0MGY2NzViNWE3NmUwYzdmMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MGZmMzIzZjViYzc1NzIwMmUxN2Y4NDJjYjgyZTYyNDU2MjgxYjNmNzk3ZjJiZTgzMWM4YTUzZWVhOTUzMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMzkzMDliNWI4NmJiODU5MjhkYThiOWU4ZjU1YzY4ZDkwZDc0MTM0MjZlY2E2NTU2NDg4Yjc2ZTA5YTMzOTIifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/controller/RescoreRequest.java#L3-L6",
+          "version": "repo-lines-v1:sha256:ea7fe4adfcd23067ca0a0f0cd2f0bbda167f5da24760386a8e3023c07e5285c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNmODRiMjA4ZTBhNDk4MTdmYWNlMzNmNTI1ZDExNGU2NWIwZDBiMTllY2Y5NDg2M2U0YmEyYjlmOTJjMWJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY2NzFmN2NlZjM0OWI1ZDhmMDY5MzQxNjlmMWJjNWJiYTA5MjYwYmUzZjE2MzE4YzBhNzgxYTNlOGU3OTUyYSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestRescoreService.java#L29-L41",
+          "version": "repo-lines-v1:sha256:e1b4d11a6e1e98ae51d96ccf47c4966e4f9e002d4d1265e164263f50820ca4f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZGY0ODVhYjgyMmY3ZGMyZWE0Nzc3YjdlZDBmMjAzMzNiNzViZTMxYWNiNjM4OWUxNzdlYzViN2VlMmEyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMmE0OWQ5YzQ3ZGFhMDFiMDU3NjUyOTM3YjVkMGY5MDU3MDVjZmFlM2ZjODk1YTJjZmQwZDMyOWQ0Y2NkNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDVlOTljZDk1ZTg4ZTg1MjJhMWI5NjIxNmVlMjdmMjU3OTU0ZWU5NDk5Yzc5MDZlNjY5MWI3Yzg1NjE1MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b959f6beaf14e32b902da24e0e5c3a4",
+      "statement": "InterestStatusService.status() assembles configured (JevApiClient.isConfigured), breakerState (the 'jev' circuit breaker's state name read without side effects), coldStart (delegated to InterestService.isColdStart), eligibleUnscored and failed (both from one ArticleScoreStore.counts query so they are a consistent snapshot), and tiers (TierThresholds from myfeeder.interest.blend.tiers).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestStatus.java#L7-L21",
+          "version": "repo-lines-v1:sha256:40f3447a9b27467f28923455c56ce3df436f781a48504a779d59862c52612c02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMTU5NjQ5NWM3YjZiNmI2MjEyYWM3YzUwOWNlYzBlZmIyYzg3NjBkYTc2NWU4NzQ5NDc0ODdkYTZhNzY5NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZTUwMjBlOGU5YzNlM2M1OWI5YWM5ZDkyY2VmMDM2NWQ2MzA1MTVkNzI2M2ViYTg4YWMzYTlmYThlYTE2MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YTY4YWMxNGM1ZTYwNjJmYzZlZDAwZWEyYTBhZmE3NGIwNzE0MGJlNmM5M2Y2MGUyMzk1MjgwN2I2MWU3OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3YzhmZjAxZGM4MGI2N2U5MTg1NTRhMGMwMDM3MzRkODE5OWJhYmM0NWFhMjNiM2MwOGVjOTA4YzJkMTliNDEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/InterestStatusService.java#L11-L33",
+          "version": "repo-lines-v1:sha256:f32d9e5d82e9d3f31e2a226d4d5cb2b467472c107c3a8ccb2c5d1b04d3b2f765:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljN2NkM2M2OThhZTg2OTBlZGNmYmNkNjkxMTg2ZDZhMWI4NWI3NWU1YmVmNzFkMjFkN2YyMzMwMzE4NTk2ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNjQ0YWQ2ZDY3MzQyN2YzYjU5NWI0MWM2Y2JkMjhhOWE0MDYxNWM4YTA5YzY3ZjA1ZjQ3MjhjZDJjZWY2MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0YzAwNjM0NTllNThmOTg5YzU5ZjZjZTg0ZDZmYjI0MGUxMWY4ZTkwODUyYzRjYzYyZDY5YjM0ZDcwN2UwNDIifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/TierThresholds.java#L4-L8",
+          "version": "repo-lines-v1:sha256:c803503efca505858558b0a9c7dfc05256db9164a301c0f567eddf0ec10584e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA2MjkyMzVjMDNkOWQzNDI3ZGQ5NDFlOTE2NjIwMzhiNzk1NmJhZGVkMzlhOGUwOGZkNjNlMjRmMTc2NDMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4NDhjNWM3ZTczMWNjZjJjODY4OWJhNDNkYTYxODM3YzJhN2VkNWE5NThkNjVlNmM1NjJjYmJjYWE4NzBkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYyNjg2YWJlYTU0ZjM1NzRlYTg3ZmIzODlhNmNiMDExMjk4YzhhNjczZWU1YmJhMzAzNzljNTk0YzM0NWYyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05b8905026384e83aad92fafa502f557",
+      "statement": "ArticleScoreStore.counts computes eligibleUnscored (no score row, or a FAILED row with attempts below MAX_ATTEMPTS=3) and failed (FAILED rows with attempts at or above MAX_ATTEMPTS) in a single SQL statement using COUNT(*) FILTER over one FROM clause restricted to eligible (unread, in-window) articles, guaranteeing the two numbers are a consistent snapshot; the same ELIGIBLE/NEEDS_SCORING predicates are reused by findNeedingScoring, loadCandidate, filterNeedingScoring, countRescoreScope and deleteRescoreScope.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L19-L46",
+          "version": "repo-lines-v1:sha256:bfadc40836e6880a64f36a54c69618702d30f6304daf6492d66685d937a5f254:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMGUxZGZmNjliNWVmMjVkMzVmY2M2MzM4ZmEyZTMyYmU2ZjBjMzlmZDk4NDBmM2YwNzVlMzAxMmVlMWQ5MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMGNjYmUyODc3MzhhM2I0MjQ5MDg0ZDAwNzVlZTczMjczODM3ZDYwZDdhZDY4YjIwZmJlYzBiYTM4YmExNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MTZjYzhlNzI2NjQ5YjQ5NzYzYWI5Y2RiYmMzMzVkOGFmNjFiNTc3ZWY4NDFkN2E2MjFmZmQ0NTY3ZjJjZWQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L234-L244",
+          "version": "repo-lines-v1:sha256:0a5776b754472aed85fff24bfe65d1016d86100c47ab38cb480c93e9d9239251:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjQzZDlhZDVjNTU2NTdjNzY0OGNmYWJjMjlkMTMwZjA2ZDhhODNmNzQyNGQzYjg2ODhmNWQ5MGIxYTUzMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ODM2YTU4N2Y1MTZlOGU2YTMyMjFlYmM1MTY0ZmE2MzJkYjFjYzk1NmZlOTA0YTYyOTk2MjgwMGI1MjJiOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0M2U0ZjE4NDNhNmZjYzUxMTdlYjI0NmNmMDk4MmEwOWU5MjM2NTg1NDBkZmU3NmU5NzY2NDU5NTQ4NzQ0ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMzMxOWMzNzNhZDE0NzVkYjE5OWI5ZTIxOWUzZDNhY2NlMzk3YWViYTJmMmY1ZDkzOWQ2MWIwZjA0YzY0OTQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/repository/ArticleScoreStore.java#L71-L82",
+          "version": "repo-lines-v1:sha256:f7fa44e3ea5c37a98000cfdbb61ff8a4ccba6cacc2d4686ade56f6d69a9c1c66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjQzZDlhZDVjNTU2NTdjNzY0OGNmYWJjMjlkMTMwZjA2ZDhhODNmNzQyNGQzYjg2ODhmNWQ5MGIxYTUzMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZWE1NmE2MTIwZmVjMWI3MTFhOGJiZjBiMzI2NDVhNTg3N2I0ZWVlMjNhNTE0ZTYyYzgzN2RjZDVlYzkzNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYmE5OGU0MWVlNjQzMjIxMzkxODMwNDk0Mzc5MmU2ZTM3NzEyMDk0MjYyNWM5YzA5YzkxMjdmMzI3OTQ0NjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6f4331d2ed4448daec795ac6b117a5c",
+      "statement": "ArticleScoringService.score snapshots the InterestProfile and InterestTopic list before calling jevApiClient.judge(), then re-reads both again after judge() returns; if sameRubric finds the profile version or any topic's version changed in that window (e.g. a concurrent Re-score or rubric edit), the method returns without writing a SCORED or FAILED row, leaving the article for the next sweep pass to re-judge against the current rubric.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L140-L151",
+          "version": "repo-lines-v1:sha256:ea5eb5e19449556a21eb922b02ca1daa53d12d89fe25c07304ec822e587986a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZjkyYmM4OTJkZGY1ZGI1NzU3YWIzZjRkOGY1MDUzYTkzMWEyZmI3ODlmZDhkNmViZWRhODc1MWI0YjY4YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MGVhYTY2ZTVlMzFjNjE1ODAyN2Q3NjQwYzdkYTRhMjNjNDhiNDM1NGQ1MWM1ZDk1YzExMDdkNDBhYTU2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNzI2N2EwYjAwNmYxYTA4ZTIwNzdkZGE5YzZlZmU2MzUxYjMxODI4ZmE5MWRmZDIyMmViZDI1MGFiYWM2YTMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L65-L93",
+          "version": "repo-lines-v1:sha256:f47d682202ba4974a5e1ff0e78006fc50ce10fad1272c7651729310aefc28abe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZjA2ZDY2MjZjOWE1YWVjMWFiOGMzMTE0ZTY4ZDU3MWZhOTg0YWMzNjc4YjA3YTliYWFkODQ1Y2ViNzVjOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2MmZhMzIwNjk3NTUxZDFmNDM3NjBhOTdlMGUxMjIyZGFiOTEzMDA5YjY5YjU0NDFiNjEzYTk3YjM3OWFkNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzhmZDI4MWYxMDY0NzIxODQzZDM0ZjA3OGNjYzJjNGNjNjk4M2U1YzgyYmQ4MmJlZjk5MjYxZWQwNmNmMjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15ea295de8b24bb5b85bb3fbe947cb97",
+      "statement": "ArticleScoringService.score holds no database transaction across the Jev HTTP call (only ArticleScoreStore.writeScored is transactional), because a single judge() call can take roughly 90 seconds including retries, and a successful write stores profile_version plus each topic's topic_version alongside the judgment so a later reader can determine which rubric version produced a given score.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L160-L182",
+          "version": "repo-lines-v1:sha256:23a3de219bcfde7005b75fdf5595d60ed9ede61fd4fa39bb90aed1431a2f3f6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZjcxOTY4NWM3MDFkMDE1OGQyYWNjMjhjOGVmNDUzZWM3ZDcwYjk0M2NiZjZhMGRlYWNiMGI3NzIwMTRjY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDYyMmY0NTk3MDQ4ZGY2OGRkZGVhMWUzYzFkMjc1Yzk3Mzk4YTU4MWZhMDA2YjljM2I3NDhkZjljYTBlY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMzc5OTUwZmEyYjM1NWE1MzdlNmI1NjJlMjRiMDdmMTc4NWI3NzE0MzExN2Y5MTFmZTcxM2UwN2Q3OWJjNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MTk5Zjk1ZjUzMTdiNWY0ZDgyNDRjMTgzYjg0NDBiYWMzYTc5ZWYwYTQwYzg4OWI2ZmVjYzdiM2JkZmQ0YWUifQ"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L26-L31",
+          "version": "repo-lines-v1:sha256:87ee1c51d0a747f3cd6b9d8908c36e380e78ae9449839dbde22f7974954f8081:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODJjY2ZhMjdlMGY3NWZkNTRlZjE0ODNiMDJjNDQ0NWMyZjBkZWJkNDVmZTZjNTAzYmEwYzEzZmQzM2M2MDY3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFjNzJmOWJiZWEyMTg1M2FlMTU0Yjg2OTU3ZDI0YTE0NjkyMjYwYjNjMDVhMzA1ZjQwNzgzNGUzZjkxYTQ0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY1MTJlNzViNDE5ZmFjZGFmNDg1OGUwMDczOWQxODA3NDBlNmI4MjUzMmIyMGM2Y2QxMmNmNmIwMDQ5OTk1YiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/service/ArticleScoringService.java#L73-L80",
+          "version": "repo-lines-v1:sha256:ccd55a5ffc88ae39496624e075509cbf9d293d22070c638b11a08b21d2a4a427:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZjMjAzMmE3MWE0ODQxY2IzYTczYjM4NTcwOGE5MTY1M2JkYmI3Yjg4NDQ0NjE3YjE5MTY1MGFkMGM2MjA0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RmMzA0Y2U0MGFhM2U5Njg0OTM0OWFiM2NkN2U3OGZmMTliYzg5ZDMyYTc4ZTcwYThkOGM3M2RlNDMxMzEwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFmNWE5M2EwMzkyMzI3MDgwYmM1OWYxNWUyM2ZkOTQwZDMyZGFiYmZkYTAxMGMxYzAyNTA1Y2Q2MWEzNDI1ZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

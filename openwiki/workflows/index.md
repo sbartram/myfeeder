@@ -1,9 +1,5 @@
----
-type: Documentation Index
-title: "Workflows"
-description: "Files and subdirectories in Workflows."
----
-
 # Files
 
-- [Feed Lifecycle Workflow (Subscribe, Poll, Backoff, Retention)](feed-lifecycle.md) - Walks through how a feed is subscribed, scheduled, polled on a recurring basis with error backoff, kept in sync via application events on save/delete, and eventually has old article content cleared by the retention job. Key file for anyone changing polling, scheduling, or article ingestion behavior.
+- [Engagement Capture, Thumbs Feedback, and Learned Weight Blending](engagement-learning.md) - How open/star/board/Raindrop actions become article_engagement rows, how thumbs votes and engagement blend into each topic's learned weight at query time, and how engaged-but-uncovered articles surface as topic suggestions.
+- [Feed Lifecycle Workflow (Subscribe, Poll, Backoff, Retention)](feed-lifecycle.md) - Walks through how a feed is subscribed, scheduled, polled on a recurring basis with error backoff, kept in sync via application events on save/delete, and eventually has old article content cleared by the retention job — including the FeedUrlValidator SSRF guard, FeedFetcher body-size cap, and FeedParser charset resolution on the single fetch path.
+- [Interest Scoring Pipeline (Jev Sweep, Queue, Eligibility, Status)](interest-scoring.md) - Documents the runtime flow that scores ingested articles against the user's interest profile/topics via the Jev (TypeSafe) client — the dual enqueue paths, the periodic sweep, the single-threaded scoring executor, eligibility and attempt-cap rules, transient-vs-billed failure handling, and the /api/interest/status fields the UI polls.

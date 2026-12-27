@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:da1069e4c239942d3ee6aabd16edcc8c9da3b419bbe4d067e44fe843d33154d0",
+  "claims": [
+    {
+      "id": "claim_deb110b12a5b45268b03be978ba047b6",
+      "statement": "myfeeder is built on Spring Boot 4.0.8 with Java 25, and includes the org.springaicommunity:spring-ai-starter-typesafe 0.1.0 dependency (explicit version pin since it is not covered by the Spring AI BOM) used for Jev interest scoring. The application's root class enables component scanning, configuration-properties scanning, and @Scheduled task support needed by the feed polling and interest-scoring schedulers.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L14-L16",
+          "version": "repo-lines-v1:sha256:fc68d92a23ecd68ae92dac90fb3c90b5b485b103044c67cc01e35ba0740b6109:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZjBmZGNiYmI1OGE5YWJmNDhiYTg0NmIxZDBlZTNhNzFiYmQ5MDA3MzQ0ZWE2MTdmMzQ5MzNmZmQ1NjA2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiMjZhZDllZTg5N2IzNDFjZGU4YmMyMGJlNjk4NzQ1MTk2ODZhOWE1YTU2ZDQxYmY1MzEzNjliNzg0NmUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY1YzI3ODgzNTNjNjUyNDQzOWYzNjliZTU1NmIwODI3MjU4MGM4OTdkZjgzNzAzYzBmYjViMzJmNTQ5YWY0NiJ9"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L2-L5",
+          "version": "repo-lines-v1:sha256:49143f4209600ed8c48f524c5bb36a14be5697f5bad95a024d255fbdf2522e14:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU1NzEzYTIwMmI0MDA5MjlkNTg2OGY1ZjllNGQ1Zjc5NGE1OTkyY2ZjMGJkMGYwYjYzOGJjMzA0MDhkNDlmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVjNGUyYzBiZTM3ZWNjOTQxN2UzMmEzOTllMTg1MmY5MjA1YmYyNGVjMDk0OGRkZWFkNGRlOWE1NTJjZjBmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI3OTczN2IxYjIwNGFiYTg3NjBmODFjMDA2MzdiZDkyNTIxNTE1MjE5YTNlZWEyNzM2MzIwNDg2ZjgyOWVlYiJ9"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L45-L47",
+          "version": "repo-lines-v1:sha256:3f16bcd8eeff5417dd66067c151e274f4c95fe626254372994c35f9f9c018ccf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE3MDBiM2QyN2E5NWQ0NDU4OGY0OGQxZWY3YTZlYWRkYjFkYjVhMDBmYzI2MDk1ZGY0ZGJkZGExNDdkOGQ3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI2ZTdhMzAxYTliYzhmM2UxYTRkNjRjNzAwNmY1NGE0NjU2YmFhODEwYTAyOGQ1NDZmNGQyMmQ4ZWEzNzBkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjRkYzY3YzZiMGVlNDYzNzBiMDU2OTA2NGZkYzk0Y2JiODY4ZmFhNDMwNDIxMWVlMDM5MTI4MjlkMWQzY2I2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ4MmY0YjI1MGMxZTI1MGQ5YWRkNjE2ZjNlOGUzMDg5NDYxMmQ3NDg4Njg0YjgwODBmM2JhNDQ3YmE3ZDc0MyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/org/bartram/myfeeder/MyfeederApplication.java#L1-L17",
+          "version": "repo-lines-v1:sha256:69fe3b236c5d4d83153b5aaf553a0913a7854163805f1232c90fe207f1a63c5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNzBiZDBhYTMwNWJlZmEyNzA4YzRkZmFmNDRjZTM3YjU2YzEwMjliYzEyODg0MDQ3ZjMxOTY5NDgzMmFkMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_021f8d9fc9ee4eb887388dcda3e95245",
+      "statement": "In Spring Boot 4 / Jackson 3.x, the Jackson databind package moved to tools.jackson.databind.* (auto-configured as the ObjectMapper bean) while Jackson annotations remained in com.fasterxml.jackson.annotation.*.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L193-L196",
+          "version": "repo-lines-v1:sha256:4d27bd7febc1c0ff6f7dae6f8521109273d131d77d8f8966ada32bbec604aa45:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYxODBmOWMxMjY5MDNiY2MzMzFhYTk1NDU2ZTQ5NDQ0YTdkNGQwMTFlOGEyYTgzZjVkYzg3MDIzOTE4MTJkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzMmFmZGUyN2Q0ZDI1OTE3NDY3NDRhYTYzNGMzZWUzY2Y2OTJhYjIwZjkyMDZkNzA0NjI2NGQxN2U4NzRjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI0YmZiNjgwNWU0ZGIyZTUzMzkzNjc4YjI1OTYzNTU1OWIxMjNmZjlkMmQ4MWQzMWRhZjI2OWY3OWRlOWM1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6a8f89771a4498f9af19304fa6f8d2e",
+      "statement": "Since v0.2.1, myfeeder scores each newly ingested article once against the user's interest profile and weighted topic rubric via TypeSafe's Jev judgment model, producing an explainable 0-100 score surfaced in a Priority view; since v0.3.0, opening or saving an article (engagement) nudges topic weights as a capped, thumbs-overridable implicit up-vote computed at query time with no extra Jev calls.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/PROJECT.md#L5-L5",
+          "version": "repo-lines-v1:sha256:737823d2f90253016330d8401e8a1a06dba3664d836aeed89780445f5c00209d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM3ODIzZDJmOTAyNTMwMTYzMzBkODQwMWU4YTFhMDZkYmEzNjY0ZDgzNmFlZWQ4OTc4MDQ0NWY1YzAwMjA5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM3ODIzZDJmOTAyNTMwMTYzMzBkODQwMWU4YTFhMDZkYmEzNjY0ZDgzNmFlZWQ4OTc4MDQ0NWY1YzAwMjA5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQzZjRiZjVjNjMwZGRkNmJkMDExOGFiZjU1MDk4NGQzMDlhMGYyYjE1NjY2ODFlZTQzNzI3YjA4YThkZmNlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MxOTA4ZGM0MDA3YzhkNDNiOGMxMzBjODJkMTg4ODQ2NGM4MmIyYjM1YTM4NGE5OTQyYTAwMGQ0NDJiODJmYyJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L149-L152",
+          "version": "repo-lines-v1:sha256:95a70ed2a87961a5be23b8804d4f0391060417982e28dc9f5f5c07ba3a087341:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMTU5OGZmODBjNmUzNTc4MWJmODJhZWJmMzZmNjBjNTI2YTllZmJmNmE1Nzk3YzE5NjcxODgwMTRhMjdhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM1N2QyM2M3YzQxOGVmZjJjNzY2ODE1NWNlMjI2MzI4NzhlODA4NWY1ZTVkMmE2MzA3NzVlMjBhOTgyODVhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ4NjlhMGM5YWQ1YmJhMjZhNGFiNjcyYmIwZWJjYzkzNGQzYjI2MGYyNGMwYzQ5NTM3MzRiYzg4N2Q0ZDdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBiNTY1NjZmMjUyOGFhOGE4MGE0MTVlNjljMzMyZjQ1NmRkYWU0MDAyZDVkNGJjMTA2Y2FmOTJlMTA1MGQ1MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86a680d7d5a846e5a9122d289dde8ffb",
+      "statement": "Flyway migrations run through V7: V1-V5 establish the original feed/article/folder/board/integration schema, V6 adds six interest-scoring tables (interest_profile, interest_topic, article_score, article_topic_score, article_feedback, article_feedback_topic), and V7 adds article_engagement and topic_suggestion_dismissal for engagement capture and gap-discovery topic suggestions.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L102-L102",
+          "version": "repo-lines-v1:sha256:0685910ab4ef56f1236b412d4266fdcef310fc6cd04e70dff0b277c701c8737a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY4NTkxMGFiNGVmNTZmMTIzNmI0MTJkNDI2NmZkY2VmMzEwZmM2Y2QwNGU3MGRmZjBiMjc3YzcwMWM4NzM3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY4NTkxMGFiNGVmNTZmMTIzNmI0MTJkNDI2NmZkY2VmMzEwZmM2Y2QwNGU3MGRmZjBiMjc3YzcwMWM4NzM3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM0NWJiZjFlYzI5MGU2YzZlNDIwYTA2OGFiOWJjODk1MTZjZWQ1NGQ5OWMwNDFlZGQyZmQ3NGE0NTZjYzZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI4N2NlZjU2MjUxZmZkYzM4M2IyZDRkYzRhODY4NGM1M2QzYjYwYWNiODNkMDA2YmU2ZGVhZjczNmFhNmRmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d9af41cfc9e460ba76fa636533ed6ed",
+      "statement": "The repository's day-to-day backlog/roadmap tracking moved from a docs/backlog.md file (no longer present) to the .planning/ directory: .planning/PROJECT.md holds current requirements, state and constraints, and .planning/MILESTONES.md records per-milestone summaries including carried-forward follow-up items.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/MILESTONES.md#L1-L26",
+          "version": "repo-lines-v1:sha256:7c476f25adead77aea8b0096c8136bfdcc392a1f001b5fa46134326af5d589cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NTllYjVkYjE5NjNiMDZjNjczZDc3M2I1NjIxYmYwYmRhYjdjYjVmNTQ3Mzc2ZDFjZTAzMzVjYTAzNGE0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYjhhY2RhNDZhNzc4ZDFiN2ZlMTUwYTk0MGNmYTY0OGUxZjc3N2E2YWQwNjQzMWVkYWE0MjMxZjBkYTg5OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://.planning/PROJECT.md#L1-L24",
+          "version": "repo-lines-v1:sha256:779d07d83a3ef116070d032e4b61bb8b07eade85033dce6991bab0d61b97290f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MTZiMWVmMDkxZTI3OWFiMmYyNmY1NDJlY2Y5OTc1NWE3MTZmM2U0ZmM5Mzk3MGE0NGRlY2ZiZWZlOTk2ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMjRlM2E5MGVhZTU2OGQxYjNmZTlhZmVmZWU4NzI5ZWUwNDA2NWU5NzJiM2Q5ODhhZjI2OTdhZWE4ODA3NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMTM0ODZjNTRjMGY3YjBlYzhjMTc3YzlmNDc3YTZhN2NmMmMyZmQwZjc1NDJlYmJhYzZhMzczMGRkYzQ3NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a52bb7a414cc429ebb25ab090ffd7871",
+      "statement": "The v0.2.1 'Interest Ranking' milestone (7 phases, 2026-09-22 to 2026-09-29) introduced the Jev-backed interest scoring subsystem: an app-owned TypeSafeClient bean with a single Resilience4j retry/breaker layer, the interest profile/topic rubric editor and V6 schema, a non-blocking background scoring queue and sweep, and a query-time blend CTE powering the Priority view, tier badges, and reversible thumbs feedback.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/MILESTONES.md#L19-L34",
+          "version": "repo-lines-v1:sha256:ba7a95602aada9ec694fcfefd61aed42cc9fc6b2760e3f2242e4c5cac4066853:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjMWM5MzMzYThiZTk1ZmQzZjMwNWZkZTczMGUzMmI2YWEzMzI3ZTdjNzI3YjYxNWZmMjg0MjEwZjNjN2NhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZjgwMmZkMGIzMzc0N2E0NGM3ZjA5NGI5MjM0YTI2MDdkNzQ2NDBhYmE2NGM5MTA2YmM0NzRiNTg3MWI3MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMDgyZDRlMzJlOGQyZjE1MGZkNTU1NjA5YjhkNjIxMTY1YzlhNjM4MGQzZDIyYzMxZWMxOTNiNTZkMTI0YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MzRkNjM4MGFiMzIwMDFjZmU0OTBjYTk4OWJmNDg3NjVmOTQxNTE4YmQxZDhkYTkwODZkNDRkMmE4ZDBmOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b0c39571b504999917f3b58ba6053a3",
+      "statement": "The v0.3.0 'Engagement Learning' milestone (5 phases, 2026-09-29 to 2026-10-02) added the V7 schema and engagement capture, blended engagement into the learned-weight CTE as a small capped implicit up-vote, made votes and engagement separately explainable and reversible, and added gap-discovery topic suggestions; it shipped as two releases, v0.3.0 (capture only) and v0.3.1 (learning, explainability, gap discovery, calibrated constants).",
+      "evidence": [
+        {
+          "resource": "repo://.planning/MILESTONES.md#L1-L17",
+          "version": "repo-lines-v1:sha256:181167f3a9ab54e25fb4f02f1b6f68e8e4ff11c46885d932752ebf8dde5afc15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NTllYjVkYjE5NjNiMDZjNjczZDc3M2I1NjIxYmYwYmRhYjdjYjVmNTQ3Mzc2ZDFjZTAzMzVjYTAzNGE0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OGNkNzQ2MzNjMGM1ODc4NzBmMTQ5YmRjYWYyNTQwNGUwMmYzMWMyYTJiMTVhY2NiM2M2ZGIzZTQzZjdlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzYjc3ZGM5OTI1MThiODlhYzA4MmQwYmRhZTUyYWVjNGY4MDEyMzRiN2RiMDNiMzRmZGEyOGEwOWQ3MzlhZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_850cb57f979c4c2e911af5fb2d5763b8",
+      "statement": "The v0.3.1 engagement blend constants (open-weight 0.25, save-weight 0.5, cap 8) were kept as a D-03 fallback on thin production data (13 of a required 30-article floor and 0 of 3 required non-negative-weight topics with engagement) and are flagged for recalibration once that floor is met.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/PROJECT.md#L10-L13",
+          "version": "repo-lines-v1:sha256:a4f2a20a917834e39812d0ce2f33ebfedaf6c316c704a18bd748427be804cb47:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliMWE0NTc0NjEzZGNmMzA4MGYzNGY5OWZjYzNkNDE3Y2U5Y2Q1ZGMwNzE2YTliMzUwYjA4OGJjOGEwOGM5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgyMDJjZjBjM2JmY2VlN2MxNWY0MGI0MzM3NWM0M2MzM2JmY2I0N2YwZTNkMTdiYjU1OGU2YzRiZTZhM2Q2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk0NDQ0MzdiYWUzNmE4OGNhYzY2OWViNmZhN2E5NGU4NGQ1ZDA0NjBiNjgyYWZiMjRlNTY4MjQwOGNmYjE5MCJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L130-L132",
+          "version": "repo-lines-v1:sha256:6c6d36a58c1996d5aeaa71a46bb6433a2d70d05022205c8a7125a06bb966861b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRkNzdlN2IxODhlNmI2ZTQwZmViMTQ0MWYzYWEwZGVlZDNkNjExODIxNjFhZmU5ZGEyM2ZhYzUzNDcyNzAxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U0YWIzMDFjY2ViNWZmMWY3NDkwMjUzOGFjYTQxNmZiYWNkOTBmNzBiOGEyMGZlMzRiYjIxYmNjZTFhYWU2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ1OTljZTFhNWNlYzcwNTM3M2Q5NzcxZDZmYWI0MmViNmVlMzMyMWE1Y2QzNjlmZjAwZThmN2UxNGZkNGFkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYzNDdlMTUxYTI5NTU0NmU3OGQwZDkzZGNmODZhZTc0ZDA5YjA4NTBlZjQyZmIyMzM4M2I4ZTc0ODBjYWE1ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_930012fda87848aca70ae41c2e5fa326",
+      "statement": "The Spring AI Anthropic chat starter (spring-ai-starter-model-anthropic) is on the classpath and configurable via spring.ai.anthropic.api-key, but no controller or service in the codebase exposes a chat feature; it is distinct from and unrelated to the Jev/TypeSafe judgment integration used for interest scoring.",
+      "evidence": [
+        {
+          "resource": "repo://.planning/PROJECT.md#L1-L2",
+          "version": "repo-lines-v1:sha256:808628d7b852cde040317490391029f35dbe506f477189611c7bae1566babce8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQxNmIxZWYwOTFlMjc5YWIyZjI2ZjU0MmVjZjk5NzU1YTcxNmYzZTRmYzkzOTcwYTQ0ZGVjZmJlZmU5OTY4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI5OTc0NTU1ZmRiZjcxZDU1MGMxN2Q5Njc3OTIzYjFkZmE2YWM3Y2IxOWM2OTZjN2VhZjRlOGI0MTZiM2RhZCJ9"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L37-L37",
+          "version": "repo-lines-v1:sha256:edbff1f8a43e54ac40d561157d8429d8e0f32c3434a13f3eacff0cdea0fe23fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRiZmYxZjhhNDNlNTRhYzQwZDU2MTE1N2Q4NDI5ZDhlMGYzMmMzNDM0YTEzZjNlYWNmZjBjZGVhMGZlMjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRiZmYxZjhhNDNlNTRhYzQwZDU2MTE1N2Q4NDI5ZDhlMGYzMmMzNDM0YTEzZjNlYWNmZjBjZGVhMGZlMjNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhmYjFlYWY3ODZiZWM3NWNjOWNjNzhlMGMzMmFkODY0NzM3MmMyNWY0MWFmMjlkYTUxOWRlNjU5NTdiZjIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc5OWU2MWQxYmMxZWFkOWM0ZjUxMjUwOGJiMjBkZTNlNTk0OTMwZjA2ZTRhNjUxMGU1YTA2NDdhM2ZkNDQzZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}

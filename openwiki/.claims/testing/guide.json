@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6ca71b7570b1ff43f26f11b558d84cdef9fcb94093d2b75153643519c0161cc3",
+  "claims": [
+    {
+      "id": "claim_c031401080dd4823ad8354359f037010",
+      "statement": "The interest-scoring and engagement-learning pipelines have a dedicated layered test suite (ArticleScoringServiceTest/ArticleScoringFlowTest for blend scoring, ScoringQueueTest/ScoringIsolationTest for executor concurrency, InterestServiceTest for CRUD, InterestStatusServiceTest for the status/badge endpoint, InterestPreviewServiceTest for dry-run scoring, InterestRescoreServiceTest for re-score, ArticleFeedbackServiceTest for thumbs feedback, TopicSuggestionServiceTest for gap-discovery suggestions, ArticleExtractionServiceTest for content extraction, and FeedUrlValidatorTest for feed URL validation) mirroring the backend unit/controller/repository pattern.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ArticleExtractionServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:ad4d01e6bf734ad44ea693d6d9f4a9afb1a13289d23a8aea89f128578ea5d206:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhM2Q2Yzg5NTZiNGU2NzlhYjE1ZTNhY2RiNWRkMWE1Zjc3YzljZTIxMjhhNzk0ZGQ3MTI5NDdkNjEyMjU0MWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMGVmMWMzZjA4YzUwM2E2YjFlZmQwOTlkOGIzMDUxZTY0MTNjMzdmZDU5ZmMwNWVlN2ZiN2EwNGM4NGU1ZTgifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ArticleFeedbackServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:a5463860f923f64ef67b910a76b66a44f1efa4beb0e6b14e001910ce27dd1d29:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMmZkYTU0M2JkZTgwODlmMWU0Y2Q3MTRmYzFmMDY2OWJhMGMzNWYyNDBhN2E4NDg5NmNiMWM5N2NhYzg2NzcifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ArticleScoringFlowTest.java#L1-L30",
+          "version": "repo-lines-v1:sha256:f2027e968e4ad798dd25c61b668a34e0c48c830ba46b1638f48fc0984b9096de:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjY4N2NlNTE1NDcwNjc4NDIyOGY1NzQ3NDAwYjRkMTZkZWZmNTVkMzA0MWM2YzQzNjA3ZTBjMTJjZmZmYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGM5MTY5OGRhM2EzNDQ3MzczYzdiNjk3YzNkMDRhYjkyNjgwYTMzN2FjN2RiOTM5Y2YzYmQwNzRjM2M5MGEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ArticleScoringServiceTest.java#L1-L30",
+          "version": "repo-lines-v1:sha256:67c5f6b43c33e08b1fc6fdb6474c9ba9eaf175c95f846e6e0424b50647db0544:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZjI2NjJmZGNhYThkMjEzZjY0NmRlYzQ2OTU2YTRkMjRmZTAzMTBmYmMyMjJhZTAzM2EzMjliMTc3YTRiZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViYzQyMTIwZDViNDU4MDg4N2QzZjdhYzQ1ZGNkYzI5MDk2ZTY1MGNmYjk3ZTFlMWM1YjFlYmFmZTcxMDliMTcifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/FeedUrlValidatorTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:1978c0b78753a2865a55bc1854d5ea4d401fcaecea4924b6c811b5bdb45bddcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYzg4MzU1NDU4Zjg3OWY2YjYxNDk1ZTZiMjY2YTAwMmI4ZTBmN2IzNTkxMzkyNTUyNzExODUyNTA4NDVlN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/InterestPreviewServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:41f3150f6c5d5c2e7998e306c8a008f7ad47f86ff1f43ea60e4c8d1b2e37e8d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NThjMTUxZThkMDJlMjJkZWUzZDMxMmUzY2EwNGJiZDNmOGY3OGQwMDU1MmNiNmI2MDNjYmNmNjliN2U4YzQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/InterestRescoreServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:d4cf2bd1e0d54a0b19fb10330a9217ca8bccd69ef6c5384b5f0c11d4e01164f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNTM5ODRhYTgwZDZkZTEyMTkxYzViYWVmNjAzZmZiYzI4OGM5ODg4NjdkM2U0ODhmYjRhODRjMzU0YjM3OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYzE4YWM2MDE4MzM1MzYwOTZjZjY0MDA1MjcxOTA1OTNkNjgzNDdiNTY2YWMzYWQzZjI3MTU2ZjlkMTc3MjkifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/InterestServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:666cca05ed0fcdc967bf43c95f7065d376a838caf7b6372dc586b39dc6ae8316:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZWVmYzNhYWE4OGZiMTFhYmY2NjhlMzAyZDZlYjY2ZGJlZGY5ODkxMzlhNWY5NzllYTJkNGVmZWMzNjkxNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3OTc2OWM2NDE5MDZhYjVhYzkyZDhhM2FhNjY2ZmFhNDUwM2RlMzE0MTMxMTBiNTEyY2IxNTBlMWY2YWM0M2IifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/InterestStatusServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:5daa28bc259cafa78ff898c45ee3cb4f11b75edf82865b3bb6695531957f5d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZTUxYzcxZDM0NDY3MjVjMWZkMzE1Y2I3YmFlZTM2YzhiMzViMDZlNTcyYjU4Y2Y5MGFlNjE1NjlhNzgxNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYzk2MjIyYzAwMjU1MjU2ZTEzMzc1Njc1OTJhYjNiOWE5ZjEyZTJjNWQ0NDUzNTE2YmYyNzIzMDllNzVmODUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ScoringIsolationTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:ecce409d4af261f76c47a7eb7b62fa76fea2797fe4bf0405b6f66fe101780e7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwN2U4OWI3ZmM0ZDJiMjk1ZjNhYjA3YTE3NTVkNmU3NDc3NTMwNjNhM2UzOTE2YTUzM2U5OTk1ZGRjYWRjZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMDM3OGQ2OGM2ZTZmYmQ3Yzk0ZGIxN2QzMmM4YTFiN2UzZjUwMjNhMTgwMTI2YjYxNTEzY2U5NmE0OTYxZjcifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/ScoringQueueTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:0d7218d4bf61a8d5b82876b5d588503188b24dc81894a5491749efe8c0a76d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZjEwNDk1ZGY2MzI0Yzc0YzhiOGEyMzliNTg2YzUyYWUyYzRmMzc5ZjJjMTIxNTIzNjVlY2ZjYTZlYzA1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YTQ2MzVkN2RkMzgxOGUxMjc1NzdlZmUzNjM5Yzk0NzJkY2VmODM2YTkzMmU2M2ZkYjY1NWI5N2RhM2Y3MmIifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/service/TopicSuggestionServiceTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:34b7a6731bcb5ce06f03038698c424f87b4873d555bea9f30523cb79bb1efe87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmJjNTFiZDJjZWM3NDBkYzQxM2NhYjBiODI2YjU3NmM3MDY2YjczOWQxNzRhNGZkMDk4ZDdiMDcwNGE0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MzJiMTU3YzllMmE0OGJhMDY2MTBiNDU2ODIyYWU3MTcxMTJmYzcwZGMyZDEwZDI3NTM5NzkwZjYyMjU4MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYzk2MjIyYzAwMjU1MjU2ZTEzMzc1Njc1OTJhYjNiOWE5ZjEyZTJjNWQ0NDUzNTE2YmYyNzIzMDllNzVmODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e29586f25f8145bc8c6e14571ec042f5",
+      "statement": "Integration-level proofs for the scoring/engagement feature verify end-to-end behavior beyond unit tests: InterestLearnedGridTest and InterestScoreQueriesTest/InterestScoreQueriesEngagementTest/InterestScoreQueriesZeroEngagementTest/InterestScoreQueriesLatencyTest exercise the learned-score SQL grid across engagement states and performance, PriorityApiIntegrationTest and TopicSuggestionApiIntegrationTest exercise whole-feature HTTP surfaces, FeedbackApiIntegrationTest exercises the thumbs-vote API, V7EngagementMigrationTest proves the engagement schema migration, and DevProfileConfigTest enforces the test/dev/main application.yaml configuration split.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L34-L47",
+          "version": "repo-lines-v1:sha256:e00e30cd33c18a48650d927a038fc01476a3987b67e6396d42b478211ef5e097:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNWQ2ZTQ4NTc2ZDZkNTBhNDM5YjQ0NTZlMTc0ZDM3ZjJkNDM2ZmM4NmUwMDBmYzM2MzA2ODMyMDcyODQ5Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MTY1NGI1Y2UxOTUxZjA2YjlkMjI5OTg0YmM5YmVmYjI3MjgyZmEwZGI0ODk0MGI3YjU3OWY3MmUxM2JjMDYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/FeedbackApiIntegrationTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:d52c14cd9b683eb2f7fb42258a56d920a35a49bf50b81a8de239cb4b1b2ac2b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmQ3ZDQ3MjMwY2Q4Mzg0OGM2ODkxZWVlZDQ5N2JhNTRmMjJiZDAyZjNkMjBjYTEzMWE3NjY1OTMxNWZjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZjEwNDk1ZGY2MzI0Yzc0YzhiOGEyMzliNTg2YzUyYWUyYzRmMzc5ZjJjMTIxNTIzNjVlY2ZjYTZlYzA1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMzAyYjUxMDViOTMzMmI5NzI1M2U4MmU4YWE3ZjkyNjRmNDlmM2RlYmU2ZmU3MDZjY2YxYzViODFlNjkxODQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/PriorityApiIntegrationTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:fe0ececafea9a2df8d08f34f1ea352e8e9239522fa7f1015f91ff1164fe7b0b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmQ3ZDQ3MjMwY2Q4Mzg0OGM2ODkxZWVlZDQ5N2JhNTRmMjJiZDAyZjNkMjBjYTEzMWE3NjY1OTMxNWZjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMTFmODUwNDViYTIwZDAwYWYxZGZkMWZhMzFjMjNlNDYyYzNlY2U0NmM0YmNhYjA1MDBiOTg0ODVjYjFiYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNWY0NWFjNWY1MzhhYzdhMDk4ODQ1ZDM0YjJjOTUxYTQ0NGU0ODM1OWY5ODQ0ZjhmMWY0MmJiZGY2ZDhkNWUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/controller/TopicSuggestionApiIntegrationTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:9ace0509c89cc084bca3cb1f649cf86b712dcbf94e563a3cfac2cfa9b0f667ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmQ3ZDQ3MjMwY2Q4Mzg0OGM2ODkxZWVlZDQ5N2JhNTRmMjJiZDAyZjNkMjBjYTEzMWE3NjY1OTMxNWZjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTMzZTUzNTljYThhMmNhMDc2OWZmZjk0MTc4ZTdkZjVhYTkzNDMzNWRkNWQ3NWUzM2QzMzFkY2E1YTE3MDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMTdhMmRlODIxNTc1ZmZmZDI2NjkyYTExZjkwMjkyMjU1MDQ5NDRhOGZjZTc5ZDA4NDI5MWEwYTA5OWEwM2UifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestLearnedGridTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:3c286c2c78d017a099f54e06a35e5adc63e52a1bdcf96b343cc360a82ecb49a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZjEwNDk1ZGY2MzI0Yzc0YzhiOGEyMzliNTg2YzUyYWUyYzRmMzc5ZjJjMTIxNTIzNjVlY2ZjYTZlYzA1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3N2M2MjE4NGExMTQyYzZkNjdlMzM0MTNiNTEyNWViNjJjNjI2ZWE1MmRkMWJiMjA2NmFhZDAxY2JiODJhYzgifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesEngagementTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:086a80151a7af8c748725882b9e87224753ae1a598ba3e67ce950eb9c208649b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZTUxYzcxZDM0NDY3MjVjMWZkMzE1Y2I3YmFlZTM2YzhiMzViMDZlNTcyYjU4Y2Y5MGFlNjE1NjlhNzgxNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYzk2MjIyYzAwMjU1MjU2ZTEzMzc1Njc1OTJhYjNiOWE5ZjEyZTJjNWQ0NDUzNTE2YmYyNzIzMDllNzVmODUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesLatencyTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:a703b2559fa6dd36d80c33c3c7df83e1d57cffa35df82d123a98e024823c162c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDgwOTkzZDM4ZmZjZjM1NjY0NTkwNGQ3ZmI2ZGEwMTY3NDkyNzQxOGQ0MjBkYmUxMDA3ZDgzYzk5NDY0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYWZhNzdjYWU3ZWJmZDNjZjBiMzM3ZWQxNzQ3MmRkMzMyMGI1NGM2MjEwZWY1M2IyMzg3MGM0ZWVlMTMxYWUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/InterestScoreQueriesZeroEngagementTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:00cfc76f9c8f784d9ab369acd841fa4bd3e1bbd611e83f61bbffffcb996bcd7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTE0YTc0MTk0YmYyMDFhNjQ2NGViYTMxZWYyM2QzNTdmNWNkZjJiZGVlNWFlN2NjYTJjMDQ4N2M1NGE4OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YTYzODU3Yjk2ZjRmMGNiY2QzNGVmYTQzMGZjY2IzZWQ3N2RjOGUyMjFhMmQwMzRjZGY3ZWU3NWRmYzg3MDYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/repository/V7EngagementMigrationTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:61c7555f77fa3aac25140c2b13e406c8f59b19e2089cdcd96ee90f175c6b797d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllYmVjZGY5ZjA2Y2NhNWY3M2U5YWJmNWYxMjllMWVmODBhMmM3NTgwNGRiZTc0Y2U0ZDU2OTYwNDg1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2OGY4ZTJkYmNmZjk3MjJkYTNiMDc3YTNjMjMzNTI0OTZlZDMyMDM1NzAzODY0MzEyZDdlMTNhMzhhNDYwNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d27fa17ae5044c0bf42376e79f866d4",
+      "statement": "src/test/resources/application.yaml is deliberately offline for Jev: it declares spring.ai.typesafe.base-url as the loopback http://127.0.0.1:9 (port that refuses immediately) and sets myfeeder.interest.sweep-initial-delay to PT1H so @SpringBootTest contexts never trigger a scoring sweep during the normal test run, and unlike main's config defines no spring.ai.typesafe.api-key placeholder at all.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/resources/application.yaml#L1-L9",
+          "version": "repo-lines-v1:sha256:a383e73324b7b9cfd610119c177b42ef54adc2ec56449fccce46772430ee301a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzY2RmNGZkNGI2YzFlY2VhZjM0MzE1ZGRiOTJkNzExMWI1MGE1MGNiNzcxNGZiM2I0ZDY2NDE2MGIyMGM0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk3MGQwYTIwNGI0NzA5ZGNiYmJiYWM4NWYyZGU4OTlmZTlmZTdiM2MzOTJiNzliZWE0MGE4OGExZWVlYTM3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMWJmZDc4MWM5NmEzZWYzZjdjNzZjYWRjMWNkMmQ1ZDljODJlN2VlYzk5YWRkMWI0YWZjYWIyZjI2NGYwZiJ9"
+        },
+        {
+          "resource": "repo://src/test/resources/application.yaml#L39-L39",
+          "version": "repo-lines-v1:sha256:dd1c3f38b6ef17093cab3f23bf1c4d7ff31ecfaca561b30cf17222be54b2cfec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQxYzNmMzhiNmVmMTcwOTNjYWIzZjIzYmYxYzRkN2ZmMzFlY2ZhY2E1NjFiMzBjZjE3MjIyYmU1NGIyY2ZlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQxYzNmMzhiNmVmMTcwOTNjYWIzZjIzYmYxYzRkN2ZmMzFlY2ZhY2E1NjFiMzBjZjE3MjIyYmU1NGIyY2ZlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY0YzUxMjMwYWY4OTg1OWQ1Y2I3ZGE3NmM5NjYzZjE1ZjAyMzRiZTQ1NDkxMWMwZjgwY2Y3MzYwZTE4NGRjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBmYmYwZTU4NjIyNjE5YWEwYzhhNjJiYjIyMGQ5MDg4Njg1MzVlMzQxMDQ1MDc2OWE5NGZjN2I4MDkxNjc5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_231f7a23270e480aaaaaa901c9b799fc",
+      "statement": "TestMyfeederApplication (used by ./gradlew bootTestRun and IDE launches, not by ./gradlew test) activates the dev Spring profile via withAdditionalProfiles, which loads src/test/resources/application-dev.yaml as an overlay restoring main's live Jev settings: the real MYFEEDER_TYPESAFE_API_KEY placeholder, Jev base-url https://api.typesafe.ai, a PT1M first sweep, and 5s/30s HTTP client timeouts.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/TestMyfeederApplication.java#L5-L13",
+          "version": "repo-lines-v1:sha256:9f682ffc5d10c5c8c569af247b69a0d50cc1cf087ce590294aea1c38a1d74c5c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdjMTRlOTgyNDNjYjUzNjQ2M2FjMGY3YjBlNTYyMzBmMDVjYTFiYWE5MWFmODhmYmFkZGMxZjRhNmE5MGJmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlkMGQ5YzM1MGE0MGY1NzMxZGYxODEzM2JhNmI0OWZkN2ZhMDhkMDFmYjk2ODc1NjQ5MWQ5Njk3NmY3MTE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA0Zjg5ZmMwZWM5OGM5ODI0MTgzZTc5NWQzZWRkMTllOTMwZjdiYzQ3MWY5MDEyYWEzZDUwM2JlMmY4OTc0YiJ9"
+        },
+        {
+          "resource": "repo://src/test/resources/application-dev.yaml#L1-L28",
+          "version": "repo-lines-v1:sha256:086922e8426cf24f874bcb05a3ad14a8792942a849075ac69c95c76cc3adc28f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliOGE0Y2EyNGFhMzYyN2NiN2JiMWQzMTQ2MzVjYmUwZWYzZGI5ODVjY2UwM2E2NjQ2YjNmNzBkMDJmNDdhMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjN2EzMzg2ODZjMTJlNzZiZjc1NTE3M2RkZjIxNzZiNGYxMGViZGI5MWM5ZGU3ZTdhMzIxN2U2MWExM2QwNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95149405ccc44b2a9145036eaeb14b2e",
+      "statement": "DevProfileConfigTest enforces the test/dev/main application.yaml split with four checks: the dev profile restores main's live values; the environment without the dev profile stays offline (loopback base-url, PT1H delay, no bound key) even when MYFEEDER_TYPESAFE_API_KEY is exported; the test yaml plus the dev overlay resolve every key in src/main/resources/application.yaml to main's value (except the Jev base-url, which the overlay sources from TypeSafeProperties's own default); and no other file under src/test/java activates any Spring profile.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L48-L69",
+          "version": "repo-lines-v1:sha256:098774df3bd09fbb0b238d2ad2a650bbfa5cb5e30cedc3b80a08b6338726390a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YjA4OWE2OGMwYzAxZjExY2UyNTg0MjljM2E4ZmUwYTZmMWNkZDkyNGRjY2QyOTliNTRlZjA3NTAxMTJlODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNzNjYTJmMTk5ZDA5OTIzMDM5Yzk5YTk0ZTgxNTNmNDJjZmM5NGY2YjExZjdjOWVjZTdlYWU3YTA5ODZlZTMifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L71-L97",
+          "version": "repo-lines-v1:sha256:93aed6a3131f7f05febe65c2f33b311d9a5c021ab42ec45b68b979f2b2271dc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjAzYjZkODU0ZTUzM2NlZmQ2ZDI5NTQ0YjFjMGU1MTdmYzdkZDhhOTBlNzA3NjlmYjFhMjRmOGQ1NmYzMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YWVlNjkzZGI5ZTc2ZTc1ZTY4MTk0ZTdmYTE1MDkyYjI2OWUyMjNiYWQ0N2ZhMmQ5MjcyZDBhZTQ4NzU4NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkY2ZjZWQ2ZjJlMjE2OTJiY2JiYmQ2NDRlODhmYTAzYzg0OWNkMzQzY2FhNTRhOGYwMTZlMmEzNDFkMzc5ZDQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/org/bartram/myfeeder/DevProfileConfigTest.java#L99-L149",
+          "version": "repo-lines-v1:sha256:eb44db170faa71c52546c607aa1ed140b196326ca2de11bbb828b94f7ccd95cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19cacb9adef460b94a317ce51869fda",
+      "statement": "CLAUDE.md's Gotchas section directs that SPRING_AI_TYPESAFE_* and SPRING_PROFILES_ACTIVE=dev must never be exported in the shell running ./gradlew test, because either would let the suite reach the real, billed Jev API instead of the offline loopback stub.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L171-L171",
+          "version": "repo-lines-v1:sha256:ee863ae897d9c9391d59619970843465d19420a0b7ff1e6f2af15dc95e1d2bd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4NjNhZTg5N2Q5YzkzOTFkNTk2MTk5NzA4NDM0NjVkMTk0MjBhMGI3ZmYxZTZmMmFmMTVkYzk1ZTFkMmJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4NjNhZTg5N2Q5YzkzOTFkNTk2MTk5NzA4NDM0NjVkMTk0MjBhMGI3ZmYxZTZmMmFmMTVkYzk1ZTFkMmJkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY1Y2M1NGQ0Mjk0ZmUyYWJlODkyNWVlMzY5Y2ZhNTYzZTQyYTJlYzZkYmNmMjIzOTk4ODYyYzU0YTk0ZWI5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUyYzk1Nzk2ZTg3NWFhYTkwNDRhZGE0NmRmNmUyN2E3OGE5NWI0NTYzMTJkYTUxNTU2M2I3NGUyZTg4YjY1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63cdd41f00ea47ada9a515b4545f2934",
+      "statement": "Frontend tests for SettingsDialog, FeedPanel, and ReadingPane each fully replace the preferencesStore module with vi.mock using a literal object, so adding a new export to preferencesStore breaks every such mock until all are updated; using an importOriginal-spread mock avoids this brittleness for new tests.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/FeedPanel.test.tsx#L56-L56",
+          "version": "repo-lines-v1:sha256:f00d082a2f752167b57c767e0633610ce0eb6139b05b4af9b8ec023fa35d31eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwZDA4MmEyZjc1MjE2N2I1N2M3NjdlMDYzMzYxMGNlMGViNjEzOWIwNWI0YWY5YjhlYzAyM2ZhMzVkMzFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwZDA4MmEyZjc1MjE2N2I1N2M3NjdlMDYzMzYxMGNlMGViNjEzOWIwNWI0YWY5YjhlYzAyM2ZhMzVkMzFlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE3ZGY1OTJhMDU2NTA5NWJkMWYwMGY4NDlkZjVmZTE4NzBmYWYzMmM3Y2ViNGMwMmJlMGU0MjljNzk4ZDMxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGMyY2RiY2Y3OWY4M2U0OWQwYjQ0ZWNjZTg4OTgxODg3Y2E0MWM2NjY1NGY3MzhiMTFhMmIzNTU1NTI5NmUwOCJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/ReadingPane.test.tsx#L48-L48",
+          "version": "repo-lines-v1:sha256:f00d082a2f752167b57c767e0633610ce0eb6139b05b4af9b8ec023fa35d31eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwZDA4MmEyZjc1MjE2N2I1N2M3NjdlMDYzMzYxMGNlMGViNjEzOWIwNWI0YWY5YjhlYzAyM2ZhMzVkMzFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwZDA4MmEyZjc1MjE2N2I1N2M3NjdlMDYzMzYxMGNlMGViNjEzOWIwNWI0YWY5YjhlYzAyM2ZhMzVkMzFlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQzZjdkYTFlM2ViYjVjYzc3MmIwNTRlMDYzYTNmZmIwODU2NTQzMGExOTZjZjg1NWJmMWE3OGIyODgxMzY5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM2ZWY5ZjA1NzlkMzJjZTI3ODVlZjcyNzg0MmY2ZDg1ZDI1N2VjNTcwZjZlZmYzNjRjMTBjNTM4MTQxYmU2YiJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/components/SettingsDialog.test.tsx#L17-L32",
+          "version": "repo-lines-v1:sha256:f5a597822fb912c3bd14482857b8f1525c85ba2c4578f1736fa351cd4f9582c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMGQwODJhMmY3NTIxNjdiNTdjNzY3ZTA2MzM2MTBjZTBlYjYxMzliMDViNGFmOWI4ZWMwMjNmYTM1ZDMxZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMmFiNjhlYjNlZGRjMThmNTZhZGQ0MDg0ZmM3YTRkNzZjZmRmZWQ4YTgzNjdmYzI3NWY0ZGIzNjNkNjYzMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxN2RmNTkyYTA1NjUwOTViZDFmMDBmODQ5ZGY1ZmUxODcwZmFmMzJjN2NlYjRjMDJiZTBlNDI5Yzc5OGQzMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMzViYTcxYTg2OGQyMmI2YmExOGU3ZjYzNmNiMzk2ZDFjZmM5YmQ2NzdjZmMwZTdmMWYzNDgwMDM5NGZmOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5c4e93b5edc4404bbb23d45e960449f",
+      "statement": "InterestsDialog.test.tsx (about 79KB) is now the largest and most complex frontend test file, covering the interests rubric editor, topic suggestions, and re-score flows together, superseding useKeyboardShortcuts.test.ts (about 23KB) as the prior largest test file.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/frontend/src/components/InterestsDialog.test.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:cf993d873bd184b4f93f82f6060463333844ce5034aa1210a3012199332a5a65:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y5OTNkODczYmQxODRiNGY5M2Y4MmY2MDYwNDYzMzMzODQ0Y2U1MDM0YWExMjEwYTMwMTIxOTkzMzJhNWE2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y5OTNkODczYmQxODRiNGY5M2Y4MmY2MDYwNDYzMzMzODQ0Y2U1MDM0YWExMjEwYTMwMTIxOTkzMzJhNWE2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZlYjI0OTA0YzI0YTlmMjcyZDBlZDhkMGI5MGE0MWNlMzY4YjZkNGRhNDYwZTU1MmM2NmE4NDUwZWYxNjQ3MSJ9"
+        },
+        {
+          "resource": "repo://src/main/frontend/src/hooks/useKeyboardShortcuts.test.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:d5706928b97663b9f14711f7afedc234371839adde10168516493017111e6e1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU3MDY5MjhiOTc2NjNiOWYxNDcxMWY3YWZlZGMyMzQzNzE4MzlhZGRlMTAxNjg1MTY0OTMwMTcxMTFlNmUxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU3MDY5MjhiOTc2NjNiOWYxNDcxMWY3YWZlZGMyMzQzNzE4MzlhZGRlMTAxNjg1MTY0OTMwMTcxMTFlNmUxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI5NjE4YjJlNWMxNWEzYzM4OTlkYzhlMjc0Mjc3YjAzYjQxZjhiNmQwNTFlYzNhYWIzOTA3OTM3YzQ0ZmJmYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:14:37.474Z"
+  }
+}
