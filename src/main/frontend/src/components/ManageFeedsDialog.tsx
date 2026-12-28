@@ -12,7 +12,6 @@ interface ManageFeedsDialogProps {
 // The server stores Throwable.toString(), which starts with the exception's qualified class name.
 const EXCEPTION_CLASS = /^(?:[\w$]+\.)+[\w$]+:\s*/
 
-// "since", not "in a row": a 304 Not Modified resets neither errorCount nor lastSuccessfulPollAt.
 function failureSummary(feed: Feed): string {
   const polls = feed.errorCount === 1 ? '1 failed poll' : `${feed.errorCount} failed polls`
   if (!feed.lastSuccessfulPollAt) return `${polls}, never fetched`
