@@ -1,6 +1,6 @@
 plugins {
 	java
-	id("org.springframework.boot") version "4.0.11"
+	id("org.springframework.boot") version "4.2.1"
 	id("io.spring.dependency-management") version "1.1.7"
 	id("pl.allegro.tech.build.axion-release") version "1.21.1"
 }
@@ -25,9 +25,9 @@ repositories {
 	mavenCentral()
 }
 
-extra["springAiVersion"] = "2.0.1"
-extra["springCloudVersion"] = "2025.1.3"
-extra["typesafeVersion"] = "0.1.0"
+extra["springAiVersion"] = "2.1.1"
+extra["springCloudVersion"] = "2026.0.1"
+extra["typesafeVersion"] = "0.4.0"
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
