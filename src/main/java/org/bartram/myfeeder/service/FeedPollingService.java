@@ -36,14 +36,9 @@ public class FeedPollingService {
             FetchResult result = feedFetcher.fetch(feed.getUrl(), feed.getEtag(), feed.getLastModifiedHeader());
             feed.setLastPolledAt(Instant.now());
             if (result.notModified()) {
+                markSuccessful(feed);
                 feedRepository.save(feed);
                 return;
-            }
-            if (result.etag() != null) {
-                feed.setEtag(result.etag());
-            }
-            if (result.lastModified() != null) {
-                feed.setLastModifiedHeader(result.lastModified());
             }
 
             ParsedFeed parsed = feedParser.parse(result.body(), result.contentType());
@@ -56,9 +51,15 @@ public class FeedPollingService {
                 }
             }
 
-            feed.setLastSuccessfulPollAt(Instant.now());
-            feed.setErrorCount(0);
-            feed.setLastError(null);
+            // Only after a full ingest: validators from a body that failed to parse would make the next
+            // poll a 304, which would clear the error and hide the broken feed.
+            if (result.etag() != null) {
+                feed.setEtag(result.etag());
+            }
+            if (result.lastModified() != null) {
+                feed.setLastModifiedHeader(result.lastModified());
+            }
+            markSuccessful(feed);
             feedRepository.save(feed);
 
             log.info("Polled feed '{}': {} new articles", feed.getTitle(), newIds.size());
@@ -70,6 +71,13 @@ public class FeedPollingService {
             feedRepository.save(feed);
             log.warn("Failed to poll feed '{}': {}", feed.getTitle(), e.toString());
         }
+    }
+
+    /** Records a good answer from the server, whether new content or a 304, and clears the error state. */
+    private void markSuccessful(Feed feed) {
+        feed.setLastSuccessfulPollAt(Instant.now());
+        feed.setErrorCount(0);
+        feed.setLastError(null);
     }
 
     /**

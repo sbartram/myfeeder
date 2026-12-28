@@ -80,6 +80,42 @@ class FeedPollingServiceTest {
     }
 
     @Test
+    void notModifiedClearsTheErrorState() {
+        var feed = feed();
+        feed.setErrorCount(7);
+        feed.setLastError("Connection refused");
+        when(feedRepository.findById(1L)).thenReturn(Optional.of(feed));
+        when(feedFetcher.fetch(anyString(), any(), any())).thenReturn(FetchResult.notModified304());
+
+        pollingService.pollFeed(1L);
+
+        var captor = ArgumentCaptor.forClass(Feed.class);
+        verify(feedRepository).save(captor.capture());
+        assertThat(captor.getValue().getErrorCount()).isZero();
+        assertThat(captor.getValue().getLastError()).isNull();
+        assertThat(captor.getValue().getLastSuccessfulPollAt()).isNotNull();
+    }
+
+    @Test
+    void parseFailureKeepsTheOldValidatorsSoTheNextPollIsNotA304() {
+        var feed = feed();
+        feed.setEtag("\"old\"");
+        feed.setLastModifiedHeader("Mon, 01 Jan 2026 00:00:00 GMT");
+        when(feedRepository.findById(1L)).thenReturn(Optional.of(feed));
+        when(feedFetcher.fetch(anyString(), any(), any())).thenReturn(
+                new FetchResult(BODY, TYPE, "\"new\"", "Tue, 02 Jan 2026 00:00:00 GMT", false));
+        when(feedParser.parse(any(), any())).thenThrow(new IllegalStateException("not a feed"));
+
+        pollingService.pollFeed(1L);
+
+        var captor = ArgumentCaptor.forClass(Feed.class);
+        verify(feedRepository).save(captor.capture());
+        assertThat(captor.getValue().getErrorCount()).isEqualTo(1);
+        assertThat(captor.getValue().getEtag()).isEqualTo("\"old\"");
+        assertThat(captor.getValue().getLastModifiedHeader()).isEqualTo("Mon, 01 Jan 2026 00:00:00 GMT");
+    }
+
+    @Test
     void shouldSaveOnlyNewArticles() {
         var feed = new Feed();
         feed.setId(1L);
