@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 milestone: v0.3.0
 status: Awaiting next milestone
 stopped_at: Milestone v0.3.0 completed and archived
-last_updated: "2026-12-28T05:41:41.322Z"
+last_updated: "2026-12-28T14:18:01.025Z"
 last_activity: 2026-10-02
 last_activity_desc: Milestone v0.3.0 completed and archived
-state_head: 363543e0903eb42ee01870c236f9c779300adb60
+state_head: 7a49175452eb949797d71a8ed5ee724c9df6d1d7
 progress:
   total_phases: 5
   completed_phases: 12
@@ -101,6 +101,7 @@ v0.3.0 decisions are archived in `.planning/milestones/v0.3.0-ROADMAP.md` (Miles
 | 1 | Upgrade Spring Boot from 4.0.8 to 4.0.11 | 2026-12-27 | fca58c1 | — |
 | 2 | Upgrade to Spring Boot 4.2.1, Spring Cloud 2026.0.1, Spring AI 2.1.1 and TypeSafe Jev starter 0.4.0 | 2026-12-28 | 639475b | — |
 | 261228-0x3 | Add a Manage Feeds dialog with search, feed errors and unsubscribe (myfeeder-7sd) | 2026-12-28 | 363543e | [261228-0x3-manage-feeds-dialog-with-unsubscribe](./quick/261228-0x3-manage-feeds-dialog-with-unsubscribe/) |
+| 261228-cvk | Clear a feed's error state on a 304 poll (myfeeder-w4p) | 2026-12-28 | 7a49175 | [261228-cvk-clear-feed-errors-on-304](./quick/261228-cvk-clear-feed-errors-on-304/) |
 
 ## Deferred Items
 
