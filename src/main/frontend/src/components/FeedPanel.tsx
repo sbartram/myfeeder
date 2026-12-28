@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
 import { useFeeds, useDeleteFeed, usePollFeed, useMoveFeedToFolder } from '../hooks/useFeeds'
 import { EmptyState } from './EmptyState'
+import { ManageFeedsDialog } from './ManageFeedsDialog'
 import { useFolders, useReorderFolders, useCreateFolder } from '../hooks/useFolders'
 import { useUnreadCounts } from '../hooks/useArticles'
 import { useBoards } from '../hooks/useBoards'
@@ -106,6 +107,7 @@ export function FeedPanel({ onAddFeed, onSettings, onHelp }: FeedPanelProps) {
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; feed: Feed } | null>(null)
   const [moveSubmenuOpen, setMoveSubmenuOpen] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState<Feed | null>(null)
+  const [manageOpen, setManageOpen] = useState(false)
   const createFolder = useCreateFolder()
   const [newFolderOpen, setNewFolderOpen] = useState(false)
   const [newFolderName, setNewFolderName] = useState('')
@@ -400,6 +402,16 @@ export function FeedPanel({ onAddFeed, onSettings, onHelp }: FeedPanelProps) {
         </div>
       )}
 
+      {manageOpen && (
+        <ManageFeedsDialog
+          feeds={feeds}
+          folders={folders}
+          onUnsubscribe={setConfirmDelete}
+          onClose={() => setManageOpen(false)}
+        />
+      )}
+
+      {/* After the manage dialog, so the confirmation stacks on top of it */}
       {confirmDelete && (
         <div className="dialog-overlay" onClick={() => setConfirmDelete(null)}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
@@ -419,6 +431,7 @@ export function FeedPanel({ onAddFeed, onSettings, onHelp }: FeedPanelProps) {
 
       <div className="feed-panel-footer">
         <button className="footer-btn" onClick={onAddFeed}>+ Add Feed</button>
+        <button className="footer-btn" onClick={() => setManageOpen(true)}>Manage Feeds</button>
         <button className="footer-btn" onClick={handleImportClick}>Import</button>
         <button className="footer-btn" onClick={exportOpml}>Export</button>
         <button className="footer-btn" onClick={onSettings}>Settings</button>

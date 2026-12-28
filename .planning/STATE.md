@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 milestone: v0.3.0
 status: Awaiting next milestone
 stopped_at: Milestone v0.3.0 completed and archived
-last_updated: "2026-12-28T05:15:24.294Z"
+last_updated: "2026-12-28T05:41:41.322Z"
 last_activity: 2026-10-02
 last_activity_desc: Milestone v0.3.0 completed and archived
-state_head: 639475b7ff89fb57cc2b631b0f8834a3a46fa355
+state_head: 363543e0903eb42ee01870c236f9c779300adb60
 progress:
   total_phases: 5
   completed_phases: 12
@@ -100,6 +100,7 @@ v0.3.0 decisions are archived in `.planning/milestones/v0.3.0-ROADMAP.md` (Miles
 |---|-------------|------|--------|-----------|
 | 1 | Upgrade Spring Boot from 4.0.8 to 4.0.11 | 2026-12-27 | fca58c1 | — |
 | 2 | Upgrade to Spring Boot 4.2.1, Spring Cloud 2026.0.1, Spring AI 2.1.1 and TypeSafe Jev starter 0.4.0 | 2026-12-28 | 639475b | — |
+| 261228-0x3 | Add a Manage Feeds dialog with search, feed errors and unsubscribe (myfeeder-7sd) | 2026-12-28 | 363543e | [261228-0x3-manage-feeds-dialog-with-unsubscribe](./quick/261228-0x3-manage-feeds-dialog-with-unsubscribe/) |
 
 ## Deferred Items
 

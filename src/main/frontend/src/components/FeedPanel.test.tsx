@@ -1,17 +1,19 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { FeedPanel } from './FeedPanel'
 
 const createFolderMutate = vi.fn()
-const { setSelectedFeed, setSelectedFolder } = vi.hoisted(() => ({
+const { setSelectedFeed, setSelectedFolder, deleteFeedMutate, testState } = vi.hoisted(() => ({
   setSelectedFeed: vi.fn(),
   setSelectedFolder: vi.fn(),
+  deleteFeedMutate: vi.fn(),
+  testState: { hideReadFeeds: false, selectedFeedId: null as number | null },
 }))
 
 vi.mock('../hooks/useFeeds', () => ({
   useFeeds: () => ({ data: [{ id: 1, title: 'Feed A', folderId: null, errorCount: 0 }] }),
-  useDeleteFeed: () => ({ mutate: vi.fn() }),
+  useDeleteFeed: () => ({ mutate: deleteFeedMutate }),
   usePollFeed: () => ({ mutate: vi.fn() }),
   useMoveFeedToFolder: () => ({ mutate: vi.fn() }),
 }))
@@ -42,7 +44,7 @@ vi.mock('../hooks/useOpml', () => ({
 vi.mock('../stores/uiStore', () => ({
   useUIStore: (selector: (state: Record<string, unknown>) => unknown) => {
     const state = {
-      selectedFeedId: null,
+      selectedFeedId: testState.selectedFeedId,
       selectedFolderId: null,
       expandedFolders: new Set<number>(),
       toggleFolder: vi.fn(),
@@ -55,7 +57,7 @@ vi.mock('../stores/uiStore', () => ({
 
 vi.mock('../stores/preferencesStore', () => ({
   usePreferences: (selector: (state: Record<string, unknown>) => unknown) =>
-    selector({ hideReadFeeds: false }),
+    selector({ hideReadFeeds: testState.hideReadFeeds }),
 }))
 
 const renderPanel = () =>
@@ -153,5 +155,58 @@ describe('FeedPanel new folder button', () => {
     fireEvent.keyDown(input, { key: 'Escape' })
     expect(screen.queryByPlaceholderText('Folder name')).not.toBeInTheDocument()
     expect(createFolderMutate).not.toHaveBeenCalled()
+  })
+})
+
+describe('FeedPanel manage feeds', () => {
+  beforeEach(() => {
+    deleteFeedMutate.mockClear()
+    setSelectedFeed.mockClear()
+    testState.hideReadFeeds = true
+    testState.selectedFeedId = null
+  })
+  afterEach(() => {
+    testState.hideReadFeeds = false
+    testState.selectedFeedId = null
+  })
+
+  const openManage = () => fireEvent.click(screen.getByRole('button', { name: 'Manage Feeds' }))
+  const askToUnsubscribe = () =>
+    fireEvent.click(screen.getByRole('button', { name: 'Unsubscribe from Feed A' }))
+  const confirm = () => fireEvent.click(screen.getByRole('button', { name: 'Unsubscribe' }))
+
+  it('unsubscribesFromAFeedHiddenByTheReadFilter', () => {
+    renderPanelAt('/starred')
+    expect(screen.queryByText('Feed A')).not.toBeInTheDocument()
+
+    openManage()
+    askToUnsubscribe()
+    expect(screen.getByText('Unsubscribe from feed?')).toBeInTheDocument()
+    expect(deleteFeedMutate).not.toHaveBeenCalled()
+
+    confirm()
+    expect(deleteFeedMutate).toHaveBeenCalledExactlyOnceWith(1)
+    expect(screen.getByRole('heading', { name: 'Manage feeds' })).toBeInTheDocument()
+    expect(setSelectedFeed).not.toHaveBeenCalled()
+    expect(screen.getByTestId('location')).toHaveTextContent('/starred')
+  })
+
+  it('cancellingKeepsTheFeedAndTheDialog', () => {
+    renderPanel()
+    openManage()
+    askToUnsubscribe()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(deleteFeedMutate).not.toHaveBeenCalled()
+    expect(screen.getByRole('heading', { name: 'Manage feeds' })).toBeInTheDocument()
+  })
+
+  it('unsubscribingTheSelectedFeedClearsTheSelection', () => {
+    testState.selectedFeedId = 1
+    renderPanelAt('/feed/1')
+    openManage()
+    askToUnsubscribe()
+    confirm()
+    expect(setSelectedFeed).toHaveBeenCalledWith(null)
+    expect(screen.getByTestId('location').textContent).toBe('/')
   })
 })
