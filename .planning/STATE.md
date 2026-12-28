@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 milestone: v0.3.0
 status: Awaiting next milestone
 stopped_at: Milestone v0.3.0 completed and archived
-last_updated: "2026-12-28T04:50:36.682Z"
+last_updated: "2026-12-28T05:15:24.294Z"
 last_activity: 2026-10-02
 last_activity_desc: Milestone v0.3.0 completed and archived
-state_head: fca58c157b57471d37c1df3e3ad6d50e8ca5335a
+state_head: 639475b7ff89fb57cc2b631b0f8834a3a46fa355
 progress:
   total_phases: 5
   completed_phases: 12
@@ -99,6 +99,7 @@ v0.3.0 decisions are archived in `.planning/milestones/v0.3.0-ROADMAP.md` (Miles
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 1 | Upgrade Spring Boot from 4.0.8 to 4.0.11 | 2026-12-27 | fca58c1 | — |
+| 2 | Upgrade to Spring Boot 4.2.1, Spring Cloud 2026.0.1, Spring AI 2.1.1 and TypeSafe Jev starter 0.4.0 | 2026-12-28 | 639475b | — |
 
 ## Deferred Items
 
