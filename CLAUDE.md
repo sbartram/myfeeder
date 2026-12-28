@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**myfeeder** is a Spring Boot 4.0.11 feed aggregator/reader application using Java 25. It subscribes to RSS, Atom, and JSON Feed sources, polls them on a schedule, stores articles in PostgreSQL, and can forward saved articles to Raindrop.io.
+**myfeeder** is a Spring Boot 4.2.1 feed aggregator/reader application using Java 25. It subscribes to RSS, Atom, and JSON Feed sources, polls them on a schedule, stores articles in PostgreSQL, and can forward saved articles to Raindrop.io.
 
 ## Build & Run Commands
 
@@ -34,7 +34,7 @@ cd src/main/frontend && npm run dev
 ## Architecture
 
 - Stack and versions: see `build.gradle.kts` and `src/main/frontend/package.json`. Persistence is Spring Data JDBC (not JPA); the Spring AI Anthropic starter is on the classpath but unused by application code.
-- **Jev (interest scoring)**: `org.springaicommunity:spring-ai-starter-typesafe` (explicit version 0.1.0 via `typesafeVersion` in `build.gradle.kts`; it is not in the Spring AI BOM); the app owns the `TypeSafeClient` bean (see Jev Scoring and Resilience)
+- **Jev (interest scoring)**: `org.springaicommunity:spring-ai-starter-typesafe` (explicit version 0.4.0 via `typesafeVersion` in `build.gradle.kts`; it is not in the Spring AI BOM); the app owns the `TypeSafeClient` bean (see Jev Scoring and Resilience)
 - **Feed extensions**: Media RSS / iTunes / GeoRSS namespaces require `com.rometools:rome-modules:2.1.0` (separate artifact from `rome`); accessed via `entry.getModule(MediaEntryModule.URI)` etc.
 
 ## Key Behaviors

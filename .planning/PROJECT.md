@@ -12,7 +12,7 @@ Unread articles I care about most appear at the top of a Priority view, ranked b
 
 **Shipped:** v0.3.0 Engagement Learning (2026-10-02), in production on k3s as v0.3.1 (Helm revision 21; startup and 10-minute soak clean). The milestone went out as two releases: v0.3.0 (engagement capture, V7 schema, ranking unchanged; Helm revision 20) and v0.3.1 (engagement learning model, explainable engagement UI, gap discovery, calibrated constants 0.25 / 0.5 / 8). Archives: `.planning/milestones/v0.3.0-ROADMAP.md`, `.planning/milestones/v0.2.1-ROADMAP.md`, `.planning/MILESTONES.md`.
 
-**Codebase:** ~6.0k lines of main Java, ~16.2k of test Java and ~15.0k of TypeScript/TSX. Spring Boot 4.0.11, Spring AI 2.0.1, Spring Cloud 2025.1.3, spring-ai-starter-typesafe 0.1.0 (jev-1.13.0), Flyway through V7.
+**Codebase:** ~6.0k lines of main Java, ~16.2k of test Java and ~15.0k of TypeScript/TSX. Spring Boot 4.2.1, Spring AI 2.1.1, Spring Cloud 2026.0.1, spring-ai-starter-typesafe 0.4.0 (jev-1.13.0), Flyway through V7.
 
 ## Next Milestone Goals
 
@@ -89,10 +89,10 @@ Not defined yet; start with `/gsd-new-milestone`. Candidates carried out of v0.3
 
 ## Constraints
 
-- **Tech stack**: Spring Boot 4.0.11, Java 25, Spring Data JDBC (not JPA), Flyway migrations (next is V8), Jackson 3.x (`tools.jackson.*`), React 19 + TanStack Query + Zustand — follow existing conventions in CLAUDE.md
+- **Tech stack**: Spring Boot 4.2.1, Java 25, Spring Data JDBC (not JPA), Flyway migrations (next is V8), Jackson 3.x (`tools.jackson.*`), React 19 + TanStack Query + Zustand — follow existing conventions in CLAUDE.md
 - **Build**: Gradle Kotlin DSL only (never Maven), even though the reference article shows Maven coordinates
 - **Resilience**: Jev calls wrapped with `@CircuitBreaker` + `@Retry` on a dedicated API-client bean (`JevApiClientImpl`), following the Raindrop pattern; since Phase 4 the breaker is the outer aspect (aspect orders 1/2), so it records one outcome per article, not per attempt
-- **Compatibility**: Spring AI TypeSafe 0.1.0 (built against Boot 4.0.7) runs on Boot 4.0.11; it is not in the Spring AI BOM, so its version is explicit
+- **Compatibility**: Spring AI TypeSafe 0.4.0 (built against Boot 4.0.7) runs on Boot 4.2.1; it is not in the Spring AI BOM, so its version is explicit
 - **Performance**: Ingest must not block on Jev; polling latency and failure behavior unchanged when Jev is slow or down
 - **Cost**: one Jev call per new article (plus one-time backlog backfill); no re-scoring loops
 - **Deployment**: new secret `MYFEEDER_TYPESAFE_API_KEY` threaded through `deploy.sh` and Helm chart as optional
