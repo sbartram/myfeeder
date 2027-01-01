@@ -22,6 +22,12 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      # Try external names as written first. The Kubernetes default (ndots:5) tries
+      # five search suffixes before every feed host, multiplying DNS lookups by six.
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
       containers:
         - name: myfeeder
           image: "{{ .Values.app.image.repository }}:{{ .Values.app.image.tag }}"
